@@ -5,6 +5,28 @@
  * @see https://github.com/php-stubs/woocommerce-subscriptions-stubs
  */
 
+/**
+ * WCS_Admin_Assets Class
+ *
+ * Handles admin assets (scripts and styles) for WooCommerce Subscriptions.
+ *
+ * @package WooCommerce Subscriptions/Admin
+ */
+class WCS_Admin_Assets
+{
+    /**
+     * Initialize the tour handler
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Enqueue required scripts and styles
+     */
+    public static function enqueue_scripts()
+    {
+    }
+}
 // Exit if accessed directly
 /**
  * WCS_Admin_Reports Class
@@ -1394,7 +1416,7 @@ class WC_REST_Subscriptions_Settings_Option_Controller extends \WP_REST_Controll
      *
      * @var array
      */
-    private const ALLOWED_OPTIONS = ['woocommerce_subscriptions_gifting_is_welcome_announcement_dismissed'];
+    private const ALLOWED_OPTIONS = ['woocommerce_subscriptions_gifting_is_welcome_announcement_dismissed', 'woocommerce_subscriptions_downloads_is_welcome_announcement_dismissed'];
     /**
      * Endpoint path.
      *
@@ -2619,7 +2641,7 @@ class WCS_Autoloader extends \WCS_Core_Autoloader
      *
      * @var array
      */
-    private $classes = array('wc_subscriptions_plugin' => \true, 'wc_subscriptions_switcher' => \true, 'wcs_cart_switch' => \true, 'wcs_switch_totals_calculator' => \true, 'wcs_switch_cart_item' => \true, 'wcs_add_cart_item' => \true, 'wc_order_item_pending_switch' => \true, 'wcs_manual_renewal_manager' => \true, 'wcs_customer_suspension_manager' => \true, 'wcs_drip_downloads_manager' => \true, 'wcs_zero_initial_payment_checkout_manager' => \true, 'wcs_meta_box_payment_retries' => \true, 'wcs_limited_recurring_coupon_manager' => \true, 'wcs_call_to_action_button_text_manager' => \true, 'wcs_subscriber_role_manager' => \true, 'wc_subscriptions_payment_gateways' => \true, 'wcs_api' => \true, 'wcs_webhooks' => \true, 'wcs_auth' => \true, 'wcs_upgrade_notice_manager' => \true, 'wc_subscriptions_cli' => \true);
+    private $classes = array('wc_subscriptions_plugin' => \true, 'wc_subscriptions_switcher' => \true, 'wcs_cart_switch' => \true, 'wcs_switch_totals_calculator' => \true, 'wcs_switch_cart_item' => \true, 'wcs_add_cart_item' => \true, 'wc_order_item_pending_switch' => \true, 'wcs_manual_renewal_manager' => \true, 'wcs_customer_suspension_manager' => \true, 'wcs_drip_downloads_manager' => \true, 'wcs_zero_initial_payment_checkout_manager' => \true, 'wcs_meta_box_payment_retries' => \true, 'wcs_limited_recurring_coupon_manager' => \true, 'wcs_call_to_action_button_text_manager' => \true, 'wcs_subscriber_role_manager' => \true, 'wc_subscriptions_payment_gateways' => \true, 'wcs_api' => \true, 'wcs_webhooks' => \true, 'wcs_auth' => \true, 'wcs_upgrade_notice_manager' => \true, 'wcs_admin_assets' => \true, 'wc_subscriptions_cli' => \true);
     /**
      * The substrings of the classes that the Subscriptions plugin has ownership of.
      *
@@ -4650,6 +4672,8 @@ class WC_Subscriptions_Admin
     /**
      * Adds Subscriptions specific details to the WooCommerce System Status report.
      *
+     * @deprecated 2.2.2 Use WC_Subscriptions_Admin::render_system_status_items() instead.
+     *
      * @param array $debug_data
      * @return array
      */
@@ -4825,12 +4849,16 @@ class WC_Subscriptions_Admin
     }
     /**
      * Renders the Subscription information in the WC status page
+     *
+     * @deprecated 2.3 Use WCS_Admin_System_Status::render_system_status_items() instead.
      */
     public static function render_system_status_items()
     {
     }
     /**
      * Outputs the contents of the "Renewal Orders" meta box.
+     *
+     * @deprecated 2.0 Use WCS_Meta_Box_Related_Orders::output() instead.
      *
      * @param object $post Current post data.
      */
@@ -4840,6 +4868,8 @@ class WC_Subscriptions_Admin
     /**
      * Add users with subscriptions to the "Customers" report in WooCommerce -> Reports.
      *
+     * @deprecated 2.0
+     *
      * @param WP_User_Query $user_query
      */
     public static function add_subscribers_to_customers($user_query)
@@ -4848,6 +4878,7 @@ class WC_Subscriptions_Admin
     /**
      * Set a translation safe screen ID for Subscriptions
      *
+     * @deprecated 2.0
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.3.3
      */
     public static function set_admin_screen_id()
@@ -4856,6 +4887,7 @@ class WC_Subscriptions_Admin
     /**
      * Once we have set a correct admin page screen ID, we can use it for adding the Manage Subscriptions table's columns.
      *
+     * @deprecated 2.0
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.3.3
      */
     public static function add_subscriptions_table_column_filter()
@@ -4863,6 +4895,8 @@ class WC_Subscriptions_Admin
     }
     /**
      * Filter the "Orders" list to show only renewal orders associated with a specific parent order.
+     *
+     * @deprecated 2.0
      *
      * @param array $request
      * @return array
@@ -4879,6 +4913,8 @@ class WC_Subscriptions_Admin
     }
     /**
      * Output the metabox
+     *
+     * @deprecated 2.0
      */
     public static function recurring_totals_meta_box($post)
     {
@@ -6036,6 +6072,19 @@ class WCS_Admin_Product_Import_Export_Manager
     public static function import_subscription_variations($data)
     {
     }
+    /**
+     * Sets the subscription price meta when importing a subscription product.
+     *
+     * During CSV imports, WooCommerce sets the regular price (`_price`) from the "Regular price" column,
+     * but subscription products also need _subscription_price to be set for proper and consistent pricing.
+     *
+     * @param WC_Product $product The product object being imported.
+     *
+     * @return WC_Product
+     */
+    public static function set_subscription_price_on_import($product)
+    {
+    }
 }
 /**
  * Subscriptions System Status
@@ -6745,6 +6794,8 @@ class WC_Product_Subscription_Variation extends \WC_Product_Variation
     /**
      * Return the sign-up fee for this product
      *
+     * @deprecated 2.2.0 Use WC_Subscriptions_Product::get_sign_up_fee() instead.
+     *
      * @return string
      */
     public function get_sign_up_fee()
@@ -6753,6 +6804,7 @@ class WC_Product_Subscription_Variation extends \WC_Product_Variation
     /**
      * Returns the sign up fee (including tax) by filtering the products price used in
      * @see WC_Product::get_price_including_tax( $qty )
+     * @deprecated 2.2.0 Use wcs_get_price_including_tax() instead.
      *
      * @return string
      */
@@ -6762,6 +6814,8 @@ class WC_Product_Subscription_Variation extends \WC_Product_Variation
     /**
      * Returns the sign up fee (excluding tax) by filtering the products price used in
      * @see WC_Product::get_price_excluding_tax( $qty )
+     *
+     * @deprecated 2.2.0 Use wcs_get_price_excluding_tax() instead.
      *
      * @return string
      */
@@ -6805,6 +6859,14 @@ class WC_Product_Subscription extends \WC_Product_Simple
     {
     }
     /**
+     * Provides the descriptive text for add-to-cart buttons.
+     *
+     * @return mixed
+     */
+    public function add_to_cart_description()
+    {
+    }
+    /**
      * Get the add to cart button text for the single page
      *
      * @return string The single product page add to cart text.
@@ -6827,6 +6889,8 @@ class WC_Product_Subscription extends \WC_Product_Simple
     /**
      * Return the sign-up fee for this product
      *
+     * @deprecated 2.2.0 Use WC_Subscriptions_Product::get_sign_up_fee().
+     *
      * @return string
      */
     public function get_sign_up_fee()
@@ -6835,6 +6899,7 @@ class WC_Product_Subscription extends \WC_Product_Simple
     /**
      * Returns the sign up fee (including tax) by filtering the products price used in
      * @see WC_Product::get_price_including_tax( $qty )
+     * @deprecated 2.3.0
      *
      * @return string
      */
@@ -6844,6 +6909,7 @@ class WC_Product_Subscription extends \WC_Product_Simple
     /**
      * Returns the sign up fee (excluding tax) by filtering the products price used in
      * @see WC_Product::get_price_excluding_tax( $qty )
+     * @deprecated 2.2.0
      *
      * @return string
      */
@@ -7351,6 +7417,16 @@ class WC_Subscription extends \WC_Order
     }
     /**
      * Checks if the subscription contains an unavailable product.
+     *
+     * A product is considered unavailable if it is:
+     * - Deleted (not found)
+     * - Not published (draft, trash, private, etc.)
+     *
+     * Note: This method intentionally does NOT use is_purchasable() to avoid incorrectly
+     * flagging limited products as unavailable. Limited products return is_purchasable() = false
+     * for users with existing subscriptions, but they should still be available for resubscribe.
+     * Functions like wcs_can_user_resubscribe_to() have specific logic to handle limited products
+     * by checking if the user has an active subscription.
      *
      * @return bool
      */
@@ -8596,9 +8672,11 @@ class WC_Subscriptions_Addresses
     /**
      * Update the address fields on an order
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.3
+     * @deprecated 2.2.0 Use WC_Order::set_address() or WC_Subscription::set_address()
+     *
      * @param array $subscription A WooCommerce Subscription array
      * @param array $address_fields Locale aware address fields of the form returned by WC_Countries->get_address_fields() for a given country
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.3
      */
     public static function maybe_update_order_address($subscription, $address_fields)
     {
@@ -9137,19 +9215,6 @@ class WC_Subscriptions_Cart
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v3.0.5
      */
     public static function cart_contains_other_subscription_products($product_id)
-    {
-    }
-    /**
-     * When calculating the free shipping method availability, WC uses the WC->cart object. During shipping calculations for
-     * recurring carts we need the recurring cart's total and coupons to be the base for checking its availability
-     *
-     * @param bool  $is_available
-     * @param array $package
-     * @return bool $is_available a revised version of is_available based off the recurring cart object
-     *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.0.20
-     */
-    public static function maybe_recalculate_shipping_method_availability($is_available, $package)
     {
     }
     /**
@@ -10107,11 +10172,12 @@ class WC_Subscriptions_Change_Payment_Gateway
     /**
      * Update the recurring payment method on a subscription order.
      *
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.4
+     * @deprecated 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
+     *
      * @param string $subscription_key The subscription key.
      * @param WC_Order $order The order.
      * @param string $new_payment_method The new payment method.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.4
-     * @deprecated 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
      */
     public static function update_recurring_payment_method($subscription_key, $order, $new_payment_method)
     {
@@ -10145,6 +10211,8 @@ class WC_Subscriptions_Change_Payment_Gateway
      * For the recurring payment method to be changeable, the subscription must be active, have future (automatic) payments
      * and use a payment gateway which allows the subscription to be cancelled.
      *
+     * @deprecated 2.0 Use WC_Subscriptions_Change_Payment_Gateway::can_subscription_be_updated_to_new_payment_method() instead.
+     *
      * @param bool $subscription_can_be_changed Flag of whether the subscription can be changed to
      * @param string $new_status_or_meta The status or meta data you want to change th subscription to. Can be 'active', 'on-hold', 'cancelled', 'expired', 'trash', 'deleted', 'failed', 'new-payment-date' or some other value attached to the 'woocommerce_can_subscription_be_changed_to' filter.
      * @param object $args Set of values used in @see WC_Subscriptions_Manager::can_subscription_be_changed_to() for determining if a subscription can be changes, include:
@@ -10163,7 +10231,6 @@ class WC_Subscriptions_Change_Payment_Gateway
      * Attach WooCommerce version dependent hooks
      *
      * @since 1.0.0
-     *
      * @deprecated 1.6.4
      */
     public static function attach_dependant_hooks()
@@ -11238,11 +11305,15 @@ class WC_Subscriptions_Email_Notifications
 class WC_Subscriptions_Email
 {
     /**
+     * Used to capture the ID of a subscription that is potentially being reactivated.
+     */
+    private static int $subscription_being_reactivated_id = -1;
+    /**
      * List of all core subscription email classes.
      *
      * @var array
      */
-    public static $email_classes = ['WCS_Email_New_Renewal_Order' => \true, 'WCS_Email_New_Switch_Order' => \true, 'WCS_Email_Processing_Renewal_Order' => \true, 'WCS_Email_Completed_Renewal_Order' => \true, 'WCS_Email_Customer_On_Hold_Renewal_Order' => \true, 'WCS_Email_Completed_Switch_Order' => \true, 'WCS_Email_Customer_Renewal_Invoice' => \true, 'WCS_Email_Cancelled_Subscription' => \true, 'WCS_Email_Expired_Subscription' => \true, 'WCS_Email_On_Hold_Subscription' => \true];
+    public static $email_classes = ['WCS_Email_New_Renewal_Order' => \true, 'WCS_Email_New_Switch_Order' => \true, 'WCS_Email_Processing_Renewal_Order' => \true, 'WCS_Email_Completed_Renewal_Order' => \true, 'WCS_Email_Customer_On_Hold_Renewal_Order' => \true, 'WCS_Email_Completed_Switch_Order' => \true, 'WCS_Email_Customer_Renewal_Invoice' => \true, 'WCS_Email_Cancelled_Subscription' => \true, 'WCS_Email_Expired_Subscription' => \true, 'WCS_Email_On_Hold_Subscription' => \true, 'WCS_Email_Reactivated_Subscription' => \true];
     /**
      * Bootstraps the class and hooks required actions & filters.
      *
@@ -11300,6 +11371,34 @@ class WC_Subscriptions_Email
      * @param int $order_id The order ID.
      */
     public static function send_renewal_order_email($order_id)
+    {
+    }
+    /**
+     * Listen for subscriptions being reactivated by the customer (not the admin).
+     *
+     * This method expects to run when a customer reactivates a subscription, which specifically means the customer has
+     * taken action to move a subscription from 'pending-cancel' to 'active'.
+     *
+     * @internal This method may be moved or renamed without notice.
+     * @since    8.4.0
+     *
+     * @param WC_Subscription|mixed $subscription The subscription being examined.
+     */
+    public static function watch_for_reactivations($subscription)
+    {
+    }
+    /**
+     * Trigger the email reactivation email.
+     *
+     * This method expects to run when a customer reactivates a subscription, which specifically means the customer has
+     * taken action to move a subscription from 'pending-cancel' to 'active'.
+     *
+     * @internal This method may be moved or renamed without notice.
+     * @since    8.4.0
+     *
+     * @param WC_Subscription|mixed $subscription The subscription being examined.
+     */
+    public static function maybe_send_reactivation_email($subscription)
     {
     }
     /**
@@ -13086,6 +13185,7 @@ class WC_Subscriptions_Order
      * its own WC_Subscription object.
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5.10
+     * @deprecated 2.0 Use WC_Subscription::is_editable() instead.
      */
     public static function is_order_editable($is_editable, $order)
     {
@@ -13222,10 +13322,13 @@ class WC_Subscriptions_Order
     /**
      * Checks an order to see if it contains a subscription.
      *
+     * @version    1.0.0 Migrated from WooCommerce Subscriptions v1.2
+     * @since      1.0.0 Migrated from WooCommerce Subscriptions v1.0
+     * @deprecated 2.0 Use wcs_order_contains_subscription() instead.
+     *
      * @param mixed $order A WC_Order object or the ID of the order which the subscription was purchased in.
+     *
      * @return bool True if the order contains a subscription, otherwise false.
-     * @version 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
      */
     public static function order_contains_subscription($order)
     {
@@ -13236,7 +13339,8 @@ class WC_Subscriptions_Order
      *
      * With the advent of a separate subscription object in 2.0, this became unnecessary.
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.4
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.4
+     * @deprecated 2.0
      */
     public static function set_recurring_payment_method($order_id)
     {
@@ -13245,8 +13349,10 @@ class WC_Subscriptions_Order
      * Checks if an order contains an in active subscription and if it does, denies download access
      * to files purchased on the order.
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.3
+     * @deprecated 2.0
+     *
      * @return bool False if the order contains a subscription that has expired or is cancelled/on-hold, otherwise, the original value of $download_permitted
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.3
      */
     public static function is_download_permitted($download_permitted, $order)
     {
@@ -13257,10 +13363,13 @@ class WC_Subscriptions_Order
      * Deprecated because editing a subscription's values is now done from the Edit Subscription screen and those values
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
      *
-     * @param WC_Order_Item $item
-     * @param int $item_id An order_item_id as returned by the insert statement of @see woocommerce_add_order_item()
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2.5
      * @version 1.0.0 - Migrated from WooCommerce Subscriptions v1.4
+     * @deprecated 2.0
+     *
+     * @param WC_Order_Item $item
+     * @param int $item_id An order_item_id as returned by the insert statement of @see woocommerce_add_order_item()
+     *
      * @return void
      */
     public static function prefill_order_item_meta($item, $item_id)
@@ -13273,7 +13382,10 @@ class WC_Subscriptions_Order
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
      *
      * Based on the @see woocommerce_calc_line_taxes() function.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2.4
+     *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2.4
+     * @deprecated 2.0
+     *
      * @return void
      */
     public static function calculate_recurring_line_taxes()
@@ -13286,6 +13398,8 @@ class WC_Subscriptions_Order
      *
      * Deprecated because editing a subscription's values is now done from the Edit Subscription screen and those values
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
+     *
+     * @deprecated 2.0
      *
      * @return void
      */
@@ -13300,6 +13414,8 @@ class WC_Subscriptions_Order
      * Deprecated because editing a subscription's values is now done from the Edit Subscription screen and those values
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
      *
+     * @deprecated 2.0
+     *
      * @return void
      */
     public static function add_line_tax()
@@ -13310,6 +13426,8 @@ class WC_Subscriptions_Order
      *
      * Deprecated because editing a subscription's values is now done from the Edit Subscription screen and those values
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
+     *
+     * @deprecated 2.0
      *
      * @param int $post_id The post ID of the shop_order post object.
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2.4
@@ -13326,6 +13444,8 @@ class WC_Subscriptions_Order
      * Deprecated because editing a subscription's values is now done from the Edit Subscription screen and those values
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
      *
+     * @deprecated 2.0
+     *
      * @param int $post_id The ID of the post which is the WC_Order object.
      * @param Object $post The post object of the order.
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.1
@@ -13339,6 +13459,8 @@ class WC_Subscriptions_Order
      * Deprecated because editing a subscription's values is now done from the Edit Subscription screen and those values
      * are stored against a 'shop_subscription' post, not the 'shop_order' used to purchase the subscription.
      *
+     * @deprecated 2.0
+     *
      * @param int $post_id The ID of the post which is the WC_Order object.
      * @param Object $post The post object of the order.
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2.4
@@ -13349,6 +13471,8 @@ class WC_Subscriptions_Order
     /**
      * Checks if a subscription requires manual payment because the payment gateway used to purchase the subscription
      * did not support automatic payments at the time of the subscription sign up. Or because we're on a staging site.
+     *
+     * @deprecated 2.0 Use WC_Subscription::is_manual() instead.
      *
      * @param mixed $order A WC_Order object or the ID of the order which the subscription was purchased in.
      * @return bool True if the subscription exists and requires manual payments, false if the subscription uses automatic payments (defaults to false for backward compatibility).
@@ -13363,6 +13487,8 @@ class WC_Subscriptions_Order
      * This may return 0 if there is a free trial period and no sign up fee, otherwise it will be the sum of the sign up
      * fee and price per period. This function should be used by payment gateways for the initial payment.
      *
+     * @deprecated 2.0 Use WC_Order::get_total() instead.
+     *
      * @param mixed $order A WC_Order object or the ID of the order which the subscription was purchased in.
      * @param int $product_id The ID of the product.
      * @return float The total initial amount charged when the subscription product in the order was first purchased, if any.
@@ -13374,10 +13500,13 @@ class WC_Subscriptions_Order
     /**
      * Returns the recurring amount for an item
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the item on the subscription object instead.
+     *
      * @param WC_Order $order A WC_Order object
      * @param int $product_id The product/post ID of a subscription
+     *
      * @return float The total amount to be charged for each billing period, if any, not including failed payments.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_item_recurring_amount($order, $product_id)
     {
@@ -13385,9 +13514,11 @@ class WC_Subscriptions_Order
     /**
      * Returns the proportion of cart discount that is recurring for the product specified with $product_id
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_recurring_discount_cart($order, $product_id = 0)
     {
@@ -13395,9 +13526,12 @@ class WC_Subscriptions_Order
     /**
      * Returns the proportion of cart discount tax that is recurring for the product specified with $product_id
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     *
      */
     public static function get_recurring_discount_cart_tax($order, $product_id = 0)
     {
@@ -13405,9 +13539,11 @@ class WC_Subscriptions_Order
     /**
      * Returns the proportion of total discount that is recurring for the product specified with $product_id
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_recurring_discount_total($order, $product_id = 0)
     {
@@ -13417,9 +13553,11 @@ class WC_Subscriptions_Order
      * to recurring payments, and only 1 subscription can be purchased at a time,
      * this is equal to @see WC_Order::get_total_tax()
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_recurring_shipping_tax_total($order, $product_id = 0)
     {
@@ -13429,15 +13567,19 @@ class WC_Subscriptions_Order
      * payments, and only 1 subscription can be purchased at a time, this is
      * equal to @see WC_Order::get_total_shipping()
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_recurring_shipping_total($order, $product_id = 0)
     {
     }
     /**
      * Return an array of shipping costs within this order.
+     *
+     * @deprecated 2.0 Use the shipping for each individual subscription object instead.
      *
      * @return array
      */
@@ -13447,6 +13589,8 @@ class WC_Subscriptions_Order
     /**
      * Returns an array of taxes on an order with their recurring totals.
      *
+     * @deprecated 2.0 Use the taxes for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
@@ -13455,10 +13599,11 @@ class WC_Subscriptions_Order
     }
     /**
      * Returns the proportion of total tax on an order that is recurring for the product specified with $product_id
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
      *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_recurring_total_tax($order, $product_id = 0)
     {
@@ -13466,9 +13611,11 @@ class WC_Subscriptions_Order
     /**
      * Returns the proportion of total before tax on an order that is recurring for the product specified with $product_id
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the value for the subscription object instead.
+     *
      * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @param int $product_id The ID of the product.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
      */
     public static function get_recurring_total_ex_tax($order, $product_id = 0)
     {
@@ -13486,10 +13633,13 @@ class WC_Subscriptions_Order
     /**
      * Creates a string representation of the subscription period/term for each item in the cart
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+     * @deprecated 2.0 Use WC_Subscription::get_formatted_order_total() instead.
+     *
      * @param WC_Order $order A WC_Order object.
      * @param mixed $deprecated_price Never used.
      * @param mixed $deprecated_sign_up_fee Never used.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+     *
      */
     public static function get_order_subscription_string($order, $deprecated_price = '', $deprecated_sign_up_fee = '')
     {
@@ -13497,8 +13647,10 @@ class WC_Subscriptions_Order
     /**
      * Returns an array of items in an order which are recurring along with their recurring totals.
      *
-     * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0 Use the items on each individual subscription object instead.
+     *
+     * @param WC_Order|int $order A WC_Order object or ID of a WC_Order order.
      */
     public static function get_recurring_items($order)
     {
@@ -13506,10 +13658,13 @@ class WC_Subscriptions_Order
     /**
      * Returns the period (e.g. month) for a each subscription product in an order.
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+     * @deprecated 2.0 Use the billing period for each individual subscription object instead.
+     *
      * @param mixed $order A WC_Order object or the ID of the order which the subscription was purchased in.
      * @param int $product_id (optional) The post ID of the subscription WC_Product object purchased in the order. Defaults to the ID of the first product purchased in the order.
+     *
      * @return string A string representation of the period for the subscription, i.e. day, week, month or year.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
      */
     public static function get_subscription_period($order, $product_id = 0)
     {
@@ -14342,6 +14497,8 @@ class WC_Subscriptions_Product
     /**
      * Check if the current session has an order awaiting payment for a subscription to a specific product line item.
      *
+     * @deprecated 2.1 Use WCS_Limiter::order_awaiting_payment_for_product()
+     *
      * @return bool
      **/
     protected static function order_awaiting_payment_for_product($product_id)
@@ -14350,6 +14507,7 @@ class WC_Subscriptions_Product
     /**
      * Returns the sign up fee (including tax) by filtering the products price used in
      * @see WC_Product::get_price_including_tax( $qty )
+     * @deprecated 2.2.0
      *
      * @return string
      */
@@ -14359,6 +14517,7 @@ class WC_Subscriptions_Product
     /**
      * Returns the sign up fee (excluding tax) by filtering the products price used in
      * @see WC_Product::get_price_excluding_tax( $qty )
+     * @deprecated 2.2.0
      *
      * @return string
      */
@@ -14618,11 +14777,16 @@ class WC_Subscriptions_Renewal_Order
     /**
      * Check if a given order is a subscription renewal order and optionally, if it is a renewal order of a certain role.
      *
+     * @since      1.2
+     * @deprecated 2.0 Use wcs_order_contains_resubscribe() and wcs_order_contains_renewal() instead.
+     *
      * @param WC_Order|int $order The WC_Order object or ID of a WC_Order order.
-     * @param array $args (optional) An array of name => value flags:
-     *         'order_role' string (optional) A specific role to check the order against. Either 'parent' or 'child'.
-     *         'via_checkout' Indicates whether to check if the renewal order was via the cart/checkout process.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @param array        $args  {
+     *     An optional array of name => value flags.
+     *
+     *     @type string $order_role   A specific role to check the order against. Either 'parent' or 'child'. Optional.
+     *     @type bool   $via_checkout Indicates whether to check if the renewal order was via the cart/checkout process.
+     * }
      */
     public static function is_renewal($order, $args = array())
     {
@@ -14666,9 +14830,10 @@ class WC_Subscriptions_Renewal_Order
      * @see WC_Subscriptions_Manager::process_subscription_payments_on_order() function would
      * never be called. This function makes sure it is called.
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0
+     *
      * @param int $order_id The ID of a WC_Order object.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
-     * @deprecated 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
      */
     public static function process_failed_renewal_order_payment($order_id)
     {
@@ -14676,9 +14841,10 @@ class WC_Subscriptions_Renewal_Order
     /**
      * Records manual payment of a renewal order against a subscription.
      *
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.2
+     * @deprecated 2.0
+     *
      * @param int $order_id The ID of a WC_Order object.
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.2
-     * @deprecated 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
      */
     public static function maybe_record_renewal_order_payment($order_id)
     {
@@ -14718,7 +14884,8 @@ class WC_Subscriptions_Renewal_Order
     /**
      * Trigger a hook when a subscription suspended due to a failed renewal payment is reactivated
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.3
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.3
+     * @deprecated 2.0 Use WC_Subscriptions_Renewal_Order::maybe_record_subscription_payment() instead.
      */
     public static function trigger_processed_failed_renewal_order_payment_hook($user_id, $subscription_key)
     {
@@ -15218,6 +15385,7 @@ class WC_Subscriptions_Synchroniser
      * are synced and the order total is zero.
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5.17
+     * @deprecated 2.1.3 Use WC_Subscriptions_Order::maybe_autocomplete_order().
      */
     public static function order_autocomplete($new_order_status, $order_id)
     {
@@ -16232,6 +16400,8 @@ class WCS_Cached_Data_Manager extends \WCS_Cache_Manager
     /**
      * Clearing cache when a post is deleted
      *
+     * @deprecated 2.3.0
+     *
      * @param int     $post_id The ID of a post
      * @param WP_Post $post    The post object (on certain hooks).
      */
@@ -16271,6 +16441,8 @@ class WCS_Cached_Data_Manager extends \WCS_Cache_Manager
     /**
      * If the log is bigger than a threshold it will be
      * truncated to 0 bytes.
+     *
+     * @deprecated 6.0.0
      */
     public static function cleanup_logs()
     {
@@ -16278,7 +16450,8 @@ class WCS_Cached_Data_Manager extends \WCS_Cache_Manager
     /**
      * Check once each week if the log file has exceeded the limits.
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.2.9
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v2.2.9
+     * @deprecated 6.0.0
      */
     public function initialize_cron_check_size()
     {
@@ -17776,6 +17949,26 @@ class WCS_Limiter
     {
     }
     /**
+     * Checks if the session contains a renewal for a given product.
+     * Used for the pay for order flow.
+     *
+     * @param WC_Product $product The product to check.
+     * @return bool
+     */
+    private static function session_contains_renewal($product)
+    {
+    }
+    /**
+     * Checks if the session contains a resubscribe for a given product.
+     * Used for the pay for order flow with limited subscriptions products.
+     *
+     * @param WC_Product $product The product to check.
+     * @return bool
+     */
+    private static function session_contains_resubscribe($product)
+    {
+    }
+    /**
      * Canonical is_purchasable method to be called by product classes.
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.1
@@ -17790,7 +17983,9 @@ class WCS_Limiter
     /**
      * If a product is limited and the customer already has a subscription, mark it as not purchasable.
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.1, Moved from WC_Subscriptions_Product
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v2.1, Moved from WC_Subscriptions_Product
+     * @deprecated 8.0.0 Use WCS_Limiter::is_product_limited().
+     *
      * @return bool
      */
     public static function is_purchasable_product($is_purchasable, $product)
@@ -17818,7 +18013,9 @@ class WCS_Limiter
     /**
      * Determines whether a product is purchasable based on whether the cart is to resubscribe or renew.
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.1, Combines WCS_Cart_Renewal::is_purchasable and WCS_Cart_Resubscribe::is_purchasable
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v2.1, Combines WCS_Cart_Renewal::is_purchasable and WCS_Cart_Resubscribe::is_purchasable
+     * @deprecated 1.0.0 Use WCS_Limiter::is_product_limited().
+     *
      * @return bool
      */
     public static function is_purchasable_renewal($is_purchasable, $product)
@@ -17835,11 +18032,21 @@ class WCS_Limiter
     {
     }
     /**
+     * Check if we're currently paying for a failed renewal order containing the product.
+     *
+     * @since 8.3.0 - Migrated from WooCommerce Subscriptions v2.1.0
+     * @param WC_Product $product The product to check.
+     * @return bool
+     */
+    protected static function is_paying_for_failed_renewal_order($product)
+    {
+    }
+    /**
      * Filters the order statuses that enable the order again button and functionality.
      *
      * This function will return no statuses if the order contains non purchasable or limited products.
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v3.0.2
+     * @since 8.3.0 - Migrated from WooCommerce Subscriptions v3.0.2
      *
      * @param array $statuses The order statuses that enable the order again button.
      * @return array $statuses An empty array if the order contains limited products, otherwise the default statuses are returned.
@@ -17896,6 +18103,12 @@ class WCS_Modal
      * @var array
      */
     private $actions = array();
+    /**
+     * A unique ID for the modal to use in HTML ID attribute.
+     *
+     * @var string
+     */
+    private $id = '';
     /**
      * Registers the scripts and stylesheets needed to display the modals.
      *
@@ -18009,6 +18222,28 @@ class WCS_Modal
      * @return string The trigger element's selector.
      */
     public function get_trigger()
+    {
+    }
+    /**
+     * Sets the modal's unique ID.
+     *
+     * This is used for the actual HTML ID attribute, and so should follow the normal CSS identifier rules.
+     *
+     * @since 8.2.0
+     *
+     * @param string $id The modal's unique ID.
+     */
+    public function set_id($id)
+    {
+    }
+    /**
+     * Returns the modal's unique ID.
+     *
+     * @since 8.2.0
+     *
+     * @return string The modal's unique ID.
+     */
+    public function get_id()
     {
     }
     /**
@@ -22344,6 +22579,71 @@ class WCS_Email_Processing_Renewal_Order extends \WC_Email_Customer_Processing_O
     }
 }
 /**
+ * Reactivated Subscription Email
+ *
+ * An email sent to the admin when a subscription is reactivated (in the sense that a customer reactivates a
+ * subscription which was pending cancellation).
+ *
+ * @since 8.4.0
+ */
+class WCS_Email_Reactivated_Subscription extends \WC_Email
+{
+    /**
+     * Sets up the email object.
+     */
+    public function __construct()
+    {
+    }
+    /**
+     * Get the default e-mail subject.
+     *
+     * @return string
+     */
+    public function get_default_subject()
+    {
+    }
+    /**
+     * Get the default e-mail heading.
+     *
+     * @return string
+     */
+    public function get_default_heading()
+    {
+    }
+    /**
+     * Runs when the email is triggered.
+     *
+     * @return void
+     */
+    public function trigger($subscription)
+    {
+    }
+    /**
+     * Get the HTML version of the content.
+     *
+     * @return string
+     */
+    public function get_content_html()
+    {
+    }
+    /**
+     * Get the plain-text version of the content.
+     *
+     * @return string
+     */
+    public function get_content_plain()
+    {
+    }
+    /**
+     * Initialise fields used to configure the email.
+     *
+     * @return void
+     */
+    public function init_form_fields()
+    {
+    }
+}
+/**
  * Subscriptions Core Payment Gateways
  * Hooks into the WooCommerce payment gateways class to add subscription specific functionality.
  *
@@ -25660,7 +25960,7 @@ class WCS_Plugin_Upgrade_7_8_0
     {
     }
 }
-class WCS_Plugin_Upgrade_8_1_0
+class WCS_Plugin_Upgrade_8_3_0
 {
     /**
      * Check if the Gifting plugin is enabled and update the settings.
@@ -26760,6 +27060,43 @@ class WCS_Upgrade_Subscription_Post_Author extends \WCS_Background_Upgrader
     {
     }
 }
+class WC_Subscription_Downloads_Admin_Welcome_Announcement
+{
+    /**
+     * Initialize the tour handler
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Enqueue required scripts and styles
+     */
+    public static function enqueue_scripts()
+    {
+    }
+    /**
+     * Output the tour HTML in the admin footer
+     */
+    public static function output_tour()
+    {
+    }
+    /**
+     * Checks if the welcome tour has been dismissed.
+     *
+     * @return bool
+     */
+    public static function is_welcome_announcement_dismissed()
+    {
+    }
+    /**
+     * Checks if the current screen is WooCommerce Admin or subscriptions listing.
+     *
+     * @return bool
+     */
+    private static function is_woocommerce_admin_or_subscriptions_listing()
+    {
+    }
+}
 /**
  * WooCommerce Subscription Downloads Ajax.
  *
@@ -26779,6 +27116,14 @@ class WC_Subscription_Downloads_Ajax
      * Search subscription products.
      */
     public function search_subscriptions()
+    {
+    }
+    /**
+     * Searches for downloadable products that are simple or variants.
+     *
+     * @return void
+     */
+    public function search_downloadable_products(): void
     {
     }
 }
@@ -26885,11 +27230,14 @@ class WC_Subscription_Downloads_Order
  * WooCommerce Subscription Downloads Products.
  *
  * @package  WC_Subscription_Downloads_Products
- * @category Products
- * @author   WooThemes
  */
 class WC_Subscription_Downloads_Products
 {
+    public const EDITOR_UPDATE = 'wcsubs_subscription_download_relationships';
+    public const RELATIONSHIP_DOWNLOAD_TO_SUB = 'download-to-sub';
+    public const RELATIONSHIP_VAR_DOWNLOAD_TO_SUB = 'var-download-to-sub';
+    public const RELATIONSHIP_SUB_TO_DOWNLOAD = 'sub-to-download';
+    public const RELATIONSHIP_VAR_SUB_TO_DOWNLOAD = 'var-sub-to-download';
     /**
      * Products actions.
      */
@@ -26900,11 +27248,56 @@ class WC_Subscription_Downloads_Products
     {
     }
     /**
-     * Product screen scripts.
+     * Handle product save - generic handler for all product updates.
+     *
+     * @param int $post_id Post ID.
      *
      * @return void
      */
-    public function scripts()
+    public function handle_product_save($post_id)
+    {
+    }
+    /**
+     * Handle product variation save - generic handler for all variation updates.
+     *
+     * @param int $post_id Post ID.
+     *
+     * @return void
+     */
+    public function handle_product_variation_save($post_id)
+    {
+    }
+    /**
+     * Handle save for downloadable products (simple or variation).
+     * These products link TO subscription products.
+     *
+     * @param int $product_id Product or variation ID.
+     *
+     * @return void
+     */
+    private function handle_downloadable_product_save($product_id)
+    {
+    }
+    /**
+     * Handle save for subscription products (simple subscription or variation).
+     * These products link TO downloadable products.
+     *
+     * @param int $product_id Subscription product or variation ID.
+     *
+     * @return void
+     */
+    private function handle_subscription_product_save($product_id)
+    {
+    }
+    /**
+     * Assess downloadable product status and adjust permissions accordingly.
+     * Called when no form data is available (e.g., status change, REST API update, file changes).
+     *
+     * @param int $product_id Product ID.
+     *
+     * @return void
+     */
+    private function assess_downloadable_product_status($product_id)
     {
     }
     /**
@@ -26917,6 +27310,25 @@ class WC_Subscription_Downloads_Products
      * Variable product write panel options.
      */
     public function variable_write_panel_options($loop, $variation_data, $variation)
+    {
+    }
+    /**
+     * Adds a field with which to link the subscription product (the product being edited) with zero-or-many
+     * downloadable products.
+     *
+     * @return void
+     */
+    public function subscription_product_editor_ui(): void
+    {
+    }
+    /**
+     * @param int     $loop
+     * @param array   $variation_data
+     * @param WP_Post $variation
+     *
+     * @return void
+     */
+    public function variable_subscription_product_editor_ui($loop, $variation_data, $variation): void
     {
     }
     /**
@@ -26942,14 +27354,76 @@ class WC_Subscription_Downloads_Products
     {
     }
     /**
-     * Update subscription downloads table and orders.
+     * Update subscription downloads table and orders according in respect to the described relationship between a
+     * regular product and zero-to-many regular subscription products.
      *
-     * @param  int $product_id
-     * @param  array $subscriptions
+     * @param  int   $product_id    The downloadable product ID.
+     * @param  array $subscriptions Subscription product IDs.
      *
      * @return void
      */
     protected function update_subscription_downloads($product_id, $subscriptions)
+    {
+    }
+    /**
+     * Update subscription downloads table and orders according in respect to the described relationship between a
+     * subscription product and zero-to-many regular products.
+     *
+     * @param int   $subscription_product_id Subscription product ID.
+     * @param int[] $new_ids                 IDs for downloadable products that should be associated with the subscription product.
+     *
+     * @return void
+     */
+    private function update_subscription_products(int $subscription_product_id, array $new_ids): void
+    {
+    }
+    /**
+     * Deletes relationships that exist between any of the supplied subscription IDs and any of the supplied product
+     * IDs.
+     *
+     * The most common use case will be to supply a single subscription ID and one-or-more product IDs, or else the
+     * inverse.
+     *
+     * @param int[] $subscription_ids
+     * @param int[] $product_ids
+     *
+     * @return void
+     */
+    private function delete_relationships(array $subscription_ids, array $product_ids): void
+    {
+    }
+    /**
+     * Revoke download permissions for a product across all related subscriptions.
+     *
+     * @param int $product_id Product ID.
+     *
+     * @return void
+     */
+    private function revoke_permissions_for_product($product_id)
+    {
+    }
+    /**
+     * Grant download permissions for a product across all related subscriptions.
+     *
+     * @param int $product_id Product ID.
+     *
+     * @return void
+     */
+    private function grant_permissions_for_product($product_id)
+    {
+    }
+    /**
+     * Adds relationships between the specified subscription and product IDs.
+     *
+     * The most common use case will be to supply a single subscription ID and one-or-more product IDs, or else the
+     * inverse.
+     *
+     * @param int[] $subscription_ids
+     * @param int[] $product_ids
+     *
+     * @return void
+     */
+    private function create_relationships(array $subscription_ids, array $product_ids): void
     {
     }
     /**
@@ -26960,17 +27434,6 @@ class WC_Subscription_Downloads_Products
      * @return void
      */
     public function save_simple_product_data($product_id)
-    {
-    }
-    /**
-     * Save variable product data.
-     *
-     * @param  int $variation_id
-     * @param  int $index
-     *
-     * @return void
-     */
-    public function save_variation_product_data($variation_id, $index)
     {
     }
     /**
@@ -26992,6 +27455,44 @@ class WC_Subscription_Downloads_Products
     protected function get_str_variation_attributes($product_variation)
     {
     }
+    /**
+     * Deprecated, do not use. Previously took care of saving product data for variations.
+     *
+     * @deprecated 8.3.0
+     *
+     * @param int $variation_id
+     * @param int $index
+     *
+     * @return void
+     */
+    // phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+    public function save_variation_product_data($variation_id, $index)
+    {
+    }
+    /**
+     * Deprecated, do not use. Previously took care of saving product data.
+     *
+     * @deprecated 8.3.0
+     *
+     * @param int      $subscription_product_id
+     * @param int|null $index
+     *
+     * @return void
+     */
+    // phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+    public function save_subscription_product_data(int $subscription_product_id, ?int $index = \null)
+    {
+    }
+    /**
+     * Deprecated, do not use. Previously set up assets for the Subscription Downloads extension.
+     *
+     * @deprecated 8.3.0
+     *
+     * @return void
+     */
+    public function scripts()
+    {
+    }
 }
 /**
  * Registers and manages settings related to linked downloadable files functionality.
@@ -27001,6 +27502,14 @@ class WC_Subscription_Downloads_Products
 class WC_Subscription_Downloads_Settings
 {
     public function __construct()
+    {
+    }
+    /**
+     * Check if WooCommerce Subscription Downloads plugin is enabled and add a warning about the bundled feature if it is.
+     *
+     * @since 8.0.0
+     */
+    public static function add_notice_about_bundled_feature()
     {
     }
     /**
@@ -27054,7 +27563,7 @@ class WC_Subscription_Downloads
     {
     }
     /**
-     * Get subscriptions from a downloadable product.
+     * Given the ID of a downloadable product, returns an array of linked subscription product IDs.
      *
      * @param  int $product_id
      *
@@ -27274,8 +27783,10 @@ class WCS_Cart_Early_Renewal extends \WCS_Cart_Renewal
      * Reactivates an on hold subscription when an early renewal order
      * is cancelled by the user.
      *
+     * @since      2.3.0
+     * @deprecated 5.2.0
+     *
      * @param int $order_id The WC Order ID which contains an early renewal.
-     * @since 2.3.0
      */
     public function maybe_reactivate_subscription($order_id)
     {
@@ -27283,9 +27794,11 @@ class WCS_Cart_Early_Renewal extends \WCS_Cart_Renewal
     /**
      * Records an early renewal against order created on checkout (only for WooCommerce < 3.0).
      *
+     * @since      2.3.0
+     * @deprecated 5.2.0 Use WCS_Cart_Early_Renewal::add_early_renewal_metadata_to_order() instead.
+     *
      * @param int $order_id The post_id of a shop_order post/WC_Order object.
      * @param array $posted_data The data posted on checkout.
-     * @since 2.3.0
      */
     public function maybe_record_early_renewal($order_id, $posted_data)
     {
@@ -27296,10 +27809,13 @@ class WCS_Cart_Early_Renewal extends \WCS_Cart_Renewal
      * Renewal orders are usually not cancellable because @see WCS_Cart_Renewal::filter_my_account_my_orders_actions() prevents it.
      * In the case of early renewals, the customer has opted for early renewal and so should be able to cancel it.
      *
+     * @since      2.3.0
+     * @deprecated 5.6.0 Use WCS_Cart_Early_Renewal::filter_early_renewal_order_actions() instead.
+     *
      * @param array $actions A list of actions customers can make on an order from their My Account page
      * @param WC_Order $order The order the list of actions relate to.
+     *
      * @return array $actions
-     * @since 2.3.0
      */
     public static function add_cancel_order_action($actions, $order)
     {
@@ -27848,24 +28364,32 @@ class WCS_Gifting
     }
     /**
      * Register/queue admin scripts.
+     *
+     * @deprecated 2.0.0 Use WCSG_Admin::enqueue_scripts() instead.
      */
     public static function admin_scripts()
     {
     }
     /**
      * Install wcsg
+     *
+     * @deprecated 2.0.0 Use WCS_Gifting::maybe_activate() instead.
      */
     public static function wcsg_install()
     {
     }
     /**
      * Flush rewrite rules if they haven't been flushed since plugin activation
+     *
+     * @deprecated 2.0.0 Use flush_rewrite_rules() instead.
      */
     public static function maybe_flush_rewrite_rules()
     {
     }
     /**
      * Overrides the default recent order template for gifted subscriptions
+     *
+     * @deprecated 2.0.0 Use WCSG_Template_Loader::get_recent_orders_template() instead.
      *
      * @param string $located       Path to template.
      * @param string $template_name Template name.
@@ -29467,6 +29991,26 @@ class WCSG_Email_Completed_Renewal_Order extends \WCS_Email_Completed_Renewal_Or
     {
     }
     /**
+     * Get the default e-mail subject.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_subject($paid = \false)
+    {
+    }
+    /**
+     * Get the default e-mail heading.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_heading($paid = \false)
+    {
+    }
+    /**
      * Trigger function.
      *
      * @param int    $order_id Order ID.
@@ -29518,6 +30062,26 @@ class WCSG_Email_Customer_New_Account extends \WC_Email
     {
     }
     /**
+     * Get the default e-mail subject.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_subject($paid = \false)
+    {
+    }
+    /**
+     * Get the default e-mail heading.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_heading($paid = \false)
+    {
+    }
+    /**
      * Trigger function.
      *
      * @param int    $user_id                User ID.
@@ -29564,6 +30128,26 @@ class WCSG_Email_Processing_Renewal_Order extends \WCS_Email_Processing_Renewal_
     {
     }
     /**
+     * Get the default e-mail subject.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_subject($paid = \false)
+    {
+    }
+    /**
+     * Get the default e-mail heading.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_heading($paid = \false)
+    {
+    }
+    /**
      * Trigger function.
      *
      * @param int           $order_id Order ID.
@@ -29606,6 +30190,26 @@ class WCSG_Email_Recipient_New_Initial_Order extends \WC_Email
      * Create an instance of the class.
      */
     public function __construct()
+    {
+    }
+    /**
+     * Get the default e-mail subject.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_subject($paid = \false)
+    {
+    }
+    /**
+     * Get the default e-mail heading.
+     *
+     * @param bool $paid Whether the order has been paid or not.
+     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.5.3
+     * @return string
+     */
+    public function get_default_heading($paid = \false)
     {
     }
     /**
@@ -31276,6 +31880,18 @@ class WC_Subscriptions_Switcher
     {
     }
     /**
+     * Add hidden form inputs for subscription switch parameters.
+     *
+     * When a customer is switching subscriptions, the switch parameters are passed via URL query arguments.
+     * This method outputs them as hidden form inputs so they're included when AJAX add-to-cart plugins
+     * serialize and submit the form via POST.
+     *
+     * @since 8.3.0
+     */
+    public static function add_switch_hidden_inputs()
+    {
+    }
+    /**
      * The link for switching a subscription - the product page for variable subscriptions, or grouped product page for grouped subscriptions.
      *
      * @param WC_Subscription $subscription An instance of WC_Subscription
@@ -31393,10 +32009,12 @@ class WC_Subscriptions_Switcher
      * To prorate sign-up fee and recurring amounts correctly when the customer switches a subscription multiple times, keep a record of the
      * amount for each on the order item.
      *
+     * @since      2.0
+     * @deprecated 2.2.0 Use WC_Subscriptions_Switcher::add_line_item_meta() instead.
+     *
      * @param int $order_item_id The ID of a WC_Order_Item object.
      * @param array $cart_item The cart item's data.
      * @param string $cart_item_key The hash used to identify the item in the cart
-     * @since 2.0
      */
     public static function add_order_item_meta($order_item_id, $cart_item, $cart_item_key)
     {
@@ -31425,10 +32043,12 @@ class WC_Subscriptions_Switcher
      * Subscription items on a new billing schedule are left to be added as new subscriptions, but we also
      * want to keep a record of them being a switch, so we do that here.
      *
+     * @since      2.0
+     * @deprecated 2.2.0 Use WC_Subscriptions_Switcher::add_line_item_meta() instead.
+     *
      * @param int $item_id The ID of a WC_Order_Item object.
      * @param array $cart_item The cart item's data.
      * @param string $cart_item_key The hash used to identify the item in the cart
-     * @since 2.0
      */
     public static function set_subscription_item_meta($item_id, $cart_item, $cart_item_key)
     {
@@ -33824,7 +34444,10 @@ function wcs_get_calling_function_name()
  *
  * Handy when data cached in a transient will be valid even if the transient has expired.
  *
+ * @deprecated 2.3.3
+ *
  * @param string $transient_key The key used to set/get the transient via get_transient()/set_transient()
+ *
  * @return mixed If data exists in a transient, the value of the transient, else boolean false.
  */
 function wcs_get_transient_even_if_expired($transient_key)
@@ -33997,7 +34620,10 @@ function wcs_create_order_from_subscription($subscription, $type)
  * Function to create a post title based on the type and the current date and time for new orders. By
  * default it's either renewal or resubscribe orders.
  *
+ * @deprecated 2.2.0
+ *
  * @param  string $type type of new order. By default 'renewal_order'|'resubscribe_order'
+ *
  * @return string       new title for a post
  */
 function wcs_get_new_order_title($type)
@@ -34089,10 +34715,13 @@ function wcs_update_order_item_type($item_id, $new_type, $order_or_subscription_
 /**
  * Get an instance of WC_Order_Item_Meta for an order item
  *
+ * @since      1.0.0 - Migrated from WooCommerce Subscriptions v2.0
+ * @deprecated 2.2.9
+ *
  * @param  WC_Order_Item $item
  * @param  WC_Product $product
+ *
  * @return WC_Order_Item_Meta
- * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
  */
 function wcs_get_order_item_meta($item, $product = \null)
 {
@@ -34131,8 +34760,11 @@ function wcs_display_item_meta($item, $order)
  * Display item download links in a version compatible way.
  *
  * @since  1.0.0 - Migrated from WooCommerce Subscriptions v2.2.0
+ * @deprecated 2.5.0
+ *
  * @param  WC_Order_Item $item
  * @param  WC_Order $order
+ *
  * @return void
  */
 function wcs_display_item_downloads($item, $order)
@@ -35081,6 +35713,7 @@ function wcs_get_users_subscriptions($user_id = 0)
  * Get subscription IDs for the given user.
  *
  * @author Jeremy Pry
+ * @deprecated 2.3.0 Use WCS_Customer_Store::instance()->get_users_subscription_ids()
  *
  * @param int $user_id The ID of the user whose subscriptions you want.
  *
@@ -35093,6 +35726,7 @@ function wcs_get_users_subscription_ids($user_id)
  * Get subscription IDs for a user using caching.
  *
  * @author Jeremy Pry
+ * @deprecated 2.3.0 Use WCS_Customer_Store::instance()->get_users_subscription_ids()
  *
  * @param int $user_id The ID of the user whose subscriptions you want.
  *
