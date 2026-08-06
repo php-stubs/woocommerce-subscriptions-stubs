@@ -499,7 +499,7 @@ class WCS_Report_Subscription_By_Customer extends \WP_List_Table
     /**
      * Get column value.
      *
-     * @param WP_User $user
+     * @param stdClass $user
      * @param string $column_name
      * @return string
      */
@@ -565,6 +565,8 @@ class WCS_Report_Subscription_By_Customer extends \WP_List_Table
     }
     /**
      * Fetch subscriptions by customer.
+     *
+     * Records for deleted customers will be grouped under customer_id 0 (zero).
      *
      * @param array $query_options The query options.
      * @return array The subscriptions by customer.
@@ -1159,6 +1161,5788 @@ class WCS_Report_Upcoming_Recurring_Revenue extends \WC_Admin_Report
     {
     }
 }
+/**
+ * Admin includes and hooks.
+ *
+ * @class    WCS_ATT_Admin_Ajax
+ * @version  3.2.1
+ */
+class WCS_ATT_Admin_Ajax
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Add hooks.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Notices.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Dismisses notices.
+     *
+     * @since  APFS 2.2.0
+     *
+     * @return void
+     */
+    public static function dismiss_notice()
+    {
+    }
+}
+/**
+ * Admin notices handling.
+ *
+ * @class    WCS_ATT_Admin_Notices
+ * @version  9.0.0
+ */
+class WCS_ATT_Admin_Notices
+{
+    /**
+     * Notices presisting on the next request.
+     *
+     * @var array
+     */
+    public static $meta_box_notices = array();
+    /**
+     * Notices displayed on the current request.
+     *
+     * @var array
+     */
+    public static $admin_notices = array();
+    /**
+     * Dismissible notices displayed on the current request.
+     *
+     * @var array
+     */
+    public static $dismissed_notices = array();
+    /**
+     * Constructor.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Add a notice/error.
+     *
+     * @param  string  $text
+     * @param  mixed   $args
+     * @param  boolean $save_notice
+     */
+    public static function add_notice($text, $args, $save_notice = \false)
+    {
+    }
+    /**
+     * Checks if a dismissible notice has been dismissed in the past.
+     *
+     * @param  string $notice_name
+     * @return boolean
+     */
+    public static function is_dismissible_notice_dismissed($notice_name)
+    {
+    }
+    /**
+     * Save errors to an option.
+     */
+    public static function save_notices()
+    {
+    }
+    /**
+     * Show any stored error messages.
+     */
+    public static function output_notices()
+    {
+    }
+    /**
+     * Add a dimissible notice/error.
+     *
+     * @param  string $text
+     * @param  mixed  $args
+     */
+    public static function add_dismissible_notice($text, $args)
+    {
+    }
+    /**
+     * Remove a dismissible notice.
+     *
+     * @param  string $notice_name
+     */
+    public static function remove_dismissible_notice($notice_name)
+    {
+    }
+    /**
+     * Dismisses a notice.
+     *
+     * @param  string $notice
+     */
+    public static function dismiss_notice($notice)
+    {
+    }
+}
+/**
+ * WCS_ATT_Admin_Welcome_Announcement class.
+ */
+class WCS_ATT_Admin_Welcome_Announcement
+{
+    /**
+     * Dismiss-notice key persisted in the `wcsatt_dismissed_notices` user meta array.
+     *
+     * @var string
+     */
+    const NOTICE_NAME = 'welcome_subscription_plans';
+    /**
+     * Register hooks.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Localize data for the JS entrypoint.
+     *
+     * Only runs on WC Admin home or the Subscriptions listing; on any other
+     * screen the localization is skipped so the announcement does not mount.
+     */
+    public static function enqueue_scripts()
+    {
+    }
+    /**
+     * Echo the root div that the React entrypoint mounts into.
+     */
+    public static function output_root()
+    {
+    }
+    /**
+     * Whether the current user has already dismissed the announcement.
+     *
+     * Reads directly from user meta on each call. This is intentional:
+     *
+     * - It does not depend on `WCS_ATT_Admin_Notices::init()` having already
+     *   run, which is required because this method is called from early hook
+     *   positions (e.g. plugin-file load time, `admin_init:5`) before that
+     *   class's `$dismissed_notices` static is populated.
+     * - It avoids a cross-user stale-state bug where the shared
+     *   `WCS_ATT_Admin_Notices::$dismissed_notices` static could leak one
+     *   user's dismissal list to another user if the current user is
+     *   switched mid-request (possible in some REST/cron contexts).
+     *
+     * `get_user_meta()` is served from the WordPress object cache within a
+     * request after the first read, so repeated calls do not hit the database.
+     *
+     * When the APFS notices class is unavailable entirely, treat the
+     * announcement as dismissed (safe fallback: do nothing) rather than
+     * initializing a broken state.
+     *
+     * @return bool
+     */
+    public static function is_welcome_announcement_dismissed()
+    {
+    }
+    /**
+     * Whether the current admin screen is the WC Admin home or Subscriptions listing.
+     *
+     * @return bool
+     */
+    private static function is_woocommerce_admin_or_subscriptions_listing()
+    {
+    }
+}
+/**
+ * Admin includes and hooks.
+ *
+ * @class    WCS_ATT_Admin
+ * @version  6.1.0
+ */
+class WCS_ATT_Admin
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Add hooks.
+     */
+    private static function add_hooks()
+    {
+    }
+    /**
+     * Admin init.
+     */
+    public static function admin_init()
+    {
+    }
+    /**
+     * Include classes.
+     */
+    public static function includes()
+    {
+    }
+    /**
+     * Add extra 'Allow Switching > 'Between Subscription Plans' option.
+     * In the past there was no option to turn off this feature.
+     *
+     * @param  array $data
+     * @return array
+     */
+    public static function allow_switching_options($data)
+    {
+    }
+    /**
+     * Subscriptions schemes admin metaboxes.
+     *
+     * Renders the React root element for the storewide plans React app.
+     *
+     * @param  array $values Settings field values.
+     * @return void
+     */
+    public static function subscription_schemes_content($values)
+    {
+    }
+    /**
+     * Append "Subscribe to Cart/Order" section in the Subscriptions settings tab.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  array $settings
+     * @return array
+     */
+    public static function add_settings($settings)
+    {
+    }
+    /**
+     * Add "Add to Subscription" settings section.
+     *
+     * @param  array $settings
+     * @return array
+     */
+    public static function add_subscription_management_settings($settings)
+    {
+    }
+    /**
+     * Load scripts and styles.
+     *
+     * APFS functionality is included in the main admin.js bundle loaded by WCS_Admin_Assets.
+     * This method only handles APFS-specific styles and localization parameters.
+     *
+     * @return void
+     */
+    public static function admin_scripts()
+    {
+    }
+    /**
+     * Support scanning for template overrides in extension.
+     *
+     * @since APFS 3.1.8
+     *
+     * @param  array $paths
+     * @return array
+     */
+    public static function template_scan_path($paths)
+    {
+    }
+    /**
+     * Convert a PHP associative options map (value => label) to the
+     * [{value, label}] format expected by the React SelectControl component.
+     *
+     * @param array $options_map Associative array of value => label pairs.
+     * @return array Array of { value, label } objects sorted by numeric value.
+     */
+    /**
+     * Get year sync options with "each year" labels per Figma design.
+     *
+     * Wraps WC_Subscriptions_Synchroniser::get_year_sync_options() and appends
+     * "each year" to each month name (e.g., "January" → "January each year").
+     *
+     * @since 9.0.0
+     *
+     * @return array Associative array of value => label.
+     */
+    private static function get_year_sync_options_with_labels()
+    {
+    }
+    private static function format_sync_options($options_map)
+    {
+    }
+    /**
+     * Add APFS debug data in the system status.
+     *
+     * @since APFS 3.1.8
+     */
+    public static function render_system_status_items()
+    {
+    }
+    /**
+     * Determine which of our files have been overridden by the theme.
+     *
+     * @since  APFS 3.1.8
+     *
+     * @return array
+     */
+    private static function get_template_overrides()
+    {
+    }
+}
+/**
+ * Exception for expected plan operation failures.
+ *
+ * Carries a machine-readable error code, an HTTP status, and optional
+ * field-level details — so the REST controller can convert it into a
+ * properly-shaped WP_Error response.
+ */
+class WCS_ATT_Plan_Exception extends \RuntimeException
+{
+    /**
+     * Machine-readable error code (e.g. 'plan_not_found', 'validation_error').
+     *
+     * @var string
+     */
+    private $error_code;
+    /**
+     * HTTP status code to use in the REST response.
+     *
+     * @var int
+     */
+    private $status;
+    /**
+     * Optional field-level details (e.g. validation error messages keyed by field name).
+     *
+     * @var array
+     */
+    private $details;
+    /**
+     * Constructor.
+     *
+     * @since 9.0.0
+     *
+     * @param string $error_code Machine-readable error code.
+     * @param string $message    Human-readable message.
+     * @param int    $status     HTTP status code. Default 400.
+     * @param array  $details    Optional field-level details.
+     */
+    public function __construct($error_code, $message, $status = 400, $details = array())
+    {
+    }
+    /**
+     * Return the machine-readable error code.
+     *
+     * @since 9.0.0
+     *
+     * @return string
+     */
+    public function get_error_code()
+    {
+    }
+    /**
+     * Return the HTTP status code.
+     *
+     * @since 9.0.0
+     *
+     * @return int
+     */
+    public function get_status()
+    {
+    }
+    /**
+     * Return the field-level details array.
+     *
+     * @since 9.0.0
+     *
+     * @return array
+     */
+    public function get_details()
+    {
+    }
+}
+/**
+ * Manages subscription plan CRUD: storage read/write, validation, ID generation, and filter hooks.
+ *
+ * For storewide plans, plans are stored in wp_options ('wcsatt_subscribe_to_cart_schemes').
+ * For product plans, plans are stored in post meta ('_wcsatt_schemes'). Pass the product ID
+ * as the $product_id argument to each CRUD method — this allows a single manager instance to
+ * operate across multiple products without the overhead of creating one instance per product.
+ */
+class WCS_ATT_Plans_Manager
+{
+    /**
+     * Plan type: 'storewide' or 'product'.
+     *
+     * Controls which storage backend is used and which third-party filter hook
+     * is applied when persisting plan data.
+     *
+     * @var string
+     */
+    private $plan_type;
+    /**
+     * Constructor.
+     *
+     * @since 9.0.0
+     *
+     * @param string $plan_type 'storewide' or 'product'.
+     */
+    public function __construct($plan_type)
+    {
+    }
+    // -------------------------------------------------------------------------
+    // CRUD operations
+    // -------------------------------------------------------------------------
+    /**
+     * Read and return the current plans from storage.
+     *
+     * @since 9.0.0
+     *
+     * @param  int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     * @return array
+     */
+    public function read($product_id = \null)
+    {
+    }
+    /**
+     * Add a new plan to storage.
+     *
+     * Generates an ID, validates the data, and applies third-party filter hooks.
+     *
+     * @since 9.0.0
+     *
+     * @param  array    $plan_data  Plan data. An 'id' key is generated automatically if absent.
+     * @param  int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     * @return array Created plan data.
+     * @throws WCS_ATT_Plan_Exception On validation failure.
+     */
+    public function create($plan_data, $product_id = \null)
+    {
+    }
+    /**
+     * Update an existing plan in storage.
+     *
+     * Validates the data and applies third-party filter hooks.
+     *
+     * @since 9.0.0
+     *
+     * @param  string   $plan_id    Plan ID.
+     * @param  array    $plan_data  New plan data. The 'id' key will be set to $plan_id.
+     * @param  int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     * @return array Updated plan data.
+     * @throws WCS_ATT_Plan_Exception If not found or invalid.
+     */
+    public function update($plan_id, $plan_data, $product_id = \null)
+    {
+    }
+    /**
+     * Remove a plan from storage.
+     *
+     * @since 9.0.0
+     *
+     * @param  string   $plan_id    Plan ID.
+     * @param  int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     * @return true
+     * @throws WCS_ATT_Plan_Exception If the plan was not found.
+     */
+    public function delete($plan_id, $product_id = \null)
+    {
+    }
+    /**
+     * Reorder the plans in storage according to the provided ID sequence.
+     *
+     * @since 9.0.0
+     *
+     * @param  array    $plan_ids   Ordered list of all plan IDs.
+     * @param  int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     * @return true
+     * @throws WCS_ATT_Plan_Exception If IDs are invalid or incomplete.
+     */
+    public function reorder($plan_ids, $product_id = \null)
+    {
+    }
+    // -------------------------------------------------------------------------
+    // Private helpers
+    // -------------------------------------------------------------------------
+    /**
+     * Persist the plans array to the appropriate storage backend.
+     *
+     * For product plans, also clears storewide / one-time-purchase mode markers so
+     * the product is put into custom plans mode (MODE_OVERRIDE) whenever plans are non-empty.
+     *
+     * @since 9.0.0
+     *
+     * @param array    $plans      Plans array to persist.
+     * @param int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     */
+    private function save($plans, $product_id = \null)
+    {
+    }
+    /**
+     * Apply the appropriate third-party filter hooks for the current plan type.
+     *
+     * WCS_ATT_Sync and other extensions hook here to add payment sync date fields
+     * and other custom data before plans are persisted.
+     *
+     * @since 9.0.0
+     *
+     * @param  array    $plan_data  Plan data.
+     * @param  int|null $product_id Product ID for 'product' plans; null for 'storewide' plans.
+     * @return array Filtered plan data.
+     */
+    private function apply_plan_filters($plan_data, $product_id = \null)
+    {
+    }
+    /**
+     * Find the index of a plan in an array by its ID or scheme key.
+     *
+     * Tries to match by 'id' first. Falls back to matching by scheme key
+     * ('{interval}_{period}', e.g. '1_month') for legacy plans created by the
+     * standalone APFS plugin that do not have an 'id' field.
+     *
+     * @since 9.0.0
+     *
+     * @param  array  $plans   Plans array.
+     * @param  string $plan_id Plan ID or scheme key.
+     * @return int|null Plan index or null if not found.
+     */
+    private function find_plan_index($plans, $plan_id)
+    {
+    }
+}
+/**
+ * Abstract base REST API controller for subscription plans.
+ *
+ * Contains the shared HTTP orchestration: CRUD endpoint handlers, the consistent
+ * success/error response envelope, and the try/catch structure. Business logic
+ * (validation, ID generation, storage, filter hooks) is delegated to WCS_ATT_Plans_Manager.
+ *
+ * Child classes are responsible for:
+ *  - Registering routes and permission checks.
+ *  - Providing the plan type string used to construct the manager and select filter hooks.
+ *  - Providing the storage context (e.g. product ID) required by the manager, if any.
+ *  - Extracting the plan data fields relevant to their plan type from the request.
+ *  - Formatting the plan data for the REST response.
+ *  - Defining the item schema (using self::get_base_schema_properties() as a starting
+ *    point and extending with plan-type-specific fields).
+ */
+abstract class WCS_ATT_REST_Plans_Base_Controller extends \WP_REST_Controller
+{
+    /**
+     * Endpoint namespace.
+     *
+     * @var string
+     */
+    protected $namespace = 'wc/v3';
+    /**
+     * Get the base schema properties shared by all plan types.
+     *
+     * @since 9.0.0
+     *
+     * @return array Base schema properties.
+     */
+    protected function get_base_schema_properties()
+    {
+    }
+    /**
+     * Sanitize a subscription_payment_sync_date object value from the REST request.
+     *
+     * Translates the public always-object API shape back to the internal mixed format
+     * expected by WCS_ATT_Scheme: 0 for no sync, integer for week/month sync, or
+     * array {day, month} for yearly sync.
+     *
+     * @since 9.0.0
+     *
+     * @param  array|object $value Raw value from the request.
+     * @return int|array 0, integer day, or array {day, month}.
+     */
+    public static function sanitize_sync_date_for_request($value)
+    {
+    }
+    /**
+     * Normalize a sync_date value from internal mixed format to the always-object API shape.
+     *
+     * @since 9.0.0
+     *
+     * @param  int|array $sync_date Internal sync date: 0, integer, or array {day, month}.
+     * @return array Always-object: {day} or {day, month}.
+     */
+    protected function normalize_sync_date_for_response($sync_date)
+    {
+    }
+    /**
+     * Convert a sanitized subscription_payment_sync_date object to the internal mixed format.
+     *
+     * Translates the always-object API shape to the format expected by WCS_ATT_Scheme:
+     * 0 for no sync, integer for week/month sync, or array {day, month} for yearly sync.
+     *
+     * @since 9.0.0
+     *
+     * @param  array $value Sanitized object value from the request.
+     * @return int|array 0, integer day, or array {day, month}.
+     */
+    protected function convert_sync_date_for_storage($value)
+    {
+    }
+    /**
+     * Get the base response data shared by all plan types.
+     *
+     * @since 9.0.0
+     *
+     * @param  WCS_ATT_Scheme $scheme    Scheme object.
+     * @param  array          $plan_data Raw plan data.
+     * @return array Base response data.
+     */
+    protected function get_base_response_data($scheme, $plan_data)
+    {
+    }
+    /**
+     * Create a new subscription plan.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Full details about the request.
+     * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+     */
+    public function create_plan($request)
+    {
+    }
+    /**
+     * Update an existing subscription plan.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Full details about the request.
+     * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+     */
+    public function update_plan($request)
+    {
+    }
+    /**
+     * Delete a subscription plan.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Full details about the request.
+     * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+     */
+    public function delete_plan($request)
+    {
+    }
+    /**
+     * Reorder subscription plans.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Full details about the request.
+     * @return WP_REST_Response|WP_Error Response object on success, or WP_Error object on failure.
+     */
+    public function reorder_plans($request)
+    {
+    }
+    /**
+     * Convert a WCS_ATT_Plan_Exception into a WP_Error with the correct HTTP status.
+     *
+     * @since 9.0.0
+     *
+     * @param  WCS_ATT_Plan_Exception $e          The plan exception.
+     * @param  string                 $error_code REST-level error code for the response.
+     * @return WP_Error
+     */
+    private function plan_exception_to_wp_error($e, $error_code)
+    {
+    }
+    /**
+     * Log a caught exception with full request context to aid debugging.
+     *
+     * Includes the plan type, request route, storage context (e.g. product ID),
+     * the derived plan ID and operation, the exception message, and a full stack
+     * trace — so that log entries are actionable even when third-party filter hooks
+     * throw generic exceptions deep inside the manager.
+     *
+     * @since 9.0.0
+     *
+     * @param  Exception       $e       The caught exception.
+     * @param  WP_REST_Request $request The current REST request.
+     */
+    private function log_request_exception($e, $request)
+    {
+    }
+    /**
+     * Instantiate a WCS_ATT_Plans_Manager for the current plan type.
+     *
+     * @since 9.0.0
+     *
+     * @return WCS_ATT_Plans_Manager
+     */
+    protected function make_manager()
+    {
+    }
+    /**
+     * Return the storage context needed by the manager for the current request.
+     *
+     * Storewide plans need no context (returns null). Override in child classes
+     * that require a context, e.g. the product plans controller returns the product ID.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Current request.
+     * @return int|null
+     */
+    protected function get_plan_context($request)
+    {
+    }
+    /**
+     * Return the plan type string used to construct the manager and select filter hooks.
+     *
+     * @since 9.0.0
+     *
+     * @return string 'storewide' or 'product'.
+     */
+    abstract protected function get_plan_type();
+    /**
+     * Get the URL parameter name that identifies a single plan in route patterns.
+     *
+     * @since 9.0.0
+     *
+     * @return string e.g. 'id' or 'plan_id'.
+     */
+    abstract protected function get_plan_id_param();
+    /**
+     * Extract and return the plan field values from the request.
+     *
+     * By the time this is called the WP REST API has already applied the
+     * sanitize_callbacks defined in the item schema, so implementations only
+     * need to call $request->get_param() — no additional sanitization required.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Current request.
+     * @return array Plan data array ready to pass to the manager.
+     */
+    abstract protected function get_plan_data_from_request($request);
+    /**
+     * Prepare plan data for the REST response.
+     *
+     * @since 9.0.0
+     *
+     * @param  WCS_ATT_Scheme $scheme    Scheme object built from the persisted plan data.
+     * @param  array          $plan_data Persisted plan data.
+     * @return array Response data array.
+     */
+    abstract protected function prepare_plan_for_response($scheme, $plan_data);
+}
+/**
+ * REST API controller for storewide subscription plans.
+ *
+ * Registers routes, enforces permissions, extracts request values, and formats
+ * responses. All business logic is handled by WCS_ATT_Plans_Manager.
+ */
+class WCS_ATT_REST_Plans_Controller extends \WCS_ATT_REST_Plans_Base_Controller
+{
+    /**
+     * Route base.
+     *
+     * @var string
+     */
+    protected $rest_base = 'subscriptions/storewide-plans';
+    /**
+     * Register the routes for the storewide plans endpoint.
+     *
+     * @since 9.0.0
+     */
+    public function register_routes()
+    {
+    }
+    /**
+     * Check if a given request has access to manage storewide plans.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Full details about the request.
+     * @return true|WP_Error True if the request has manage access, WP_Error object otherwise.
+     */
+    public function manage_plans_permissions_check($request)
+    {
+    }
+    /**
+     * Retrieves the query params for the plans collection.
+     *
+     * @since 9.0.0
+     *
+     * @return array Collection parameters.
+     */
+    public function get_collection_params()
+    {
+    }
+    /**
+     * Return the plan type string used to construct the manager.
+     *
+     * @since 9.0.0
+     *
+     * @return string
+     */
+    protected function get_plan_type()
+    {
+    }
+    /**
+     * Get the URL parameter name for a single plan.
+     *
+     * @since 9.0.0
+     *
+     * @return string
+     */
+    protected function get_plan_id_param()
+    {
+    }
+    /**
+     * Extract storewide plan field values from the request.
+     *
+     * Schema sanitize_callbacks have already run by this point, so no additional
+     * sanitization is needed here.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Current request.
+     * @return array Plan data array.
+     */
+    protected function get_plan_data_from_request($request)
+    {
+    }
+    /**
+     * Prepare storewide plan data for the REST response.
+     *
+     * @since 9.0.0
+     *
+     * @param  WCS_ATT_Scheme $scheme    Scheme object.
+     * @param  array          $plan_data Persisted plan data.
+     * @return array Response data array.
+     */
+    protected function prepare_plan_for_response($scheme, $plan_data)
+    {
+    }
+    /**
+     * Retrieves the plan's schema, conforming to JSON Schema.
+     *
+     * @since 9.0.0
+     *
+     * @return array Item schema data.
+     */
+    public function get_item_schema()
+    {
+    }
+}
+/**
+ * REST API controller for product-level subscription plans.
+ *
+ * Registers routes, enforces permissions, extracts request values, and formats
+ * responses. All business logic is handled by WCS_ATT_Plans_Manager.
+ * Only available in edit context (product must already exist and have an ID).
+ */
+class WCS_ATT_REST_Product_Plans_Controller extends \WCS_ATT_REST_Plans_Base_Controller
+{
+    /**
+     * Route base.
+     *
+     * @var string
+     */
+    protected $rest_base = 'products/(?P<product_id>[\d]+)/subscription-plans';
+    /**
+     * Register the routes for the product plans endpoint.
+     *
+     * @since 9.0.0
+     */
+    public function register_routes()
+    {
+    }
+    /**
+     * Check if a given request has access to manage product plans.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Full details about the request.
+     * @return true|WP_Error True if the request has manage access, WP_Error object otherwise.
+     */
+    public function manage_plans_permissions_check($request)
+    {
+    }
+    /**
+     * Return the plan type string used to construct the manager.
+     *
+     * @since 9.0.0
+     *
+     * @return string
+     */
+    protected function get_plan_type()
+    {
+    }
+    /**
+     * Return the product ID as the storage context for the manager.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Current request.
+     * @return int
+     */
+    protected function get_plan_context($request)
+    {
+    }
+    /**
+     * Get the URL parameter name for a single plan.
+     *
+     * @since 9.0.0
+     *
+     * @return string
+     */
+    protected function get_plan_id_param()
+    {
+    }
+    /**
+     * Extract product plan field values from the request.
+     *
+     * Schema sanitize_callbacks have already run by this point, so no additional
+     * sanitization is needed here. Pricing fields are included conditionally
+     * based on the chosen pricing method, matching how they are stored and validated.
+     *
+     * @since 9.0.0
+     *
+     * @param  WP_REST_Request $request Current request.
+     * @return array Plan data array.
+     */
+    protected function get_plan_data_from_request($request)
+    {
+    }
+    /**
+     * Prepare product plan data for the REST response.
+     *
+     * @since 9.0.0
+     *
+     * @param  WCS_ATT_Scheme $scheme    Scheme object.
+     * @param  array          $plan_data Persisted plan data.
+     * @return array Response data array.
+     */
+    protected function prepare_plan_for_response($scheme, $plan_data)
+    {
+    }
+    /**
+     * Retrieves the plan's schema, conforming to JSON Schema.
+     *
+     * @since 9.0.0
+     *
+     * @return array Item schema data.
+     */
+    public function get_item_schema()
+    {
+    }
+}
+class WCS_ATT_Validation
+{
+    /**
+     * Maximum allowed trial lengths for each period.
+     *
+     * @var array
+     */
+    const MAX_TRIAL_LENGTHS = array('day' => 90, 'week' => 52, 'month' => 24, 'year' => 5);
+    /**
+     * Valid trial period values.
+     *
+     * @var array
+     */
+    const VALID_PERIODS = array('day', 'week', 'month', 'year');
+    /**
+     * Validate trial length based on period.
+     *
+     * @param int    $length Trial length value.
+     * @param string $period Trial period (day/week/month/year).
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_trial_length($length, $period)
+    {
+    }
+    /**
+     * Validate signup fee.
+     *
+     * @param float|string $fee Signup fee value.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_signup_fee($fee)
+    {
+    }
+    /**
+     * Get the maximum trial length for a given period.
+     *
+     * @param string $period Trial period (day/week/month/year).
+     *
+     * @return int|null Maximum length or null if invalid period.
+     */
+    public static function get_max_trial_length($period)
+    {
+    }
+    /**
+     * Check if a value is valid (returns true if validation passes).
+     *
+     * Helper method to simplify validation checks.
+     *
+     * @param mixed $result The result of a validation method.
+     *
+     * @return bool True if valid, false otherwise.
+     */
+    public static function is_valid($result)
+    {
+    }
+    /**
+     * Get error message from validation result.
+     *
+     * @param mixed $result The result of a validation method.
+     *
+     * @return string Error message or empty string if valid.
+     */
+    public static function get_error_message($result)
+    {
+    }
+    /**
+     * Validate subscription period.
+     *
+     * @param string $period Subscription period value.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_period($period)
+    {
+    }
+    /**
+     * Validate subscription period interval.
+     *
+     * @param int $interval Subscription period interval value.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_interval($interval)
+    {
+    }
+    /**
+     * Validate subscription trial period.
+     *
+     * @param string $period Trial period value.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_trial_period($period)
+    {
+    }
+    /**
+     * Maximum subscription duration in periods for 10 years.
+     *
+     * @var array
+     */
+    const MAX_LENGTH_BY_PERIOD = array('day' => 3650, 'week' => 520, 'month' => 120, 'year' => 10);
+    /**
+     * Validate subscription length.
+     *
+     * @param int    $length Subscription length value (number of intervals).
+     * @param string $period Optional. Billing period to validate max duration against.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_length($length, $period = '')
+    {
+    }
+    /**
+     * Validate subscription payment sync date based on billing period.
+     *
+     * Accepts:
+     *  - 0 (integer)             — "do not align", valid for any period.
+     *  - integer 1-7             — week period (1 = Monday, 7 = Sunday).
+     *  - integer 1-28            — month period (capped at 28 so the day exists in every month).
+     *  - array {day, month}      — year period; validated with checkdate() against a non-leap year
+     *                              so that Feb 29 is never accepted.
+     *
+     * @param mixed  $sync_date Sync date: 0, int, or array {day, month}.
+     * @param string $period    Subscription billing period (day/week/month/year).
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_sync_date($sync_date, $period)
+    {
+    }
+    /**
+     * Validate subscription discount percentage.
+     *
+     * @param float|string $discount Discount percentage value.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_percentage_discount($discount)
+    {
+    }
+    /**
+     * Validate a fixed monetary discount amount.
+     *
+     * Unlike percentage discounts, fixed amounts have no upper bound.
+     *
+     * @param float|string $discount Fixed discount monetary value.
+     *
+     * @return true|WP_Error True if valid, WP_Error on failure.
+     */
+    public static function validate_fixed_discount($discount)
+    {
+    }
+    /**
+     * Validate override pricing (regular and sale prices).
+     *
+     * @param string|float $regular_price Regular price value.
+     * @param string|float $sale_price    Sale price value.
+     *
+     * @return array Array of validation errors (empty if valid).
+     */
+    public static function validate_override_pricing($regular_price, $sale_price)
+    {
+    }
+    /**
+     * Validate plan data before saving.
+     *
+     * @param array $plan_data Plan data to validate.
+     *
+     * @return array Array of validation errors (empty if valid).
+     */
+    public static function validate_plan_data($plan_data)
+    {
+    }
+}
+/**
+ * WooCommerce core Product Exporter support.
+ *
+ * @class    WCS_ATT_Product_Export
+ * @version  4.0.0
+ */
+class WCS_ATT_Product_Export
+{
+    /**
+     * Hook in.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Export Subscription schemes.
+     *
+     * @param  mixed        $meta_value
+     * @param  WC_Meta_Data $meta
+     * @param  WC_Product   $product
+     * @param  array        $row
+     * @return string        $meta_value
+     */
+    public static function export_subscription_schemes($meta_value, $meta, $product, $row)
+    {
+    }
+}
+/**
+ * WooCommerce core Product Importer support.
+ *
+ * @class    WCS_ATT_Product_Import
+ * @version  4.0.0
+ */
+class WCS_ATT_Product_Import
+{
+    /**
+     * Hook in.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Parse Subscription schemes.
+     *
+     * @param  array                   $parsed_data
+     * @param  WC_Product_CSV_Importer $importer
+     * @return array                    $parsed_data
+     */
+    public static function import_subscription_schemes($parsed_data, $importer)
+    {
+    }
+}
+/**
+ * Product meta-box data for SATT-enabled product types.
+ *
+ * @class    WCS_ATT_Meta_Box_Product_Data
+ * @version  6.0.5
+ */
+class WCS_ATT_Meta_Box_Product_Data
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Add hooks.
+     */
+    private static function add_hooks()
+    {
+    }
+    /**
+     * Add Subscriptions tab.
+     *
+     * @param  array $tabs
+     * @return void
+     */
+    public static function satt_product_data_tab($tabs)
+    {
+    }
+    /**
+     * Product writepanel for Subscriptions.
+     *
+     * @return void
+     */
+    public static function product_data_panel()
+    {
+    }
+    /**
+     * Save subscription options.
+     *
+     * @param  WC_Product $product
+     * @return void
+     */
+    public static function save_subscription_data($product)
+    {
+    }
+}
+/**
+ * Extends the store public API with bundle related data for each bundle parent and child item.
+ *
+ * @version 3.3.2
+ */
+class WCS_ATT_Store_API
+{
+    /**
+     * Bootstraps the class and hooks required data.
+     */
+    public static function init()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Callbacks.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Validate cart item in Store API context.
+     *
+     * @throws RouteException
+     *
+     * @param  WC_Product $product
+     * @param  array      $cart_item
+     * @return void
+     */
+    public static function validate_cart_item($product, $cart_item)
+    {
+    }
+    /**
+     * Prevents access to the checkout block if a cart item is misconfigured.
+     *
+     * @throws RouteException
+     *
+     * @param  WC_Order $order
+     * @return void
+     */
+    public static function validate_draft_order($order)
+    {
+    }
+}
+/**
+ * Cart support.
+ *
+ * @class    WCS_ATT_Cart
+ * @version  6.0.0
+ */
+class WCS_ATT_Cart
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hook-in.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Cart item methods
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Returns all subscription schemes associated with a cart item - @see 'WCS_ATT_Product_Schemes::get_subscription_schemes'.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  array  $cart_item
+     * @param  string $context
+     * @return array
+     */
+    public static function get_subscription_schemes($cart_item, $context = 'any')
+    {
+    }
+    /**
+     * Returns the subscription scheme key (to apply) of a cart item, or false if the cart item is a one-time purchase.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @return string|null|false
+     */
+    public static function get_subscription_scheme($cart_item)
+    {
+    }
+    /**
+     * Get the posted cart-item subscription scheme.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  string $cart_item_key
+     * @return string
+     */
+    public static function get_posted_subscription_scheme($cart_item_key)
+    {
+    }
+    /**
+     * Equivalent of 'WC_Cart::get_product_price' that utilizes 'WCS_ATT_Product_Prices::get_price' instead of 'WC_Product::get_price'.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  WC_Product $product
+     * @param  string     $scheme_key
+     * @return string
+     */
+    public static function get_product_price($cart_item, $scheme_key = '')
+    {
+    }
+    /**
+     * Applies a saved subscription key to a cart item.
+     *
+     * @see 'WCS_ATT_Product_Schemes::set_subscription_scheme'.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  array $cart_item
+     * @return array
+     */
+    public static function apply_subscription_scheme($cart_item)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Add scheme data to cart items that can be purchased on a recurring basis.
+     *
+     * @param  array $cart_item
+     * @param  int   $product_id
+     * @param  int   $variation_id
+     * @return array
+     */
+    public static function add_cart_item_data($cart_item, $product_id, $variation_id)
+    {
+    }
+    /**
+     * Load saved session data of cart items that can be pruchased on a recurring basis.
+     *
+     * @param  array $cart_item
+     * @param  array $item_session_values
+     * @return array
+     */
+    public static function load_cart_item_data_from_session($cart_item, $item_session_values)
+    {
+    }
+    /**
+     * Inspect product-level/cart-level session data and apply subscription schemes to cart items as needed.
+     *
+     * @param  WC_Cart $cart
+     * @return void
+     */
+    public static function apply_subscription_schemes($cart)
+    {
+    }
+    /**
+     * Gets the subscription scheme to apply against a cart item product object on session load.
+     *
+     * @see 'WCS_ATT_Cart::apply_subscription_scheme'.
+     *
+     * @param  array $cart_item
+     * @return string|false
+     */
+    private static function get_subscription_scheme_to_apply($cart_item)
+    {
+    }
+    /**
+     * Inspect product-level/cart-level session data and apply subscription schemes on cart items as needed.
+     * Then, recalculate totals.
+     *
+     * @return void
+     */
+    public static function apply_subscription_schemes_on_add_to_cart($item_key, $product_id, $quantity, $variation_id, $variation, $item_data)
+    {
+    }
+    /**
+     * Update the subscription scheme saved on a cart item when chosing a new option.
+     *
+     * @param  boolean $updated
+     * @return boolean
+     */
+    public static function update_cart_item_data($updated)
+    {
+    }
+    /**
+     * True if the product corresponding to a cart item is one of the types supported by the plugin.
+     *
+     * @param  mixed $arg
+     * @return boolean
+     */
+    public static function is_supported($arg)
+    {
+    }
+    /**
+     * Validates the subscription schemes applied on a cart item.
+     *
+     * @since  APFS 3.3.2
+     *
+     * @return array
+     */
+    public static function validate_applied_subscription_scheme($cart_item)
+    {
+    }
+    /**
+     * Validates the subscription schemes applied on cart items.
+     */
+    public static function check_applied_subscription_schemes()
+    {
+    }
+    /**
+     * Restore selected plan when clicking cart item titles.
+     *
+     * @since  APFS 3.1.14
+     *
+     * @param  string $html
+     * @param  array  $cart_item
+     * @return string
+     */
+    public static function cart_item_permalink($html, $cart_item)
+    {
+    }
+}
+/**
+ * WC Core compatibility functions.
+ *
+ * @class    WCS_ATT_Core_Compatibility
+ * @version  6.0.0
+ */
+class WCS_ATT_Core_Compatibility
+{
+    /**
+     * Cache 'gte' comparison results.
+     *
+     * @var array
+     */
+    private static $is_wc_version_gte = array();
+    /**
+     * Current REST request stack.
+     * An array containing WP_REST_Request instances.
+     *
+     * @since APFS 5.0.3
+     *
+     * @var array
+     */
+    private static $requests = array();
+    /**
+     * Constructor.
+     */
+    public static function init()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Callbacks.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Pops the current request from the execution stack.
+     *
+     * @since  APFS 5.0.3
+     *
+     * @param  WP_REST_Response     $response
+     * @param  WP_REST_Server|array $handler
+     * @param  WP_REST_Request      $request
+     * @return mixed
+     */
+    public static function pop_rest_request($response)
+    {
+    }
+    /**
+     * Saves the current hydration request.
+     *
+     * @since  APFS 5.0.3
+     *
+     * @param  mixed           $result
+     * @param  WP_REST_Request $request
+     * @return mixed
+     */
+    public static function save_hydration_request($result, $request)
+    {
+    }
+    /**
+     * Saves the current rest request.
+     *
+     * @since  APFS 3.3.2
+     *
+     * @param  mixed           $result
+     * @param  WP_REST_Server  $server
+     * @param  WP_REST_Request $request
+     * @return mixed
+     */
+    public static function save_rest_request($result, $server, $request)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | WC version getters.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Helper method to get the version of the currently installed WooCommerce
+     *
+     * @since  APFS 1.0.0
+     * @return string woocommerce version number or null
+     */
+    private static function get_wc_version()
+    {
+    }
+    /**
+     * Returns true if the installed version of WooCommerce is greater than or equal to $version.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  string $version
+     * @return boolean
+     */
+    public static function is_wc_version_gte($version)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Utilities.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Wrapper for 'get_parent_id' with fallback to 'get_id'.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  WC_Product $product
+     * @return mixed
+     */
+    public static function get_product_id($product)
+    {
+    }
+    /**
+     * Wrapper for 'WC_Product_Factory::get_product_type'.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  mixed $product_id
+     * @return mixed
+     */
+    public static function get_product_type($product_id)
+    {
+    }
+    /**
+     * Get formatted screen id.
+     *
+     * Returns the given screen id unchanged. This was a correct shim when introduced
+     * (APFS 3.1.20, Nov 2020): WC built its admin page hooks from the translated
+     * 'WooCommerce' menu title, so this method translated the 'woocommerce_' prefix
+     * to match. WooCommerce 7.3.0 pinned the hook name to the untranslated
+     * 'woocommerce' prefix (see WC_Admin_Menus::admin_menu() and
+     * https://github.com/woocommerce/woocommerce/issues/35677) — below the minimum
+     * WooCommerce version Subscriptions supports — so screen ids like
+     * 'woocommerce_page_wc-settings' are locale-independent and can be compared
+     * directly, which is what the plugin now does everywhere.
+     *
+     * @since  APFS 3.1.20
+     * @deprecated 9.1.0 Compare against the literal screen id directly. Kept as an identity for backwards compatibility.
+     *
+     * @param  string $screen_id
+     * @return string
+     */
+    public static function get_formatted_screen_id($screen_id)
+    {
+    }
+    /**
+     * Returns the current Store/REST API request or false.
+     *
+     * @since  APFS 3.3.2
+     *
+     * @return WP_REST_Request|false
+     */
+    public static function get_api_request()
+    {
+    }
+    /**
+     * Whether this is a Store API request.
+     *
+     * @since  APFS 3.3.2
+     *
+     * @param  string $route
+     * @return boolean
+     */
+    public static function is_store_api_request($route = '')
+    {
+    }
+}
+/**
+ * Front-end support and single-product template modifications.
+ *
+ * @class    WCS_ATT_Display
+ * @version  6.0.0
+ */
+class WCS_ATT_Display
+{
+    /**
+     * Initialization.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hook-in.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Filters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Front end styles and scripts.
+     *
+     * Loads webpack-generated APFS frontend styles and consolidated JavaScript bundle.
+     * RTL styles are automatically generated by webpack.
+     * JavaScript bundle includes both single-add-to-cart.js and cart.js functionality.
+     *
+     * @return void
+     */
+    public static function frontend_scripts()
+    {
+    }
+}
+/**
+ * Product Bundle Helper Functions.
+ *
+ * @class    WCS_ATT_Helpers
+ * @version  2.3.0
+ */
+class WCS_ATT_Helpers
+{
+    /**
+     * Runtime cache for simple storage.
+     *
+     * @var array
+     */
+    public static $cache = array();
+    /**
+     * Simple runtime cache getter.
+     *
+     * @param  string $key
+     * @param  string $group_key
+     * @return mixed
+     */
+    public static function cache_get($key, $group_key = '')
+    {
+    }
+    /**
+     * Simple runtime cache setter.
+     *
+     * @param  string $key
+     * @param  mixed  $value
+     * @param  string $group_key
+     * @return void
+     */
+    public static function cache_set($key, $value, $group_key = '')
+    {
+    }
+}
+/**
+ * Compatibility with other extensions.
+ *
+ * @class    WCS_ATT_Integrations
+ * @version  6.0.0
+ */
+class WCS_ATT_Integrations
+{
+    /**
+     * Min required plugin versions to check.
+     *
+     * @var array
+     */
+    private static $required = array();
+    /**
+     * Cache block based cart detection result.
+     *
+     * @since  APFS 3.3.0
+     * @var    array
+     */
+    private static $is_block_based_cart = \null;
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Declare HPOS (Custom Order tables) compatibility.
+     *
+     * @since APFS 4.0.3
+     * @deprecated 9.0.1 No longer used. Subscriptions declares HPOS compatibility for the main plugin file; this is now a no-op kept for backwards compatibility.
+     */
+    public static function declare_hpos_compatibility()
+    {
+    }
+    /**
+     * Declare cart/checkout Blocks compatibility.
+     *
+     * @since APFS 4.1.4
+     * @deprecated 9.0.1 No longer used. Cart & Checkout Blocks are compatible by default in WooCommerce; this is now a no-op kept for backwards compatibility.
+     */
+    public static function declare_blocks_compatibility()
+    {
+    }
+    /**
+     * Checks versions of compatible/integrated/deprecated extensions.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @return void
+     */
+    public static function display_notices()
+    {
+    }
+    /**
+     * Whether the cart page contains the cart block.
+     *
+     * @since  APFS 3.3.0
+     *
+     * @param  string $route
+     * @return boolean
+     */
+    public static function is_block_based_cart()
+    {
+    }
+}
+/**
+ * Order hooks for saving/restoring the subscription state of a product to/from order item data.
+ *
+ * @class    WCS_ATT_Order
+ * @version  6.0.3
+ */
+class WCS_ATT_Order
+{
+    /**
+     * Initialization.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hook-in.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | API
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Returns the key of the subscription scheme applied on the product when it was purchased.
+     *
+     * @param  array $order_item
+     * @param  array $args
+     * @return string|false|null
+     */
+    public static function get_subscription_scheme($order_item, $args = array())
+    {
+    }
+    /**
+     * Returns a summary of the products included in an order/subscription.
+     *
+     * @since APFS 3.4.0
+     *
+     * @param  WC_Order|int $order
+     * @param  array        $args
+     * @return string|array
+     */
+    public static function get_contents_summary($order, $args = array())
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Attempts to restore subscription data when creating a cart item using an order item as reference.
+     *
+     * @param  array    $cart_item
+     * @param  array    $order_item
+     * @param  WC_Order $order
+     * @return array
+     */
+    public static function restore_cart_item_from_order_item($cart_item, $order_item, $order)
+    {
+    }
+    /**
+     * Attempts to restore the subscription state of a product instantiated using an order item as reference.
+     *
+     * @param  WC_Product $product
+     * @param  array      $order_item
+     * @return WC_Product
+     */
+    public static function restore_product_from_order_item($product, $order_item)
+    {
+    }
+    /**
+     * Stores the scheme key on the order item when checking out.
+     * Used for reconstructing the scheme when reordering, resubscribing, etc - @see 'WCS_ATT_Cart::add_cart_item_data'.
+     *
+     * @param  WC_Order_Item $order_item
+     * @param  string        $cart_item_key
+     * @param  array         $cart_item
+     * @return void
+     */
+    public static function save_subscription_scheme_meta($order_item, $cart_item_key, $cart_item)
+    {
+    }
+    /**
+     * Sets _has_trial on APFS subscription line items that have a trial period.
+     *
+     * WC_Subscriptions_Checkout::maybe_add_free_trial_item_meta() (priority 10) misses APFS trials
+     * because $item->get_product() creates a fresh product object without APFS runtime meta.
+     * We run at priority 11 and read trial_length from $cart_item['data'] which carries the
+     * runtime meta set by WCS_ATT_Product_Schemes::set_subscription_scheme().
+     *
+     * _has_trial is required by WC_Subscription::get_items_sign_up_fee() to correctly return the
+     * full initial amount paid rather than (order_line_total - subscription_line_total).
+     *
+     * @since  9.0.0
+     *
+     * @param WC_Order_Item_Product    $item          The line item being created.
+     * @param string                   $_cart_item_key The cart item key.
+     * @param array                    $cart_item     The cart item data.
+     * @param WC_Order|WC_Subscription $order         The order or subscription being created.
+     */
+    public static function maybe_add_apfs_free_trial_item_meta($item, $_cart_item_key, $cart_item, $order)
+    {
+    }
+    /**
+     * Hides subscription scheme metadata.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  array $hidden
+     * @return array
+     */
+    public static function hidden_order_item_meta($hidden)
+    {
+    }
+    /**
+     * Modify scheme meta key for switching context.
+     *
+     * @since  APFS 2.5.0
+     *
+     * @param  string $label
+     * @return string
+     */
+    public static function modify_scheme_attribute_label($label)
+    {
+    }
+    /**
+     * When adding a new product to a subscription, apply scheme discounts
+     * if a scheme with the same billing schedule as the subscription is found.
+     *
+     * @param int           $item_id
+     * @param WC_Order_Item $item
+     * @param int           $order_id
+     */
+    public static function apply_matching_scheme_discount_to_order_item($item_id, $item, $order_id)
+    {
+    }
+}
+/**
+ * Product data parallel structure for storing product properties.
+ *
+ * @class    WCS_ATT_Product_Data
+ * @version  5.0.1
+ */
+class WCS_ATT_Product_Data
+{
+    /**
+     * @var WCS_ATT_Product_Data - the single instance of the class.
+     */
+    protected static $_instance = \null;
+    /**
+     * @var array - the instance's data.
+     */
+    protected $data = array();
+    /**
+     * Main WCS_ATT_Product_Data Instance.
+     *
+     * Ensures only one instance of WCS_ATT_Product_Data is loaded or can be loaded.
+     *
+     * @static
+     * @return WCS_ATT_Product_Data - Main instance
+     */
+    public static function instance()
+    {
+    }
+    /**
+     * Overriding the constructor with a private one prevents calling it directly.
+     */
+    private function __construct()
+    {
+    }
+    /**
+     * Cloning is forbidden.
+     */
+    public function __clone()
+    {
+    }
+    /**
+     * Unserializing instances of this class is forbidden.
+     *
+     * @since APFS 1.0.0
+     */
+    public function __wakeup()
+    {
+    }
+    /**
+     * Gets product data.
+     *
+     * @param WC_Product  $product
+     * @param string      $key
+     * @param null|string $default
+     *
+     * @return string
+     */
+    public function get($product, $key, $default = \null)
+    {
+    }
+    /**
+     * Sets product data.
+     *
+     * @param WC_Product $product
+     * @param string     $key
+     * @param string     $value
+     */
+    public function set($product, $key, $value)
+    {
+    }
+    /**
+     * Deletes product data.
+     *
+     * @param WC_Product $product
+     * @param string     $key
+     *
+     * @return boolean
+     */
+    public function delete($product, $key)
+    {
+    }
+}
+/**
+ * API for working with subscription-enabled product objects.
+ *
+ * @class    WCS_ATT_Product
+ * @version  6.0.7
+ */
+class WCS_ATT_Product
+{
+    /**
+     * Local runtime meta store for performance.
+     *
+     * @var array
+     */
+    private static $runtime_meta = array();
+    /**
+     * Own implementation of 'spl_object_hash';
+     *
+     * @var integer
+     */
+    private static $object_instance_count = 0;
+    /**
+     * DB meta expected by WCS that needs to be added by SATT at runtime.
+     *
+     * @var array
+     */
+    private static $subscription_product_type_meta_keys = array('subscription_price', 'subscription_period', 'subscription_period_interval', 'subscription_length', 'subscription_trial_period', 'subscription_trial_length', 'subscription_sign_up_fee', 'subscription_payment_sync_date', 'wcs_switch_totals_calc_base_length');
+    /**
+     * Include Product API price and scheme components and add hooks.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hook-in.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Conditionals
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Determines if a subscription scheme is set on the product object.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @return boolean               Result of check.
+     */
+    public static function is_subscription($product)
+    {
+    }
+    /**
+     * Checks a product object to determine if it is a WCS subscription-type product.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @return boolean               Result of check.
+     */
+    public static function is_subscription_product_type($product)
+    {
+    }
+    /**
+     * Checks if a product has any existing subscription configuration.
+     *
+     * A product has subscription configuration if any of these meta keys exist:
+     * - _wcsatt_schemes_status (the authoritative mode key, set on first save)
+     * - _wcsatt_disabled (legacy: product set to "Sell one-time only")
+     * - _wcsatt_schemes (product has custom subscription plans)
+     * - _wcsatt_storewide_selection_mode (product uses storewide plans)
+     *
+     * For variations, this method can optionally check the parent product if the
+     * variation itself has no subscription configuration.
+     *
+     * @param  WC_Product $product             Product object to check.
+     * @param  bool       $check_parent        Whether to check parent product for variations (default: true).
+     * @return bool                            True if product has subscription configuration, false otherwise.
+     */
+    public static function has_subscription_config($product, $check_parent = \true)
+    {
+    }
+    /**
+     * Checks if a single product object has subscription meta keys.
+     *
+     * This is a helper method for has_subscription_config() to avoid code duplication.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @return bool                 True if product has subscription meta keys, false otherwise.
+     */
+    private static function check_product_subscription_meta($product)
+    {
+    }
+    /**
+     * Query for support of SATT features.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @param  string     $feature  Feature.
+     * @param  array      $args     Additional arguments.
+     * @return boolean               Result.
+     */
+    public static function supports_feature($product, $feature, $args = array())
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Filters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Hooks onto 'woocommerce_is_subscription' to trick WCS into thinking it is dealing with a subscription-type product.
+     *
+     * @param  boolean    $is
+     * @param  int        $product_id
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function filter_is_subscription($is, $product_id, $product)
+    {
+    }
+    /**
+     * Make sure One-Time Shipping state is transferred from variations to parent products in the cart.
+     *
+     * @since  APFS 2.2.0
+     *
+     * @param  boolean $needs_one_time_shipping
+     * @param  mixed   $product
+     * @param  mixed   $product
+     * @return boolean
+     */
+    public static function filter_needs_one_time_shipping($needs_one_time_shipping, $product, $variation = \false)
+    {
+    }
+    /**
+     * Delete object meta in use by the application layer.
+     * Note that the subscription state of a product object:
+     *
+     * 1. Cannot be persisted in the DB.
+     * 2. Is lost when the object is saved.
+     *
+     * This is intended behavior.
+     *
+     * @param  WC_Product $product
+     */
+    public static function delete_runtime_meta($product)
+    {
+    }
+    /**
+     * Prevent runtime meta from being saved on the product object
+     * when 'save_meta_data' is called without a subsequent 'save' call.
+     *
+     * @param null|bool $check       Whether to allow updating metadata for the given type.
+     * @param int       $object_id   ID of the object metadata is for.
+     * @param string    $meta_key    Metadata key.
+     */
+    public static function ignore_satt_runtime_meta($check, $object_id, $meta_key)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Helpers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Property getter (compatibility wrapper).
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  string     $key      Runtime meta key name.
+     * @return mixed
+     */
+    public static function get_runtime_meta($product, $key)
+    {
+    }
+    /**
+     * Property setter (compatibility wrapper).
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  string     $key      Runtime meta key name.
+     * @param  string     $value    Property value.
+     * @return mixed
+     */
+    public static function set_runtime_meta($product, $key, $value)
+    {
+    }
+    /**
+     * Get unique identifier for product instances.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function get_instance_id($product)
+    {
+    }
+    /**
+     * Get the subscription scheme mode for a product.
+     *
+     * Reads the persisted `_wcsatt_schemes_status` meta key. For legacy products that
+     * don't have this key, infers the mode from which meta keys exist.
+     *
+     * Does not check parent products — only reads from the given product object.
+     *
+     * @since 9.0.0
+     *
+     * @param WC_Product $product The product to check.
+     * @return string The mode. One of the WCS_ATT_Scheme::MODE_* constants.
+     */
+    public static function get_subscription_scheme_mode($product)
+    {
+    }
+    /**
+     * Set the subscription scheme mode for a product.
+     *
+     * Persists `_wcsatt_schemes_status` as the authoritative mode key and sets
+     * `_wcsatt_disabled` for backward compatibility. All other data (custom schemes,
+     * storewide settings) is preserved in place — the mode key determines which is active.
+     *
+     * Does NOT call `$product->save()` - the caller is responsible for saving.
+     *
+     * @since 9.0.0
+     *
+     * @param WC_Product $product The product to update.
+     * @param string     $mode    The mode to set. One of the WCS_ATT_Scheme::MODE_* constants.
+     */
+    public static function set_subscription_scheme_mode($product, $mode)
+    {
+    }
+    /**
+     * Get the default subscription scheme mode for products without existing subscription settings.
+     *
+     * This determines how new products (or products without subscriptions configuration) should
+     * handle subscription offerings by default.
+     *
+     * @since 9.0.0
+     *
+     * @return string The default mode.
+     */
+    public static function get_default_subscription_scheme_mode()
+    {
+    }
+}
+/**
+ * Subscription scheme object. May extend the WC_Data class or handle CRUD in the future, if schemes are moved out of meta.
+ *
+ * @class    WCS_ATT_Scheme
+ * @version  4.0.2
+ */
+class WCS_ATT_Scheme implements \ArrayAccess
+{
+    /**
+     * Scheme data.
+     *
+     * @var array
+     */
+    private $data = array();
+    /**
+     * Scheme key - a string representation of the scheme details.
+     *
+     * @var array
+     */
+    private $key = '';
+    /**
+     * Maps meta array key names to object data keys for back-compat.
+     *
+     * @var array
+     */
+    private $offset_map = array('subscription_period' => 'period', 'subscription_period_interval' => 'interval', 'subscription_length' => 'length', 'subscription_payment_sync_date' => 'sync_date', 'subscription_trial_period' => 'trial_period', 'subscription_trial_length' => 'trial_length', 'subscription_pricing_method' => 'pricing_mode', 'subscription_discount' => 'discount', 'subscription_regular_price' => 'regular_price', 'subscription_sale_price' => 'sale_price', 'subscription_price' => 'price', 'subscription_signup_fee' => 'signup_fee');
+    // Product mode constants.
+    /**
+     * Sell one-time only.
+     */
+    const MODE_DISABLE = 'disable';
+    /**
+     * Add custom subscription plans.
+     */
+    const MODE_OVERRIDE = 'override';
+    /**
+     * Use storewide subscription plans.
+     */
+    const MODE_INHERIT = 'inherit';
+    /**
+     * Apply a fixed monetary discount to the product price.
+     */
+    const MODE_FIXED_DISCOUNT = 'fixed_discount';
+    /**
+     * Check if a given string is a valid product subscription scheme mode.
+     *
+     * @since 8.6.0
+     *
+     * @param string $mode The mode to validate.
+     * @return bool
+     */
+    public static function is_valid_mode($mode)
+    {
+    }
+    /**
+     * Constructor. Currently only initializes the object from raw data.
+     * Later, it could initialize using other source data, such as a DB ID.
+     *
+     * @param  array $args
+     */
+    public function __construct($args)
+    {
+    }
+    /**
+     * Updates the 'is_synced' prop.
+     *
+     * @return void
+     */
+    protected function update_sync_status()
+    {
+    }
+    /**
+     * Returns a string representation of the scheme details.
+     *
+     * @return string  A string representation of the entire scheme.
+     */
+    public function get_key()
+    {
+    }
+    /**
+     * Returns the raw scheme data array.
+     *
+     * @return array
+     */
+    public function get_data()
+    {
+    }
+    /**
+     * Returns a md5 hash of the scheme's data array.
+     *
+     * @since  APFS 2.1.1
+     *
+     * @return array
+     */
+    public function get_hash()
+    {
+    }
+    /**
+     * Gets the scheme context.
+     *
+     * This property serves a dual purpose:
+     * - Application context: where the scheme is applied ('product', 'cart', 'any').
+     * - Scheme origin: where the scheme data comes from ('local', 'global').
+     *
+     * @return string
+     */
+    public function get_context()
+    {
+    }
+    /**
+     * Returns the period of the subscription scheme.
+     *
+     * @return string  A string representation of the period, either Day, Week, Month or Year.
+     */
+    public function get_period()
+    {
+    }
+    /**
+     * Returns the interval of the subscription scheme.
+     *
+     * @return int  Interval of subscription scheme, or an empty string if the product has not been associated with a subscription scheme.
+     */
+    public function get_interval()
+    {
+    }
+    /**
+     * Returns the length of the subscription scheme.
+     *
+     * @return int  An integer representing the length of the subscription scheme.
+     */
+    public function get_length()
+    {
+    }
+    /**
+     * Returns the trial period of the subscription scheme.
+     *
+     * @return string  A string representation of the trial period, either Day, Week, Month or Year.
+     */
+    public function get_trial_period()
+    {
+    }
+    /**
+     * Returns the trial length of the subscription scheme.
+     *
+     * @return int  An integer representing the trial length of the subscription scheme.
+     */
+    public function get_trial_length()
+    {
+    }
+    /**
+     * Returns the signup fee of the subscription scheme.
+     *
+     * @since 9.0.0
+     *
+     * @return float The signup fee amount, or 0 if not set.
+     */
+    public function get_signup_fee(): float
+    {
+    }
+    /**
+     * Returns the sync day (integer) or sync month/day (array) of this scheme.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @return mixed
+     */
+    public function get_sync_date()
+    {
+    }
+    /**
+     * Whether the first payment is processed at the time of sign-up but prorated to the sync day.
+     *
+     * @since  APFS 2.1.0
+     */
+    public function is_prorated()
+    {
+    }
+    /**
+     * Whether the first payment needs to be processed on a specific day (instead of at the time of sign-up).
+     *
+     * @since  APFS 2.1.0
+     */
+    public function is_synced()
+    {
+    }
+    /**
+     * Returns the pricing mode of the scheme - 'inherit', 'override', or 'fixed_discount'.
+     * Indicates how the subscription scheme modifies the price of a product when active.
+     *
+     * @return string  String with values 'inherit', 'override', or 'fixed_discount'.
+     */
+    public function get_pricing_mode()
+    {
+    }
+    /**
+     * Returns the price discount applied by the scheme when its pricing mode is 'inherit' or 'fixed_discount'.
+     *
+     * @return mixed
+     */
+    public function get_discount()
+    {
+    }
+    /**
+     * Returns the overridden regular price applied by the scheme when its pricing mode is 'override'.
+     *
+     * @return mixed
+     */
+    public function get_regular_price()
+    {
+    }
+    /**
+     * Returns the overridden sale price applied by the scheme when its pricing mode is 'override'.
+     *
+     * @return mixed
+     */
+    public function get_sale_price()
+    {
+    }
+    /**
+     * Returns modified prices based on subscription scheme settings.
+     *
+     * @param  array $raw_prices
+     * @return string
+     */
+    public function get_prices($raw_prices)
+    {
+    }
+    /**
+     * Get price after discount.
+     *
+     * @param  array  $raw_prices
+     * @param  string $discount
+     * @return mixed
+     */
+    protected function get_discounted_price($raw_prices)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Conditionals.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Indicates whether the scheme uses a discount-based pricing mode ('inherit' or 'fixed_discount').
+     *
+     * @since  9.0.0
+     *
+     * @return boolean
+     */
+    public function is_discount_mode()
+    {
+    }
+    /**
+     * Indicates whether the scheme modifies the price of the product it's attached onto when active.
+     *
+     * @return boolean
+     */
+    public function has_price_filter()
+    {
+    }
+    /**
+     * Indicates whether the billing details of a subscription match the billing details of this scheme.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  WC_Subscription $subscription
+     * @param  array           $args
+     * @return boolean
+     */
+    public function matches_subscription($subscription, $args = array())
+    {
+    }
+    /**
+     * Indicates whether the scheme has a trial period configured.
+     *
+     * @since 9.0.0
+     *
+     * @return bool True if the scheme has a trial period, false otherwise.
+     */
+    public function has_trial(): bool
+    {
+    }
+    /**
+     * Indicates whether the scheme has a signup fee configured.
+     *
+     * @since 9.0.0
+     *
+     * @return bool True if the scheme has a signup fee, false otherwise.
+     */
+    public function has_signup_fee(): bool
+    {
+    }
+    /**
+     * Whether the scheme requires an upfront charge adjustment (prorated first payment or signup fee)
+     * which makes it incompatible with the "add to existing subscription" flow.
+     *
+     * @since 9.0.0
+     *
+     * @param WC_Product $product   The product being checked.
+     * @param string     $scheme_key The scheme key (defaults to this scheme's key).
+     * @return bool
+     */
+    public function requires_upfront_charge($product, $scheme_key = '')
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Setters.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Sets the scheme context.
+     *
+     * This property serves a dual purpose:
+     * - Application context: where the scheme is applied ('product', 'cart', 'any').
+     * - Scheme origin: where the scheme data comes from ('local', 'global').
+     *
+     * @param  string $value
+     */
+    public function set_context($value)
+    {
+    }
+    /**
+     * Sets the period of the subscription scheme. Does not validate input.
+     *
+     * @param  string $value
+     */
+    public function set_period($value)
+    {
+    }
+    /**
+     * Sets the interval of the subscription scheme.
+     *
+     * @param  int $value
+     */
+    public function set_interval($value)
+    {
+    }
+    /**
+     * Sets the length of the subscription scheme.
+     *
+     * @param  int $value
+     */
+    public function set_length($value)
+    {
+    }
+    /**
+     * Sets the trial period of the subscription scheme.
+     *
+     * @param  string $value
+     */
+    public function set_trial_period($value)
+    {
+    }
+    /**
+     * Sets the trial length of the subscription scheme.
+     *
+     * Validates the value using WCS_ATT_Validation before setting.
+     * If validation fails, an InvalidArgumentException is thrown.
+     *
+     * @since 9.0.0
+     *
+     * @param int $value The trial length value.
+     * @throws InvalidArgumentException When validation fails.
+     */
+    public function set_trial_length($value)
+    {
+    }
+    /**
+     * Sets the signup fee of the subscription scheme.
+     *
+     * Validates the value using WCS_ATT_Validation before setting.
+     * If validation fails, an InvalidArgumentException is thrown.
+     *
+     * @since 9.0.0
+     *
+     * @param float|string $value The signup fee amount.
+     * @throws InvalidArgumentException When validation fails.
+     */
+    public function set_signup_fee($value): void
+    {
+    }
+    /**
+     * Sets the pricing mode of the scheme - 'inherit', 'override', or 'fixed_discount'.
+     * Indicates how the subscription scheme modifies the price of a product when active.
+     *
+     * @param  string $value
+     */
+    public function set_pricing_mode($value)
+    {
+    }
+    /**
+     * Sets the price discount applied by the scheme when its pricing mode is 'inherit' or 'fixed_discount'.
+     *
+     * @param  mixed $value
+     */
+    public function set_discount($value)
+    {
+    }
+    /**
+     * Sets the overridden regular price applied by the scheme when its pricing mode is 'override'.
+     *
+     * @param  mixed $value
+     */
+    public function set_regular_price($value)
+    {
+    }
+    /**
+     * Sets the overridden sale price applied by the scheme when its pricing mode is 'override'.
+     *
+     * @param  mixed $value
+     */
+    public function set_sale_price($value)
+    {
+    }
+    /**
+     * Sets the sync date.
+     *
+     * @param  mixed $value
+     */
+    public function set_sync_date($value)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Array access methods.
+    |--------------------------------------------------------------------------
+    */
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
+    {
+    }
+    #[\ReturnTypeWillChange]
+    public function offsetExists($offset)
+    {
+    }
+    #[\ReturnTypeWillChange]
+    public function offsetSet($offset, $value)
+    {
+    }
+    #[\ReturnTypeWillChange]
+    public function offsetUnset($offset)
+    {
+    }
+}
+/**
+ * Handles synchronization.
+ *
+ * @class    WCS_ATT_Sync
+ * @version  4.1.0
+ */
+class WCS_ATT_Sync
+{
+    /**
+     * Initialization.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hook-in.
+     */
+    private static function add_hooks()
+    {
+    }
+    /**
+     * Determines if the first payment of a product is prorated, assuming a scheme is set on it.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  WC_Product            $product  Product object to check.
+     * @param  string|WCS_ATT_Scheme $scheme   Optional scheme key when checking against one of the schemes already tied to the object, or an arbitrary 'WCS_ATT_Scheme' object to check against.
+     * @return boolean                          Result.
+     */
+    public static function is_first_payment_prorated($product, $scheme = '')
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Renders subscription scheme synchronization options.
+     *
+     * @param  int   $index
+     * @param  array $scheme_data
+     * @param  int   $post_id
+     * @return void
+     */
+    /**
+     * Keep it short. Rename "Do not synchronise" to "Disabled". Pointless but blame OCD.
+     *
+     * @param  array $range_data
+     * @return array
+     */
+    private static function rename_subscription_billing_period_range_data($range_data)
+    {
+    }
+    /**
+     * Save subscription sync options.
+     *
+     * @param  array $scheme
+     * @return void
+     */
+    public static function process_scheme_sync_data($scheme_data)
+    {
+    }
+    /**
+     * Add translated syncing options for our client side script.
+     *
+     * @param  array $script_parameters
+     */
+    public static function admin_script_parameters($script_parameters)
+    {
+    }
+    /**
+     * Set subscription payment sync data on product objects.
+     *
+     * @param  string     $scheme_key
+     * @param  string     $active_scheme_key
+     * @param  WC_Product $product
+     */
+    public static function set_product_subscription_scheme_sync_date($scheme_key, $active_scheme_key, $product)
+    {
+    }
+}
+/**
+ * Cart template modifications.
+ *
+ * @class    WCS_ATT_Display_Cart
+ * @version  6.0.0
+ */
+class WCS_ATT_Display_Cart
+{
+    /**
+     * Runtime cache.
+     *
+     * @var bool
+     */
+    private static $display_prices_incl_tax;
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hook-in.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Functions
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Back-compat wrapper for 'WC_Cart::display_price_including_tax'.
+     *
+     * @since  APFS 3.1.15
+     *
+     * @return string
+     */
+    public static function display_prices_including_tax()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Filters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Previously rendered an in-cart plan switcher in the cart item Price column.
+     *
+     * As of WOOSUBS-1738 the classic cart & checkout match the block presentation, which deliberately does not allow
+     * changing a line item's subscription plan in the cart — they simply reflect the plan chosen on the product page.
+     * The switcher is therefore no longer rendered and the price is returned unchanged.
+     *
+     * This callback stays registered on 'woocommerce_cart_item_price' (prio 1000) so integrations that detect it — e.g.
+     * WCS_ATT_Integration_PB_CP's container price formatting, which calls has_filter() for this method — keep working.
+     *
+     * @param  string $price
+     * @param  array  $cart_item
+     * @param  string $cart_item_key
+     * @return string
+     */
+    public static function show_cart_item_subscription_options($price, $cart_item, $cart_item_key)
+    {
+    }
+}
+/**
+ * Single-product template modifications.
+ *
+ * @class    WCS_ATT_Display_Product
+ * @version  4.1.0
+ */
+class WCS_ATT_Display_Product
+{
+    /**
+     * Initialization.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Single-product display hooks.
+     */
+    private static function add_hooks()
+    {
+    }
+    /**
+     * Options for purchasing a product once or creating a subscription from it.
+     *
+     * @param  WC_Product      $product
+     * @param  WC_Product|null $parent_product
+     * @return void
+     */
+    public static function get_subscription_options_content($product, $parent_product = \null)
+    {
+    }
+    /**
+     * Returns the signup fee adjusted for the store's tax display setting.
+     *
+     * @since  9.0.0
+     *
+     * @param  float               $signup_fee Raw signup fee.
+     * @param  WC_Product          $product    Product (needed for tax class context).
+     * @param  WCS_ATT_Scheme|null $scheme     Scheme the fee was read from, if any.
+     * @return float
+     */
+    private static function get_display_signup_fee($signup_fee, $product, $scheme = \null)
+    {
+    }
+    /**
+     * Returns the human-readable trial length label for the "Free trial:" detail line, e.g. "1 week" or "7 days".
+     *
+     * wcs_get_subscription_period_strings() returns only the singular period name (e.g. "week") for a length of 1,
+     * so the count is prepended in that case to avoid a label that reads "Free trial: week".
+     *
+     * @since  9.0.0
+     *
+     * @param  int    $trial_length Trial length.
+     * @param  string $trial_period Trial period (day, week, month, year).
+     * @return string Empty string when there is no trial.
+     */
+    public static function get_trial_length_label($trial_length, $trial_period)
+    {
+    }
+    /**
+     * Formats a dropdown description by cleaning up an html price string and replacing the price in a placeholder.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  string         $dropdown_details_html
+     * @param  WC_Product     $product
+     * @param  WCS_ATT_Scheme $subscription_scheme
+     * @param  array          $args
+     * @return string
+     */
+    public static function format_subscription_options_dropdown_description($dropdown_details_html, $product, $subscription_scheme, $args = array())
+    {
+    }
+    /**
+     * Controls where variation subscription scheme options will be rendered: In the variation data array's 'price_html' key, or before the add to cart button.
+     *
+     * @since  APFS 2.3.1
+     *
+     * @param  WC_Product_Variable $variable_product
+     * @return bool
+     */
+    protected static function modify_variation_data_price_html($variable_product)
+    {
+    }
+    /**
+     * Label for subscription plans dropdown.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  WC_Product $product
+     * @return string
+     */
+    protected static function get_subscription_options_dropdown_label($product)
+    {
+    }
+    /**
+     * Returns the subscription options text prompt.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function get_subscription_options_prompt_text($product)
+    {
+    }
+    /**
+     * Returns the subscription options layout.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function get_subscription_options_layout($product)
+    {
+    }
+    /**
+     * Return add-to-cart button replacement text when choosing a subscription plan.
+     * Returns null if the text should not be modified.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  WC_Product $product
+     * @return string|null
+     */
+    public static function get_subscription_options_button_text($product)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Filters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Replace plain variation price html with subscription options template.
+     * Subscription options are updated by the core variations script when a variation is selected.
+     *
+     * @param  array                $variation_data
+     * @param  WC_Product_Variable  $variable_product
+     * @param  WC_Product_Variation $variation_product
+     * @return array
+     */
+    public static function add_subscription_options_to_variation_data($variation_data, $variable_product, $variation_product)
+    {
+    }
+    /**
+     * Displays single-product options for purchasing a product once or creating a subscription from it.
+     *
+     * @return void
+     */
+    public static function show_subscription_options()
+    {
+    }
+    /**
+     * Renders the trial and sign-up fee detail lines below the price for products with a single forced plan.
+     *
+     * With a single forced plan there is nothing to choose, so the options selector (and its detail lines) is hidden.
+     * This outputs the detail lines just below the price instead — the same placement legacy subscription products use
+     * (@see WC_Subscriptions_Product::output_subscription_price_details()) — so both look identical.
+     *
+     * @since 9.0.0
+     *
+     * @return void
+     */
+    public static function show_single_plan_price_details()
+    {
+    }
+    /**
+     * Overrides the single-product add-to-cart button text with "Sign up".
+     *
+     * @since  APFS 1.1.1
+     *
+     * @param  string     $button_text
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function single_add_to_cart_text($button_text, $product)
+    {
+    }
+    /**
+     * Whether to prompt users to choose a plan in the catalog.
+     *
+     * @since  APFS 4.0.0
+     *
+     * @param  WC_Product $product
+     */
+    public static function prompt_plan_selection_in_catalog($product)
+    {
+    }
+    /**
+     * Changes the shop add-to-cart button text when a product has subscription options.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  string     $button_text
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function add_to_cart_text($button_text, $product)
+    {
+    }
+    /**
+     * Changes the shop add-to-cart button action when a product has subscription options.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  string     $url
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function add_to_cart_url($url, $product)
+    {
+    }
+    /**
+     * Changes the shop add-to-cart button URL when a product has subscription options.
+     *
+     * @since  APFS 2.0.0
+     *
+     * @param  array      $supports
+     * @param  string     $feature
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function supports_ajax_add_to_cart($supports, $feature, $product)
+    {
+    }
+    /**
+     * Add product page class if a product has subscription plans.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  array      $classes
+     * @param  WC_Product $product
+     */
+    public static function add_product_class($classes, $class, $product_id)
+    {
+    }
+}
+/**
+ * Compatibility with AfterPay.
+ *
+ * @class    WCS_ATT_Integration_AfterPay
+ * @version  3.3.2
+ */
+class WCS_ATT_Integration_AfterPay
+{
+    /**
+     * Hook used in the single product page to display AfterPay buttons -- default = woocommerce_single_product_summary.
+     *
+     * @var string
+     */
+    private static $single_product_page_hook = '';
+    /**
+     * Priority of the hook stored in $single_product_page_hook -- default = 15.
+     *
+     * @var int
+     */
+    private static $single_product_page_hook_priority = 15;
+    /**
+     * Hook used in the category page to display AfterPay buttons -- default = 'woocommerce_after_shop_loop_item_title'.
+     *
+     * @var string
+     */
+    private static $category_page_hook = '';
+    /**
+     * Priority of the hook stored in $category_page_hook -- default = 99.
+     *
+     * @var int
+     */
+    private static $category_page_hook_priority = 99;
+    /**
+     * Instance of the AfterPay Gateway class.
+     *
+     * @var WC_Gateway_Afterpay
+     */
+    private static $gateway = '';
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hooks for AfterPay support.
+     */
+    private static function add_hooks()
+    {
+    }
+    /**
+     * Hide AfterPay buttons in the single product page for products with Subscription plans.
+     */
+    public static function single_product_page_handler()
+    {
+    }
+    /**
+     * Hide AfterPay buttons in category pages for products with Subscription plans.
+     */
+    public static function category_page_handler()
+    {
+    }
+    /**
+     * Hide AfterPay buttons in the cart for products with Subscription plans.
+     */
+    public static function cart_page_handler()
+    {
+    }
+}
+/**
+ * WooCommerce Blocks Compatibility.
+ *
+ * @version 3.3.2
+ */
+class WCS_ATT_Integration_Blocks
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+}
+/**
+ * Flatsome integration.
+ *
+ * @version  4.1.5
+ */
+class WCS_ATT_Integration_FS
+{
+    public static function init()
+    {
+    }
+    /**
+     * Add hooks if the active parent theme is Flatsome.
+     */
+    public static function maybe_add_hooks()
+    {
+    }
+    /**
+     * Initializes subscriptions in quick view modals.
+     *
+     * @return array
+     */
+    public static function add_quickview_integration()
+    {
+    }
+}
+/**
+ * Compatibility with Name Your Price.
+ *
+ * @class    WCS_ATT_Integration_NYP
+ * @version  2.3.1
+ */
+class WCS_ATT_Integration_NYP
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hooks for NYP support.
+     */
+    private static function add_hooks()
+    {
+    }
+    /**
+     * Helper function to prevent subscription plan option prices from appearing as empty strings.
+     * Prevents NYP from emptying price strings + makes empty price string go through WCS price filters.
+     */
+    public static function before_subscription_option_get_price_html()
+    {
+    }
+    /**
+     * See 'before_subscription_option_get_price_html'.
+     */
+    public static function after_subscription_option_get_price_html()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks.
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Makes empty price string go through WCS price filters.
+     *
+     * @param  string     $price_html
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function before_subscription_option_empty_price_html($price_html, $product)
+    {
+    }
+    /**
+     * Clear discount data if NYP is enabled.
+     *
+     * @param  array      $schemes
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function reset_discount_data($schemes, $product)
+    {
+    }
+    /**
+     * Use alternative method to render variation options.
+     *
+     * @param  bool                $modify
+     * @param  WC_Product_Variable $variable_product
+     * @return bool
+     */
+    public static function modify_variation_data_price_html($modify, $variable_product)
+    {
+    }
+}
+/**
+ * Compatibility with Product Add-Ons.
+ *
+ * @class    WCS_ATT_Integration_PAO
+ * @version  6.0.6
+ */
+class WCS_ATT_Integration_PAO
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hooks for PAO support.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Helpers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Whether to apply price discounts after addons have been added to the product price.
+     * Important: Does not work with "Override Price" plans.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function discount_addons($product)
+    {
+    }
+    /**
+     * Used to tell if a product has (required) addons.
+     *
+     * @since  APFS 2.3.0
+     *
+     * @param  mixed   $product
+     * @param  boolean $required
+     * @return boolean
+     */
+    public static function has_addons($product, $required = \false)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Application
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Add price data to one-time option.
+     *
+     * @param  array      $data
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function maybe_add_one_time_option_price_data($data, $product, $parent_product)
+    {
+    }
+    /**
+     * Add price data to subscription options.
+     *
+     * @param  array      $data
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function maybe_add_subscription_option_price_data($data, $scheme, $product, $parent_product)
+    {
+    }
+    /**
+     * Add price data to SATT options.
+     *
+     * @param  array      $data
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function maybe_add_option_price_data($data, $scheme_key, $product, $parent_product)
+    {
+    }
+    /**
+     * Triggers the re-calculation of the 'price_offset' runtime meta when
+     * the cart item quantity changes.
+     *
+     * @since  APFS 6.0.6
+     *
+     * @param  string $cart_item_key Cart item key.
+     */
+    public static function sync_price_offset($cart_item_key)
+    {
+    }
+    /**
+     * Aggregate add-ons costs and calculate them after APFS has applied discounts.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  array $cart_item
+     * @return array
+     */
+    public static function backup_addons_price($cart_item)
+    {
+    }
+    /**
+     * Replace scheme option price html with discount.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  array           $args
+     * @param  WCS_ATT_Scheme  $scheme
+     * @param  WC_Product      $product
+     * @param  WC_Product|null $parent_product
+     * @return array
+     */
+    public static function show_option_discount($args, $scheme, $product, $parent_product)
+    {
+    }
+    /**
+     * Add data to determine if addons will be discounted.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @return array
+     */
+    public static function add_discount_addons_data()
+    {
+    }
+    /**
+     * Filter add-on prices when dealing with single-plan forced subscription products.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  string $price
+     * @return array
+     */
+    public static function filter_addons_price($price)
+    {
+    }
+    /**
+     * Use alternative method to render variation options.
+     *
+     * @since  APFS 2.4.1
+     *
+     * @param  bool                $modify
+     * @param  WC_Product_Variable $variable_product
+     * @return bool
+     */
+    public static function modify_variation_data_price_html($modify, $variable_product)
+    {
+    }
+}
+/**
+ * PayPal Compatibility.
+ *
+ * @version 5.0.5
+ */
+class WCS_ATT_PayPal_Compatibility
+{
+    // Hide smart buttons in product pages when products have Subscription plans.
+    public static function init()
+    {
+    }
+    /**
+     * Hide smart buttons in product pages when the product has any Subscription plans.
+     *
+     * @param  bool       $is_supported
+     * @param  WC_Product $product
+     *
+     * @return bool
+     */
+    public static function handle_smart_buttons($is_supported, $product)
+    {
+    }
+}
+/**
+ * Compatibility with Product Bundles and Composite Products.
+ *
+ * @class    WCS_ATT_Integration_PB_CP
+ * @version  9.0.0
+ */
+class WCS_ATT_Integration_PB_CP
+{
+    /**
+     * Complex product types integrated with SATT.
+     *
+     * @var array
+     */
+    private static $bundle_types = array();
+    /**
+     * Complex type container cart item getter function names.
+     *
+     * @var array
+     */
+    private static $container_cart_item_getters = array();
+    /**
+     * Complex type container order item getter function names.
+     *
+     * @var array
+     */
+    private static $container_order_item_getters = array();
+    /**
+     * Complex type container cart item getter function names.
+     *
+     * @var array
+     */
+    private static $child_cart_item_getters = array();
+    /**
+     * Complex type container order item getter function names.
+     *
+     * @var array
+     */
+    private static $child_order_item_getters = array();
+    /**
+     * Complex type container cart item conditional function names.
+     *
+     * @var array
+     */
+    private static $container_cart_item_conditionals = array();
+    /**
+     * Complex type container order item conditional function names.
+     *
+     * @var array
+     */
+    private static $container_order_item_conditionals = array();
+    /**
+     * Complex type container cart item conditional function names.
+     *
+     * @var array
+     */
+    private static $child_cart_item_conditionals = array();
+    /**
+     * Complex type container order item conditional function names.
+     *
+     * @var array
+     */
+    private static $child_order_item_conditionals = array();
+    /**
+     * Runtime cache.
+     *
+     * @since  APFS 2.4.0
+     * @var    array
+     */
+    private static $cache = array();
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Hooks for PB/CP support.
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Helpers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Checks if the passed product is of a supported bundle type. Returns the type if yes, or false if not.
+     *
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function is_bundle_type_product($product)
+    {
+    }
+    /**
+     * Given a bundle-type child cart item, find and return its container cart item or its cart id when the $return_id arg is true.
+     *
+     * @param  array   $cart_item
+     * @param  array   $cart_contents
+     * @param  boolean $return_id
+     * @return mixed
+     */
+    public static function get_bundle_type_cart_item_container($cart_item, $cart_contents = \false, $return_id = \false)
+    {
+    }
+    /**
+     * Given a bundle-type container cart item, find and return its child cart items - or their cart ids when the $return_ids arg is true.
+     *
+     * @param  array   $cart_item
+     * @param  array   $cart_contents
+     * @param  boolean $return_ids
+     * @return mixed
+     */
+    public static function get_bundle_type_cart_items($cart_item, $cart_contents = \false, $return_ids = \false)
+    {
+    }
+    /**
+     * True if a cart item appears to be a bundle-type container item.
+     *
+     * @param  array $cart_item
+     * @return boolean
+     */
+    public static function is_bundle_type_container_cart_item($cart_item)
+    {
+    }
+    /**
+     * True if a cart item is part of a bundle-type product.
+     *
+     * @param  array $cart_item
+     * @param  array $cart_contents
+     * @return boolean
+     */
+    public static function is_bundle_type_cart_item($cart_item, $cart_contents = \false)
+    {
+    }
+    /**
+     * Given a bundle-type child order item, find and return its container order item or its order item id when the $return_id arg is true.
+     *
+     * @param  array    $order_item
+     * @param  WC_Order $order
+     * @param  boolean  $return_id
+     * @return mixed
+     */
+    public static function get_bundle_type_order_item_container($order_item, $order = \false, $return_id = \false)
+    {
+    }
+    /**
+     * Given a bundle-type container order item, find and return its child order items - or their order item ids when the $return_ids arg is true.
+     *
+     * @param  array    $order_item
+     * @param  WC_Order $order
+     * @param  boolean  $return_ids
+     * @param  boolean  $deep
+     * @return mixed
+     */
+    public static function get_bundle_type_order_items($order_item, $order = \false, $return_ids = \false, $deep = \false)
+    {
+    }
+    /**
+     * True if an order item appears to be a bundle-type container item.
+     *
+     * @param  array    $order_item
+     * @param  WC_Order $order
+     * @return boolean
+     */
+    public static function is_bundle_type_container_order_item($order_item, $order = \false)
+    {
+    }
+    /**
+     * True if an order item is part of a bundle-type product.
+     *
+     * @param  array    $cart_item
+     * @param  WC_Order $order
+     * @return boolean
+     */
+    public static function is_bundle_type_order_item($order_item, $order = \false)
+    {
+    }
+    /**
+     * True if there are sub schemes inherited from a container.
+     *
+     * @param  array $cart_item
+     * @return boolean
+     */
+    private static function has_scheme_data($cart_item)
+    {
+    }
+    /**
+     * WC_Product_Bundle 'contains_sub' back-compat wrapper.
+     *
+     * @param  WC_Product_Bundle $bundle
+     * @return boolean
+     */
+    private static function bundle_contains_subscription($bundle)
+    {
+    }
+    /**
+     * Set the active bundle scheme on a bundled item.
+     *
+     * @param  WC_Bundled_Item   $bundled_item
+     * @param  WC_Product_Bundle $bundle
+     */
+    public static function set_bundled_item_scheme($bundled_item, $bundle)
+    {
+    }
+    /**
+     * Calculates bundle container item subtotals.
+     *
+     * @param  array  $cart_item
+     * @param  string $scheme_key
+     * @param  string $tax
+     * @return double
+     */
+    private static function calculate_container_item_subtotal($cart_item, $scheme_key, $tax = '')
+    {
+    }
+    /**
+     * Add bundles to subscriptions using 'WC_PB_Order::add_bundle_to_order'.
+     *
+     * @param  WC_Subscription $subscription
+     * @param  array           $cart_item
+     * @param  WC_Cart         $recurring_cart
+     */
+    public static function add_bundle_to_order($subscription, $cart_item, $recurring_cart)
+    {
+    }
+    /**
+     * Add composites to subscriptions using 'WC_CP_Order::add_composite_to_order'.
+     *
+     * @param  WC_Subscription $subscription
+     * @param  array           $cart_item
+     * @param  WC_Cart         $recurring_cart
+     */
+    public static function add_composite_to_order($subscription, $cart_item, $recurring_cart)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Application
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Sub schemes attached on a Product Bundle should not work if the bundle contains a non-convertible product, such as a "legacy" subscription.
+     *
+     * @param  array      $schemes
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function get_product_bundle_schemes($schemes, $product)
+    {
+    }
+    /**
+     * Hide bundled cart item subscription options.
+     *
+     * @deprecated 9.0.1 In-cart plan switching was removed to match the block cart & checkout, so child item options
+     *                   are no longer rendered. Retained for backward compatibility with any code calling it directly.
+     *
+     * @param  boolean $show
+     * @param  array   $cart_item
+     * @param  string  $cart_item_key
+     * @return boolean
+     */
+    public static function hide_child_item_options($show, $cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Bundled items inherit the active subscription scheme id of their parent.
+     *
+     * @param  string $scheme_key
+     * @param  array  $cart_item
+     * @param  array  $cart_level_schemes
+     * @return string
+     */
+    public static function set_child_item_subscription_scheme($scheme_key, $cart_item, $cart_level_schemes)
+    {
+    }
+    /**
+     * Bundled cart items inherit the subscription schemes of their parent, with some modifications.
+     *
+     * @param  WC_Cart $cart
+     * @return void
+     */
+    public static function apply_child_item_subscription_schemes($cart)
+    {
+    }
+    /**
+     * Copies product schemes to a child product.
+     *
+     * @param  WC_Product $bundled_product
+     * @param  WC_Product $container_product
+     */
+    private static function set_bundled_product_subscription_schemes($bundled_product, $container_product)
+    {
+    }
+    /**
+     * Bundled cart items inherit the subscription schemes of their parent, with some modifications (first add).
+     *
+     * @param  array  $cart_item
+     * @param  string $cart_item_key
+     * @return array
+     */
+    public static function set_child_item_schemes($cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Pass one-time option price placeholder to JS script.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  array      $data
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function bundle_one_time_option_data($data, $product)
+    {
+    }
+    /**
+     * Pass subscription details placeholder to JS script.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  array          $data
+     * @param  WCS_ATT_Scheme $subscription_scheme
+     * @param  WC_Product     $product
+     * @return array
+     */
+    public static function bundle_subscription_option_data($data, $subscription_scheme, $product)
+    {
+    }
+    /**
+     * Reorders cart item data so bundle/composite component details come after subscription details,
+     * and marks the last subscription detail with a CSS class for separator hiding.
+     *
+     * Bundle/Composite plugins add component details (e.g. "Includes: Polo × 1") without setting
+     * the 'hidden' property. The block cart's ProductDetails component includes them when determining
+     * " / " separator placement, but they are visually hidden via CSS in the cart. If they appear
+     * after subscription details like "Free trial" or "Sign up fee", a trailing " / " separator
+     * is rendered on the last subscription detail.
+     *
+     * We can't set 'hidden: true' on these entries because the Store API serves the same response
+     * to both the block cart and block checkout — hiding them would also remove component details
+     * from the checkout order summary where they are useful context for the customer.
+     *
+     * Instead, this method:
+     * 1. Moves entries without 'hidden' (component details) to the end of the array.
+     * 2. Adds a 'wcs-last-subscription-detail' CSS class to the last subscription detail.
+     * 3. A CSS rule scoped to .wc-block-cart hides the separator on that class (see index.scss).
+     *
+     * @param  array $item_data Cart item data.
+     * @param  array $cart_item Cart item.
+     * @return array
+     */
+    public static function hide_container_component_details_in_blocks($item_data, $cart_item)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Cart Templates
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Aggregate first-period price of a bundle/composite container cart item for its active subscription scheme —
+     * the container's own price plus its child items' prices. This mirrors the aggregate WooCommerce displays for
+     * the container line, so the classic cart/checkout "due today" and recurring-price presentation reflect the
+     * whole bundle rather than just the container's base price.
+     *
+     * @since 9.0.1
+     *
+     * @param  array  $cart_item The container cart item.
+     * @param  string $tax       '', 'incl' or 'excl'. Empty uses the cart's display setting.
+     * @return float
+     */
+    public static function get_container_aggregate_price($cart_item, $tax = '')
+    {
+    }
+    /**
+     * Returns a container cart item's child cart items, resolving composites in deep mode (nested composite children
+     * included) and every other bundle type via the registered child-item getters. Single home for the composite
+     * vs bundle child-discovery rule, shared by the aggregate price calculation and the due-today subtotal sum.
+     *
+     * @since 9.1.0
+     *
+     * @param  array $cart_item The container cart item.
+     * @return array The child cart items, or an empty array.
+     */
+    private static function get_container_child_cart_items($cart_item)
+    {
+    }
+    /**
+     * Calculates bundle container item prices for a given scheme, aggregating the container's own price with its
+     * child items' prices (per single container).
+     *
+     * @param  array  $cart_item
+     * @param  string $scheme_key
+     * @param  string $tax
+     * @return float
+     */
+    private static function calculate_container_item_price($cart_item, $scheme_key, $tax = '')
+    {
+    }
+    /**
+     * Add subscription details next to price of per-item-priced bundle-type container cart items.
+     *
+     * @param  string $price
+     * @param  array  $cart_item
+     * @param  string $cart_item_key
+     * @return string
+     */
+    public static function filter_container_item_price($price, $cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Add subscription details next to subtotal of per-item-priced bundle-type container cart items.
+     *
+     * @param  string $subtotal
+     * @param  array  $cart_item
+     * @param  string $cart_item_key
+     * @return string
+     */
+    public static function filter_container_item_subtotal($subtotal, $cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Builds the per-item "$X due today" subtotal for a bundle/composite container, matching the classic cart/checkout
+     * presentation for regular subscription items (see WC_Subscriptions_Cart::get_due_today_cart_item_subtotal). The
+     * amount is the first payment for the whole bundle: the container line's own pre-coupon subtotal plus each child
+     * line's (children are separate cart lines with their own line totals, which the container's exclude), with the
+     * corresponding tax amounts added when prices are displayed including tax.
+     *
+     * The line totals were calculated with any mock free trial still active, so they already embody a deferred first
+     * payment: for a container switch whose first payment has been deferred, the container line carries only the
+     * switch cost and the child lines defer along with it (their 'subscription_switch' data is copied from the
+     * container's), matching a regular subscription line and, more importantly, the amount actually charged.
+     * Containers with no sign-up fee keep the standard aggregate subtotal with no label, matching the block gate.
+     *
+     * @since 9.0.1
+     *
+     * @param  string $subtotal  The aggregate subtotal markup WooCommerce built for the container line.
+     * @param  array  $cart_item The container cart item.
+     * @return string
+     */
+    private static function container_due_today_subtotal($subtotal, $cart_item)
+    {
+    }
+    /**
+     * Appends the recurring price and the trial / sign-up fee detail lines below a bundle/composite container item on
+     * the classic checkout. The core WC_Subscriptions_Cart::checkout_cart_item_details() leaves bundle-type items to
+     * this integration, which prices the container as the aggregate of the container and its child items so the
+     * classic checkout reflects the whole bundle (matching the block checkout) rather than the container's base price.
+     *
+     * @since 9.0.1
+     *
+     * @param  string $quantity_html The "× qty" markup rendered before this filter.
+     * @param  array  $cart_item     The cart item.
+     * @param  string $cart_item_key The cart item key.
+     * @return string
+     */
+    public static function checkout_container_item_details($quantity_html, $cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Modify bundle container cart item subscription options to include child item prices.
+     *
+     * @deprecated 9.0.1 In-cart plan switching was removed to match the block cart & checkout, so container options are
+     *                   no longer rendered. Retained for backward compatibility with any code calling it directly, and
+     *                   still applies the 'wcsatt_cart_item_options' filter so callbacks on it keep firing (deprecated).
+     *
+     * @param  array  $options
+     * @param  array  $subscription_schemes
+     * @param  array  $cart_item
+     * @param  string $cart_item_key
+     * @return array
+     */
+    public static function container_item_options($options, $subscription_schemes, $cart_item, $cart_item_key)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Subscriptions View
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Don't count bundle-type child items and hidden bundle-type container/child items.
+     *
+     * @param  boolean         $can
+     * @param  WC_Subscription $subscription
+     * @return boolean
+     */
+    public static function can_remove_subscription_items($can, $subscription)
+    {
+    }
+    /**
+     * Prevent direct removal of child subscription items from 'My Account > Subscriptions'.
+     * Does ~nothing~ to prevent removal at an application level, e.g. via a REST API call.
+     *
+     * @param  boolean         $can
+     * @param  WC_Order_Item   $item
+     * @param  WC_Subscription $subscription
+     * @return boolean
+     */
+    public static function can_remove_child_subscription_item($can, $item, $subscription)
+    {
+    }
+    /**
+     * Handle parent subscription line item removals under 'My Account > Subscriptions'.
+     *
+     * @param  WC_Order_Item $item
+     * @param  WC_Order      $subscription
+     * @return void
+     */
+    public static function user_removed_parent_subscription_item($item, $subscription)
+    {
+    }
+    /**
+     * Handle parent subscription line item re-additions under 'My Account > Subscriptions'.
+     *
+     * @param  WC_Order_Item $item
+     * @param  WC_Order      $subscription
+     * @return void
+     */
+    public static function user_readded_parent_subscription_item($item, $subscription)
+    {
+    }
+    /**
+     * Add extra 'Allow Switching' options for content switching of Bundles/Composites. See 'WCS_ATT_Admin::allow_switching_options'.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  array $data
+     * @return array
+     */
+    public static function add_bundle_switching_options($data)
+    {
+    }
+    /**
+     * Prevent direct switching of child subscription items from 'My Account > Subscriptions'.
+     * Allow content switching for parent items only, which means that a matching scheme must exist.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  boolean         $can
+     * @param  WC_Order_Item   $item
+     * @param  WC_Subscription $subscription
+     * @return boolean
+     */
+    public static function can_switch_bundle_type_item($can, $item, $subscription)
+    {
+    }
+    /**
+     * Add content switching support to Bundles and Composites.
+     *
+     * @param  bool       $is_feature_supported
+     * @param  WC_Product $product
+     * @param  string     $feature
+     * @param  array      $args
+     * @return bool
+     */
+    public static function bundle_supports_switching($is_feature_supported, $product, $feature, $args)
+    {
+    }
+    /**
+     * Make WCS see bundles with a switched content as non-identical ones.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  boolean       $is_identical
+     * @param  int           $product_id
+     * @param  int           $quantity
+     * @param  int           $variation_id
+     * @param  WC_Order      $subscription
+     * @param  WC_Order_Item $item
+     * @return boolean
+     */
+    public static function bundle_is_identical($is_identical, $product_id, $quantity, $variation_id, $subscription, $item)
+    {
+    }
+    /**
+     * Match a subscription line item to its corresponding order item by bundle/composite slot identifier.
+     *
+     * When the same product appears in multiple bundle/composite slots at different prices,
+     * product ID matching alone is insufficient. This method matches by `_bundled_item_id`
+     * or `_composite_item` meta to find the correct order item.
+     *
+     * @param  WC_Order_Item|null     $matched_item  The currently matched item (null if none).
+     * @param  WC_Order_Item_Product  $line_item     The subscription line item.
+     * @param  WC_Order               $parent_order  The parent order.
+     * @param  WC_Subscription        $subscription  The subscription. Unused but part of the filter signature.
+     * @return WC_Order_Item|null The matched order item, or null if no match found.
+     */
+    public static function match_order_item_for_sign_up_fee($matched_item, $line_item, $parent_order, $subscription)
+    {
+    }
+    /**
+     * Retrieve subscription switch-related parameters of child items from the parent cart item data array.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  array $bundled_item_cart_data
+     * @param  array $cart_item_data
+     * @return array
+     */
+    public static function bundled_item_switch_cart_data($bundled_item_cart_data, $cart_item_data)
+    {
+    }
+    /**
+     * Retrieve subscription switch-related parameters of child items from the parent cart item data array.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  array $composited_item_cart_data
+     * @param  array $cart_item_data
+     * @return array
+     */
+    public static function composited_item_switch_cart_data($composited_item_cart_data, $cart_item_data)
+    {
+    }
+    /**
+     * Restore bundle configuration when switching.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  string          $url
+     * @param  int             $item_id
+     * @param  WC_Order_Item   $item
+     * @param  WC_Subscription $subscription
+     * @return string
+     */
+    public static function bundle_type_switch_configuration_url($url, $item_id, $item, $subscription)
+    {
+    }
+    /**
+     * Changes the order item status of old child items when the new parent is added.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  WC_Order        $order
+     * @param  WC_Subscription $subscription
+     * @param  int             $adding_item_id
+     * @param  int             $removing_item_id
+     * @return void
+     */
+    public static function remove_switched_subscription_child_items($order, $subscription, $adding_item_id, $removing_item_id)
+    {
+    }
+    /**
+     * Disallow plan switching for bundle types. Only content switching permitted!
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  boolean    $is_forced
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function force_switched_bundle_type_subscription($is_forced, $product)
+    {
+    }
+    /**
+     * Bundle schemes should be limited to the one matching the subscription while the product is being switched.
+     * This is the meaning of 'content switching': It's not permitted to apply plan changes, only content changes are allowed.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  array      $schemes
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function limit_switched_bundle_type_schemes($schemes, $product)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Add to Subscription
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Modify the validation context when adding a bundle-type product to an order.
+     *
+     * @param  int $product_id
+     */
+    public static function set_bundle_type_validation_context($product_id)
+    {
+    }
+    /**
+     * Modify the validation context when adding a bundle-type product to an order.
+     *
+     * @param  int $product_id
+     */
+    public static function reset_bundle_type_validation_context($product_id)
+    {
+    }
+    /**
+     * Sets the validation context to 'add-to-order'.
+     *
+     * @param  WC_Product_Bundle $bundle
+     */
+    public static function set_add_to_order_validation_context($product)
+    {
+    }
+    /**
+     * Validates bundle-type stock in 'add-to-order' context.
+     *
+     * @param  boolean $is_valid
+     */
+    public static function validate_bundle_type_stock($is_valid, $bundle_id, $stock_manager, $configuration)
+    {
+    }
+    /**
+     * Don't attempt to increment the quantity of bundle-type subscription items when adding to an existing subscription.
+     * Also omit child items -- they'll be added by their parent.
+     *
+     * @param  false|WC_Order_Item_Product $found_order_item
+     * @param  array                       $matching_cart_item
+     * @param  WC_Cart                     $recurring_cart
+     * @param  WC_Subscription             $subscription
+     * @param  WC_Order_Item               $order_item
+     * @return false|WC_Order_Item_Product
+     */
+    public static function found_bundle_in_subscription($found_order_item, $matching_cart_item, $recurring_cart, $subscription, $order_item)
+    {
+    }
+    /**
+     * Return 'add_bundle_to_order' as a callback for adding bundles to subscriptions.
+     * Do not add child items as they'll be added by their parent.
+     *
+     * @param  array   $callback
+     * @param  array   $cart_item
+     * @param  WC_Cart $recurring_cart
+     */
+    public static function add_bundle_to_subscription_callback($callback, $cart_item, $recurring_cart)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Bundles
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Build a fingerprint of the bundle's effective scheme state.
+     *
+     * @param  WC_Product_Bundle $bundle         Bundle.
+     * @param  array             $bundled_items  Bundle Items.
+     * @return string
+     */
+    private static function build_bundle_fingerprint($bundle, $bundled_items)
+    {
+    }
+    /**
+     * When loading bundled items, always set the active bundle scheme on the bundled objects.
+     *
+     * @param  array             $bundled_items
+     * @param  WC_Product_Bundle $bundle
+     */
+    public static function set_bundled_items_scheme($bundled_items, $bundle)
+    {
+    }
+    /**
+     * Clear all subscription schemes from a bundled item's product.
+     *
+     * @param WC_Bundled_Item $bundled_item Bundled Item.
+     * @return void
+     */
+    private static function reset_bundled_item_scheme($bundled_item)
+    {
+    }
+    /**
+     * Compare current fingerprint to last stored one.
+     *
+     * @param  WC_Product_Bundle $bundle Bundle.
+     * @param  array             $bundled_items Bundled Items.
+     * @param  string            $out_fp  (by reference) current fingerprint.
+     * @return bool                       true if changed (i.e., we should update children)
+     */
+    private static function bundle_changed($bundle, $bundled_items, &$out_fp = \null)
+    {
+    }
+    /**
+     * Add scheme data to runtime price cache hashes.
+     *
+     * @param  array             $hash
+     * @param  WC_Product_Bundle $bundle
+     * @return array
+     */
+    public static function bundle_prices_hash($hash, $bundle)
+    {
+    }
+    /**
+     * Remove APFS price filters before retrieving the bundled item Regular Price.
+     */
+    public static function remove_price_filters()
+    {
+    }
+    /**
+     * Re-add APFS price filters after retrieving the bundled item Regular Price.
+     */
+    public static function add_price_filters()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks - Composites
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Set the default scheme when one-time purchases are disabled, no scheme is set on the object, and only a single sub scheme exists.
+     *
+     * @param  WC_Product_Composite $composite
+     */
+    public static function set_single_composite_subscription_scheme($composite)
+    {
+    }
+    /**
+     * Ensure composites in cached component objects have up-to-date scheme data.
+     *
+     * @param  string     $scheme_key
+     * @param  string     $previous_scheme_key
+     * @param  WC_Product $product
+     */
+    public static function set_composite_product_scheme($scheme_key, $previous_scheme_key, $product)
+    {
+    }
+    /**
+     * Composited products inherit the subscription schemes of their container object.
+     *
+     * @param  WC_CP_Product        $component_option
+     * @param  string               $component_id
+     * @param  WC_Product_Composite $composite
+     */
+    public static function set_component_option_scheme($component_option, $component_id, $composite)
+    {
+    }
+    /**
+     * Adds scheme data to runtime component cache hashes.
+     *
+     * @param  array                $hash
+     * @param  WC_Product_Composite $composite
+     * @return array
+     */
+    public static function component_hash($hash, $composite)
+    {
+    }
+    /**
+     * Add scheme data to runtime price cache hashes.
+     *
+     * @param  array                $hash
+     * @param  WC_Product_Composite $composite
+     * @return array
+     */
+    public static function composite_prices_hash($hash, $composite)
+    {
+    }
+    /**
+     * Make sure child order items inherit the subscription plans of their parent.
+     *
+     * @since  APFS 3.1.8
+     *
+     * @param  WC_Product    $product
+     * @param  WC_Order_Item $order_item
+     * @return WC_Product
+     */
+    public static function restore_bundle_type_product_from_order_item($product, $order_item)
+    {
+    }
+    /**
+     * Calculate correct switch type for bundle containers and force crossgrade to disable proration calculations. Remember to cache the initial value.
+     *
+     * @since APFS 2.4.0
+     *
+     * @param  string          $switch_type
+     * @param  WC_Subscription $subscription
+     * @param  array           $cart_item
+     * @return string
+     */
+    public static function force_bundle_switch_type($switch_type, $subscription, $cart_item)
+    {
+    }
+    /**
+     * Restore initial switch type if applicable.
+     *
+     * @since APFS 2.4.0
+     *
+     * @param  WC_Cart $cart
+     * @return void
+     */
+    public static function restore_bundle_switch_type($cart)
+    {
+    }
+}
+/**
+ * Square integration.
+ *
+ * @version  3.1.27
+ */
+class WCS_ATT_Integration_Square
+{
+    public static function init()
+    {
+    }
+    /**
+     * Hide Square Digital Wallet buttons from product, cart and checkout for products with Subscription plans.
+     *
+     * @param  array                                     $available_pages
+     * @param  WooCommerce\Square\Gateway\Digital_Wallet $wallet
+     * @return array
+     */
+    public static function hide_square_digital_wallet_buttons($available_pages, $wallet)
+    {
+    }
+}
+/**
+ * Stripe Compatibility.
+ *
+ * @version  5.0.5
+ */
+class WCS_ATT_Stripe_Compatibility
+{
+    public static function init()
+    {
+    }
+    /**
+     * Hide Stripe Quick-pay buttons for products with Subscription plans.
+     *
+     * @since APFS 3.1.30
+     */
+    public static function hide_stripe_quickpay($hide_button, $post)
+    {
+    }
+}
+/**
+ * WooPayments Integration.
+ *
+ * @version  5.0.5
+ */
+class WCS_ATT_Intgeration_WC_Payments
+{
+    // Hide quick-pay buttons in product pages with Subscription plans.
+    public static function init()
+    {
+    }
+    /**
+     * Hide quick-pay buttons in product pages with Subscription plans.
+     *
+     * @param  bool       $is_supported
+     * @param  WC_Product $product
+     * @return bool
+     */
+    public static function handle_quick_pay_buttons($is_supported, $product)
+    {
+    }
+}
+/**
+ * Abstract class used as the foundation for SATT modules.
+ * Modules are groupings of functionality that SATT uses to attach hooks associated with specific application components.
+ * This is just a way to organize SATT code better.
+ * See 'WCS_ATT::includes', 'WCS_ATT::register_modules' and 'WCS_ATT::register_component_hooks'.
+ *
+ * @version  3.2.0
+ */
+abstract class WCS_ATT_Abstract_Module
+{
+    /**
+     * Sub-modules to instantiate.
+     *
+     * @var array
+     */
+    protected $modules = array();
+    /**
+     * Handles module initialization.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+    }
+    /**
+     * Include submodules.
+     *
+     * @return void
+     */
+    protected function register_modules()
+    {
+    }
+    /**
+     * Initialize submodules.
+     *
+     * @return void
+     */
+    public function initialize_modules()
+    {
+    }
+    /**
+     * Adds sub-module hooks by component type.
+     *
+     * @param  string $component
+     * @return void
+     */
+    protected function register_module_hooks($component)
+    {
+    }
+    /**
+     * Adds module hooks by component type.
+     *
+     * @param  string  $component
+     * @param  boolean $register_module_hooks
+     * @return void
+     */
+    public function register_hooks($component, $register_module_hooks = \true)
+    {
+    }
+    /**
+     * Checks if a specific module is registered.
+     *
+     * @return boolean
+     */
+    public function is_module_registered($module)
+    {
+    }
+}
+/**
+ * Handles subscription object management functions, e.g. add, edit/switch, delete.
+ *
+ * @class    WCS_ATT_Management
+ * @version  3.2.0
+ */
+class WCS_ATT_Management extends \WCS_ATT_Abstract_Module
+{
+    /**
+     * Register modules.
+     */
+    protected function register_modules()
+    {
+    }
+}
+/**
+ * Add stuff to existing subscriptions.
+ *
+ * @class    WCS_ATT_Manage_Add_Cart
+ * @version  6.0.0
+ */
+class WCS_ATT_Manage_Add_Cart extends \WCS_ATT_Abstract_Module
+{
+    /**
+     * Register display hooks.
+     *
+     * @return void
+     */
+    protected function register_display_hooks()
+    {
+    }
+    /**
+     * Register form hooks.
+     */
+    protected function register_form_hooks()
+    {
+    }
+    /**
+     * Register template hooks.
+     */
+    private static function register_template_hooks()
+    {
+    }
+    /**
+     * Register ajax hooks.
+     */
+    private static function register_ajax_hooks()
+    {
+    }
+    /**
+     * Is adding carts to existing subscriptions supported?
+     *
+     * @since  APFS 3.1.19
+     * @return boolean
+     */
+    public static function is_feature_supported($context = 'cart')
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Templates
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * 'Add cart to subscription' view -- template wrapper element.
+     */
+    public static function options_template()
+    {
+    }
+    /**
+     * Displays list of subscriptions matching a cart.
+     */
+    public static function display_matching_subscriptions()
+    {
+    }
+    /**
+     * 'Add to subscription' view -- matching list of subscriptions.
+     *
+     * @param  array      $subscriptions
+     * @param  array|null $schemes
+     * @return void
+     */
+    public static function matching_subscriptions_template($subscriptions, $schemes)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Ajax Handlers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Load all user subscriptions matching a cart + scheme key (known billing period and interval).
+     *
+     * @return void
+     */
+    public static function load_matching_subscriptions()
+    {
+    }
+    /**
+     * Adds a cart to a subscription via the checkout page.
+     *
+     * @return void
+     */
+    public static function add_cart_to_subscription_from_checkout()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Form Handlers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Adds carts to subscriptions.
+     */
+    public static function form_handler()
+    {
+    }
+}
+/**
+ * Add stuff to existing subscriptions.
+ *
+ * @class    WCS_ATT_Manage_Add_Product
+ * @version  6.0.0
+ */
+class WCS_ATT_Manage_Add_Product extends \WCS_ATT_Abstract_Module
+{
+    /**
+     * Using this to pass data from 'WC_Form_Handler::add_to_cart_action' into our own logic.
+     *
+     * @var array
+     */
+    private static $add_to_subscription_args = array();
+    /**
+     * Register display hooks.
+     *
+     * @return void
+     */
+    protected function register_display_hooks()
+    {
+    }
+    /**
+     * Register form hooks.
+     */
+    protected function register_form_hooks()
+    {
+    }
+    /**
+     * Register template hooks.
+     */
+    private static function register_template_hooks()
+    {
+    }
+    /**
+     * Register ajax hooks.
+     */
+    private static function register_ajax_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Templates
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * 'Add to subscription' view -- wrapper element.
+     */
+    public static function options_template()
+    {
+    }
+    /**
+     * 'Add to subscription' view -- matching list of subscriptions.
+     *
+     * @param  array               $subscriptions
+     * @param  WC_Product          $product
+     * @param  WCS_ATT_Scheme|null $scheme
+     * @return void
+     */
+    public static function matching_subscriptions_template($subscriptions, $product, $scheme)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Ajax Handlers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Load all user subscriptions matching a product + scheme key (known billing period and interval).
+     *
+     * @return void
+     */
+    public static function load_matching_subscriptions()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Form Handlers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Adds products to subscriptions after validating.
+     */
+    public static function form_handler()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Form Handling Hooks
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Signals 'form_handler' that validation failed.
+     * Data is exchanged via the 'add_product_to_subscription' static prop.
+     * Always returns false to ensure nothing gets added to the cart.
+     *
+     * @param  boolean $result
+     * @param  int     $product_id
+     * @param  mixed   $quantity
+     * @param  int     $variation_id
+     * @param  array   $variation_data
+     * @return bool
+     */
+    public static function add_to_subscription_validation($result, $product_id, $quantity, $variation_id = 0, $variation_data = array())
+    {
+    }
+}
+/**
+ * Add stuff to existing subscriptions.
+ *
+ * @class    WCS_ATT_Manage_Add
+ * @version  4.0.5
+ */
+class WCS_ATT_Manage_Add extends \WCS_ATT_Abstract_Module
+{
+    /**
+     * Include sub-modules.
+     */
+    protected function register_modules()
+    {
+    }
+    /**
+     * Register hooks.
+     *
+     * @return void
+     */
+    protected function register_core_hooks()
+    {
+    }
+    /**
+     * Whether the current user may add line items to the given subscription.
+     *
+     * Shared by the product and cart add-to-subscription handlers so the capability policy stays identical. Callers
+     * are responsible for any user-facing notice on failure.
+     *
+     * @param  WC_Subscription|false $subscription The subscription being added to.
+     * @return bool
+     */
+    public static function current_user_can_add_to_subscription($subscription)
+    {
+    }
+    /**
+     * Get posted data.
+     *
+     * @param  string $context
+     * @return array
+     */
+    public static function get_posted_data($context)
+    {
+    }
+    /**
+     * Get matching cart scheme, if all cart items share the same scheme. Returns false otherwise.
+     *
+     * @since  APFS 3.4.0
+     *
+     * @return array|null An array of WCS_ATT_Scheme objects that are common on the cart contents, null for all subscriptions.
+     */
+    public static function get_schemes_matching_cart()
+    {
+    }
+    /**
+     * Gets all active subscriptions of the current user matching a set of schemes.
+     *
+     * @param  array|null $schemes
+     * @return array
+     */
+    public static function get_matching_subscriptions($schemes)
+    {
+    }
+    /**
+     * Adds a product to a subscription.
+     *
+     * @param  WC_Subscription $subscription
+     * @param  WC_Product      $product
+     * @param  array           $args
+     * @return boolean
+     */
+    public static function add_product_to_subscription($subscription, $product, $args)
+    {
+    }
+    /**
+     * Adds the contents of a (recurring) cart to a subscription.
+     *
+     * @param  WC_Subscription $subscription
+     * @param  boolean         $args
+     */
+    public static function add_cart_to_subscription($subscription, $args = array())
+    {
+    }
+}
+/**
+ * Handles scheme switching for SATT items.
+ *
+ * @class    WCS_ATT_Manage_Switch
+ * @version  5.0.5
+ */
+class WCS_ATT_Manage_Switch extends \WCS_ATT_Abstract_Module
+{
+    /**
+     * Runtime switched product cache.
+     *
+     * @var WC_Product
+     */
+    private static $switched_product;
+    /**
+     * Runtime cache.
+     *
+     * @var bool
+     */
+    private static $is_switched_product_identical;
+    /**
+     * Register hooks.
+     *
+     * @return void
+     */
+    public function register_core_hooks()
+    {
+    }
+    /**
+     * True if switching is in progress.
+     *
+     * @return boolean
+     */
+    public static function is_switch_request()
+    {
+    }
+    /**
+     * True if a subscribed product scheme/configuration is being switched.
+     *
+     * @param  WC_Product $product_switched
+     * @return boolean
+     */
+    public static function is_switch_request_for_product($product_switched)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Hooks
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Allow scheme switching for SATT products with more than 1 subscription scheme or products with switchable content (variations and bundle/composite configurations).
+     *
+     * @param  boolean    $is_switchable
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function is_product_switchable($is_switchable, $product)
+    {
+    }
+    /**
+     * Prevent content switching when plan switching is disabled and a matching scheme can't be found.
+     *
+     * @since  APFS 3.1.17
+     *
+     * @param  boolean         $can
+     * @param  WC_Order_Item   $item
+     * @param  WC_Subscription $subscription
+     * @return boolean
+     */
+    public static function can_switch_item($can, $item, $subscription)
+    {
+    }
+    /**
+     * Disable one-time purchases when switching.
+     *
+     * @param  boolean    $is_forced
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function force_subscription($is_forced, $product)
+    {
+    }
+    /**
+     * When switching 'Between Subscription Plans' is disabled and 'Between Subscription Variations' is enabled, plan switching should not be possible.
+     * This is the meaning of 'content switching': It's not permitted to apply plan changes, only content changes are allowed.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  array      $schemes
+     * @param  WC_Product $product
+     * @return array
+     */
+    public static function variable_product_subscription_schemes($schemes, $product)
+    {
+    }
+    /**
+     * Allow WCS to recognize any supported product as a subscription when validating a switch: Add filter.
+     *
+     * @param  boolean $is_valid
+     * @return boolean
+     */
+    public static function add_is_subscription_filter($is_valid)
+    {
+    }
+    /**
+     * Allow WCS to recognize any supported product as a subscription when validating a switch: Remove filter.
+     *
+     * @param  boolean $is_valid
+     * @return boolean
+     */
+    public static function remove_is_subscription_filter($is_valid)
+    {
+    }
+    /**
+     * Hooks onto 'woocommerce_is_subscription' to trick WCS into thinking it is dealing with a subscription-type product when switching.
+     *
+     * @param  boolean    $is
+     * @param  int        $product_id
+     * @param  WC_Product $product
+     * @return boolean
+     */
+    public static function filter_is_subscription($is, $product_id, $product)
+    {
+    }
+    /**
+     * Make WCS see products with a switched scheme as non-identical ones.
+     *
+     * @param  boolean       $is_identical
+     * @param  int           $product_id
+     * @param  int           $quantity
+     * @param  int           $variation_id
+     * @param  WC_Order      $subscription
+     * @param  WC_Order_Item $item
+     * @return boolean
+     */
+    public static function is_identical_product($is_identical, $product_id, $quantity, $variation_id, $subscription, $item)
+    {
+    }
+    /**
+     * Checks if the posted subscription plan during a switch is identical with the plan of the item being switched.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  int           $product_id
+     * @param  WC_Order_Item $item
+     * @return boolean
+     */
+    private static function is_posted_subscription_scheme_identical($product_id, $item)
+    {
+    }
+    /**
+     * Prevent variation switching when 'Between Subscription Variations' is disabled.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  bool            $is_valid
+     * @param  int             $product_id
+     * @param  int             $quantity
+     * @param  int             $variation_id
+     * @param  WC_Subscription $subscription
+     * @param  WC_Order_Item   $item
+     * @return boolean
+     */
+    public static function is_variation_switch_valid($is_valid, $product_id, $quantity, $variation_id, $subscription, $item)
+    {
+    }
+    /**
+     * Modify cart item being switched.
+     *
+     * @param  array  $cart_item
+     * @param  string $cart_item_key
+     * @return void
+     */
+    public static function edit_switched_cart_item($cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Change the "select options" link to include the switch query args, similar to what WooCommerce Subscriptions does.
+     * Applies to variable products belonging to group products.
+     *
+     * @since APFS 5.0.5
+     *
+     * @param  string  $permalink  The permalink of the product belonging to the group
+     * @param  WP_Post $the_post   The WP_Post object
+     *
+     * @return string modified string with the query arg present
+     * @see   WC_Subscriptions_Switcher::add_switch_query_arg_post_link
+     */
+    public static function add_switch_query_arg_post_link($permalink, $the_post)
+    {
+    }
+    /**
+     * Filters the add to cart text for products during a switch request.
+     * No need to call self::is_switch_request() here, as the filter is only added when there is a switch request.
+     *
+     * @since APFS 5.0.5
+     *
+     * @param  string $add_to_cart_text The product's default add to cart text.
+     *
+     * @return string 'Switch subscription' during a switch, or the default add to cart text if switch args aren't present.
+     */
+    public static function filter_add_to_cart_text($add_to_cart_text)
+    {
+    }
+}
+/**
+ * Handles modifications to the prices of subscription-enabled product objects.
+ *
+ * @class    WCS_ATT_Product_Price_Filters
+ * @version  3.2.0
+ */
+class WCS_ATT_Product_Price_Filters
+{
+    /**
+     * Runtime cache.
+     *
+     * @var array
+     */
+    private static $filter_instance_plan_prices = array();
+    /**
+     * Whether we are currently rendering WooCommerce's grouped product list.
+     *
+     * Toggled by the 'woocommerce_grouped_product_list_before' and
+     * 'woocommerce_grouped_product_list_after' action handlers below. APFS is
+     * not supported on grouped products (see WOOSUBS-1267), so price-html
+     * mutations are suppressed while this flag is set.
+     *
+     * @var bool
+     */
+    private static $in_grouped_product_list = \false;
+    /*
+    |--------------------------------------------------------------------------
+    | Public Price Filters API
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Determine filtering context - 'inherit' or 'override'.
+     *
+     * @since  APFS 3.1.0
+     *
+     * @return string
+     */
+    public static function get_price_filter_type()
+    {
+    }
+    /**
+     * Whether the current WP price filter context is the 'override' pipeline.
+     * MODE_INHERIT and MODE_FIXED_DISCOUNT both run in the non-override pipeline.
+     *
+     * @return bool
+     */
+    private static function is_processing_override_filter()
+    {
+    }
+    /**
+     * Whether the pricing mode inherits or adjusts the product's base price (inherit or fixed_discount).
+     *
+     * @param  string $pricing_mode  WCS_ATT_Scheme pricing mode constant.
+     * @return bool
+     */
+    private static function is_price_inheriting_mode($pricing_mode)
+    {
+    }
+    /**
+     * Whether the scheme's pricing mode matches the currently-running WP filter pipeline.
+     *
+     * Price filters are hooked at two priorities: 0 (override pipeline) and 99 (inherit/fixed_discount pipeline).
+     * WP runs all priority-0 hooks before priority-99 hooks, so both fire for every filtered value.
+     * This guard ensures each scheme type is only processed by its own pipeline and skipped by the other.
+     *
+     * @param  string $pricing_mode  WCS_ATT_Scheme pricing mode constant.
+     * @return bool  True when the scheme should be processed; false when it should be skipped.
+     */
+    private static function scheme_matches_current_pipeline($pricing_mode)
+    {
+    }
+    /**
+     * Allow plan prices to be filtered for this product?
+     *
+     * @since  APFS 3.1.0
+     *
+     * @param  WC_Product $product
+     * @return bool
+     */
+    public static function filter_plan_prices($product)
+    {
+    }
+    /**
+     * Add price filters. Filtering early allows us to override "raw" prices as safely as possible.
+     * This allows 3p code to apply discounts or other transformations on overridden prices.
+     * The catch: Any price filters added by 3p code with a priority earlier than 0 will be rendered ineffective.
+     *
+     * @param  string $context  Filtering context. Values: 'price', 'price_html', ''.
+     * @return void
+     */
+    public static function add($context = '')
+    {
+    }
+    /**
+     * Remove price filters.
+     *
+     * @param  string $context  Filtering context. Values: 'price', 'price_html', ''.
+     * @return void
+     */
+    public static function remove($context = '')
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Filters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Filter html price based on the subscription scheme that is activated on the object.
+     *
+     * @param  string     $price_html
+     * @param  WC_Product $product
+     * @return string
+     */
+    public static function filter_price_html($price_html, $product)
+    {
+    }
+    /**
+     * Mark the start of WooCommerce's grouped product list rendering so that
+     * 'filter_price_html' can bail and leave native output untouched.
+     *
+     * @return void
+     */
+    public static function before_grouped_product_list()
+    {
+    }
+    /**
+     * Mark the end of WooCommerce's grouped product list rendering.
+     *
+     * @return void
+     */
+    public static function after_grouped_product_list()
+    {
+    }
+    /**
+     * Filter variation data based on the subscription scheme that is activated on the parent.
+     *
+     * @param  array                $variation_data
+     * @param  WC_Product_Variable  $product
+     * @param  WC_Product_Variation $variation
+     * @return array
+     */
+    public static function filter_variation_data($variation_data, $product, $variation)
+    {
+    }
+    /**
+     * Filter variation prices hash to load different prices depending on the scheme that's active on the object.
+     *
+     * @param  array               $hash
+     * @param  WC_Product_Variable $product
+     * @return array
+     */
+    public static function filter_variation_prices_hash($hash, $product)
+    {
+    }
+    /**
+     * Filter get_variation_prices() calls to take price filters into account.
+     * We could as well have used 'woocommerce_variation_prices_{regular_/sale_}price' filters.
+     * This is a bit slower but makes code simpler when there are no variation-level schemes.
+     *
+     * @param  array               $raw_prices
+     * @param  WC_Product_Variable $product
+     * @return array
+     */
+    public static function filter_variation_prices($raw_prices, $product)
+    {
+    }
+    /**
+     * Filter get_price() calls to take scheme price overrides into account.
+     *
+     * @param  double     $price
+     * @param  WC_Product $product
+     * @return double
+     */
+    public static function filter_price($price, $product)
+    {
+    }
+    /**
+     * Filter get_regular_price() calls to take scheme price overrides into account.
+     *
+     * @param  double     $price
+     * @param  WC_Product $product
+     * @return double
+     */
+    public static function filter_regular_price($regular_price, $product)
+    {
+    }
+    /**
+     * Filter get_sale_price() calls to take scheme price overrides into account.
+     *
+     * @param  double     $sale_price
+     * @param  WC_Product $product
+     * @return double
+     */
+    public static function filter_sale_price($sale_price, $product)
+    {
+    }
+    /**
+     * Filter WC_Subscriptions_Product::get_price() calls.
+     *
+     * @since  APFS 3.1.0
+     *
+     * @param  double     $price
+     * @param  WC_Product $product
+     * @return double
+     */
+    public static function filter_subscription_price($price, $product)
+    {
+    }
+    /**
+     * Filter WC_Product::is_on_sale() calls.
+     *
+     * @since  APFS 3.1.29
+     *
+     * @param  bool       $is_on_sale
+     * @param  WC_Product $product
+     * @return bool
+     */
+    public static function filter_is_on_sale($is_on_sale, $product)
+    {
+    }
+}
+/**
+ * API for working with the prices of subscription-enabled product objects.
+ *
+ * @class    WCS_ATT_Product_Prices
+ * @version  6.0.7
+ */
+class WCS_ATT_Product_Prices
+{
+    /**
+     * Initialize.
+     */
+    public static function init()
+    {
+    }
+    /**
+     * Add price filters.
+     *
+     * @return void
+     */
+    private static function add_hooks()
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Getters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Returns a string representing the details of the active subscription scheme.
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  array      $include  An associative array of flags to indicate how to calculate the price and what to include - @see 'WC_Subscriptions_Product::get_price_string'.
+     * @param  array      $args     Optional args to pass into 'WC_Subscriptions_Product::get_price_string'. Use 'scheme_key' to optionally define a scheme key to use.
+     * @return string
+     */
+    public static function get_price_string($product, $args = array())
+    {
+    }
+    /**
+     * Returns the price html associated with the active subscription scheme.
+     * You may optionally pass a scheme key to get the price html string associated with it.
+     *
+     * @param  WC_Product $product     Product object.
+     * @param  integer    $scheme_key  Scheme key or the currently active one, if undefined. Optional.
+     * @param  array      $args        Optional args to pass into 'WC_Subscriptions_Product::get_price_string'.
+     * @return string
+     */
+    public static function get_price_html($product, $scheme_key = '', $args = array())
+    {
+    }
+    /**
+     * Base subscription scheme price html args.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  array      $args
+     * @param  WC_Product $product
+     * @return array
+     */
+    protected static function get_base_subscription_scheme_price_html_args($args, $product, $scheme = \null)
+    {
+    }
+    /**
+     * Returns the product's current effective price as HTML, without subscription plan suffix.
+     *
+     * Used as the 'price' argument passed to WC_Subscriptions_Product::get_price_string() when building
+     * the subscription suffix string (e.g. "available on subscription from ¥16 / year").
+     *
+     * @param  WC_Product $product  Product object.
+     * @return string
+     */
+    public static function get_price_html_unfiltered($product)
+    {
+    }
+    /**
+     * Generate price HTML for a product under a specific scheme without switching.
+     *
+     * When a scheme applies a price filter (discount or override), generates
+     * strikethrough HTML (e.g., <del>$10</del><ins>$9</ins>). Otherwise returns
+     * the product's unfiltered price HTML.
+     *
+     * @param  WC_Product     $product  The product.
+     * @param  WCS_ATT_Scheme $scheme   The scheme.
+     * @return string Formatted price HTML.
+     */
+    private static function get_scheme_price_html_for_product($product, $scheme)
+    {
+    }
+    /**
+     * Returns the recurring vanilla/regular/sale price.
+     *
+     * @param  WC_Product $product     Product object.
+     * @param  string     $scheme_key  Optional key to get the price of a specific scheme.
+     * @param  string     $context     Function call context.
+     * @param  string     $price_type  Price to get. Values: '', 'regular', or 'sale'.
+     * @return mixed                    The price charged charged per subscription period.
+     */
+    protected static function get_product_price($product, $scheme_key = '', $context = 'view', $price_type = '')
+    {
+    }
+    /**
+     * Returns the recurring price.
+     *
+     * @param  WC_Product $product     Product object.
+     * @param  string     $scheme_key  Optional key to get the price of a specific scheme.
+     * @param  string     $context     Function call context.
+     * @return mixed                    The price charged per subscription period.
+     */
+    public static function get_price($product, $scheme_key = '', $context = 'view')
+    {
+    }
+    /**
+     * Returns the recurring regular price.
+     *
+     * @param  WC_Product $product     Product object.
+     * @param  string     $scheme_key  Optional key to get the regular price of a specific scheme.
+     * @param  string     $context     Function call context.
+     * @return mixed                    The regular price charged per subscription period.
+     */
+    public static function get_regular_price($product, $scheme_key = '', $context = 'view')
+    {
+    }
+    /**
+     * Returns the recurring sale price.
+     *
+     * @param  WC_Product $product     Product object.
+     * @param  string     $scheme_key  Optional key to get the price of a specific scheme.
+     * @param  string     $context     Function call context.
+     * @return mixed                    The sale price charged per subscription period.
+     */
+    public static function get_sale_price($product, $scheme_key = '', $context = 'view')
+    {
+    }
+    /**
+     * Generated formatted discount string. Used in dropdowns.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @return string|false
+     */
+    public static function get_formatted_discount($product, $scheme)
+    {
+    }
+    /**
+     * Precision for discounts displayed in price strings.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @return int
+     */
+    public static function get_formatted_discount_precision()
+    {
+    }
+    /**
+     * Format prices without html content. Used in dropdowns.
+     *
+     * @since  APFS 3.0.0
+     *
+     * @param  mixed $price
+     * @param  array $args
+     * @return string
+     */
+    public static function get_formatted_price($price)
+    {
+    }
+}
+/**
+ * API for working with the subscription schemes of subscription-enabled product objects.
+ *
+ * @class    WCS_ATT_Product_Schemes
+ * @version  5.0.2
+ */
+class WCS_ATT_Product_Schemes
+{
+    /*
+    |--------------------------------------------------------------------------
+    | Conditionals
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Determines if the product can be purchased on a recurring basis.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @param  string     $context  Context/origin of schemes.
+     * @return boolean               Result of check.
+     */
+    public static function has_subscription_schemes($product, $context = 'any')
+    {
+    }
+    /**
+     * Determines if the product is purchasable on a recurring basis only.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @return boolean               Result of check.
+     */
+    public static function has_forced_subscription_scheme($product)
+    {
+    }
+    /**
+     * Determines if the product is purchasable on a recurring basis only, and a single plan is available.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @return boolean               Result of check.
+     */
+    public static function has_single_forced_subscription_scheme($product)
+    {
+    }
+    /**
+     * Determines if the product is currently set to be purchased on a recurring basis.
+     *
+     * @param  WC_Product $product  Product object to check.
+     * @return boolean               Result of check.
+     */
+    public static function has_active_subscription_scheme($product)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Getters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Returns all subscription schemes associated with a product.
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  string     $context  Context of schemes, based on origin. Values: 'local', 'global'.
+     * @return array
+     */
+    public static function get_subscription_schemes($product, $context = 'any')
+    {
+    }
+    /**
+     * Get the active subscription scheme. Note that:
+     * When requesting the active scheme 'key', the function returns:
+     *
+     * - string  if a valid subscription scheme is activated on the object (subscription state defined);
+     * - false   if the product is set to be sold in a non-recurring manner (subscription state defined); or
+     * - null    if no scheme is set on the object (subscription state undefined).
+     *
+     * When requesting the active scheme, the function returns:
+     *
+     * - A WCS_ATT_Scheme instance  if a valid subscription scheme is activated on the object;
+     * - false                      if the product is set to be sold in a non-recurring manner; or
+     * - null                       otherwise.
+     *
+     * Optionally pass a specific key to get the associated scheme, if valid.
+     *
+     * Note that the return value is always validated against 'get_subscription_schemes' and 'has_forced_subscription'.
+     *
+     * @param  WC_Product $product     Product object.
+     * @param  string     $return      What to return - 'object' or 'key'. Optional.
+     * @param  string     $scheme_key  Optional key to get a specific scheme.
+     * @return string|null|false|WCS_ATT_Scheme               Subscription scheme activated on object.
+     */
+    public static function get_subscription_scheme($product, $return = 'key', $scheme_key = '')
+    {
+    }
+    /**
+     * Get the default subscription scheme (key).
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  string     $return   What to return - 'object' or 'key'. Optional.
+     * @return string|null|false|WCS_ATT_Scheme            Default subscription scheme.
+     */
+    public static function get_default_subscription_scheme($product, $return = 'key')
+    {
+    }
+    /**
+     * Returns the "base" subscription scheme by finding the one with the lowest recurring price.
+     * If prices are equal, no interval-based comparison is carried out:
+     * Reason: In some applications "$5 every week for 2 weeks" (=$10) might be seen as "cheaper" than "$5 every month for 3 months" (=$15), and in some the opposite.
+     * Instead of making guesswork and complex calculations, we can let scheme order be used to define the "base" scheme manually.
+     *
+     * @param  WC_Product $product
+     * @return WCS_ATT_Scheme
+     */
+    public static function get_base_subscription_scheme($product)
+    {
+    }
+    /**
+     * Get the posted product subscription scheme from the single-product page.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  mixed $product_id
+     * @return string
+     */
+    public static function get_posted_subscription_scheme($product_id = '')
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Setters
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Associates subscription schemes with a product.
+     * Normally, you wouldn't need to use this since 'WCS_ATT_Product::get_subscription_schemes' will automagically fetch all product-level schemes.
+     * Can be used to append or otherwise modify schemes -- e.g. it is used by 'WCS_ATT_Cart::apply_subscription_schemes' to conditionally attach cart-level schemes on session load.
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  array      $schemes  Schemes.
+     * @return void
+     */
+    public static function set_subscription_schemes($product, $schemes)
+    {
+    }
+    /**
+     * Set the active subscription scheme. Key value should be:
+     *
+     * - string  to activate a subscription scheme (valid key required);
+     * - false   to indicate that the product is sold in a non-recurring manner; or
+     * - null    to indicate that the subscription state of the product is undefined.
+     *
+     * Note that the scheme set on the object may become invalid if 'set_subscription_schemes' or 'set_forced_subscription_scheme' are modified.
+     *
+     * @param  WC_Product $product  Product object.
+     * @param  string     $key      Identifier of subscription scheme to activate on object.
+     * @return boolean               Action result.
+     */
+    public static function set_subscription_scheme($product, $key)
+    {
+    }
+    /**
+     * Set the product as purchasable on a recurring basis only.
+     *
+     * @param  WC_Product $product                 Product object to set.
+     * @param  boolean    $is_forced_subscription  Value.
+     */
+    public static function set_forced_subscription_scheme($product, $is_forced_subscription)
+    {
+    }
+    /*
+    |--------------------------------------------------------------------------
+    | Helpers
+    |--------------------------------------------------------------------------
+    */
+    /**
+     * Indicates whether the product price is modified by one or more subscription schemes.
+     *
+     * @param  array  $subscription_schemes
+     * @param  string $pricing_mode
+     * @return boolean
+     */
+    public static function price_filter_exists($subscription_schemes, $pricing_mode = 'any')
+    {
+    }
+    /**
+     * Parses a string-formatted subscription scheme key.
+     *
+     * @since  APFS 3.1.2
+     *
+     * @param  string $key
+     * @return false|string
+     */
+    public static function parse_subscription_scheme_key($key)
+    {
+    }
+    /**
+     * Stringifies a subscription scheme key.
+     *
+     * @since  APFS 3.1.2
+     *
+     * @param  string|false $key
+     * @return string
+     */
+    public static function stringify_subscription_scheme_key($key)
+    {
+    }
+    /**
+     * Filter schemes by context.
+     *
+     * @param  array  $schemes
+     * @param  string $context
+     * @return array
+     */
+    private static function filter_by_context($schemes, $context)
+    {
+    }
+}
+/**
+ * Main plugin class.
+ *
+ * @class    WCS_ATT
+ * @version  9.0.0
+ */
+class WCS_ATT extends \WCS_ATT_Abstract_Module
+{
+    /* Plugin version. */
+    const VERSION = '6.0.7';
+    /* Required WC version. */
+    const REQ_WC_VERSION = '8.2.0';
+    /* Required WC version. */
+    const REQ_WCS_VERSION = '6.1.0';
+    /* Required WC Payments version. */
+    const REQ_WCPAY_VERSION = '3.2.0';
+    /**
+     * @var WCS_ATT - the single instance of the class.
+     *
+     * @since APFS 1.0.0
+     */
+    protected static $_instance = \null;
+    /**
+     * Product data object.
+     *
+     * @var WCS_ATT_Product_Data
+     *
+     * @since APFS 5.0.0
+     */
+    public $product_data;
+    /**
+     * Main WCS_ATT Instance.
+     *
+     * Ensures only one instance of WCS_ATT is loaded or can be loaded.
+     *
+     * @static
+     * @see WCS_ATT()
+     * @return WCS_ATT - Main instance
+     * @since APFS 1.0.0
+     */
+    public static function instance()
+    {
+    }
+    /**
+     * Cloning is forbidden.
+     *
+     * @since APFS 1.0.0
+     */
+    public function __clone()
+    {
+    }
+    /**
+     * Unserializing instances of this class is forbidden.
+     *
+     * @since APFS 1.0.0
+     */
+    public function __wakeup()
+    {
+    }
+    /**
+     * Do some work.
+     */
+    public function __construct()
+    {
+    }
+    /**
+     * The plugin URL.
+     *
+     * @return string
+     */
+    public function plugin_url()
+    {
+    }
+    /**
+     * The plugin path.
+     *
+     * @return string
+     */
+    public function plugin_path()
+    {
+    }
+    /**
+     * Plugin version getter.
+     *
+     * @since  APFS 2.4.0
+     *
+     * @param  boolean $base
+     * @param  string  $version
+     * @return string
+     */
+    public function plugin_version($base = \false, $version = '')
+    {
+    }
+    /**
+     * Define constants if not present.
+     *
+     * @since  APFS 3.1.7
+     *
+     * @return boolean
+     */
+    protected function maybe_define_constant($name, $value)
+    {
+    }
+    /**
+     * Plugin base path name getter.
+     *
+     * @return string
+     */
+    public function plugin_basename()
+    {
+    }
+    /**
+     * Bootstrap.
+     */
+    public function plugins_loaded()
+    {
+    }
+    /**
+     * Define constants.
+     *
+     * @return void
+     */
+    protected function define_constants()
+    {
+    }
+    /**
+     * Include plugin files.
+     *
+     * @return void
+     */
+    public function includes()
+    {
+    }
+    /**
+     * Include submodules.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @return void
+     */
+    public function register_modules()
+    {
+    }
+    /**
+     * Register all module hooks associated with a named SATT component.
+     *
+     * @since  APFS 2.1.0
+     *
+     * @param  string $component
+     */
+    protected function register_component_hooks($component)
+    {
+    }
+    /**
+     * Loads the Admin & AJAX filters / hooks.
+     *
+     * @return void
+     */
+    public function admin_includes()
+    {
+    }
+    /**
+     * Initialize plugin.
+     *
+     * @since APFS 3.4.0
+     *
+     * @return void
+     */
+    public function init_plugin()
+    {
+    }
+    /**
+     * Store plugin version.
+     *
+     * @return void
+     */
+    public function activate()
+    {
+    }
+    /**
+     * Clean-up on de-activation.
+     *
+     * @since APFS 3.1.5
+     *
+     * @return void
+     */
+    /**
+     * Product types supported by the plugin.
+     *
+     * @return array
+     */
+    public function get_supported_product_types()
+    {
+    }
+    /**
+     * Log important stuff.
+     *
+     * @param  string $message
+     * @param  string $level
+     * @return void
+     */
+    public function log($message, $level)
+    {
+    }
+    /**
+     * Returns URL to a doc or support resource.
+     *
+     * @since  APFS 4.0.0
+     *
+     * @param  string $handle
+     * @return string
+     */
+    public function get_resource_url($handle)
+    {
+    }
+}
 class WC_REST_Subscription_notes_Controller extends \WC_REST_Order_Notes_Controller
 {
     /**
@@ -1237,8 +7021,42 @@ class WC_REST_Subscription_System_Status_Manager
     {
     }
 }
+/**
+ * Builds a subscription's payment-method meta from the fields a gateway declares.
+ *
+ * Shared by the v2 and v3 subscription REST controllers, which extend different WC order controller
+ * bases and so have no common subscription ancestor to host this. Kept out of the global function
+ * namespace deliberately - it is an internal detail of these controllers, not a store-wide API.
+ *
+ * @since 9.1.0
+ */
+trait WCS_REST_Payment_Method_Meta
+{
+    /**
+     * Overlay request-supplied values onto the payment-method fields a gateway declares.
+     *
+     * Only the table/meta_key slots the gateway declares via the 'woocommerce_subscription_payment_meta'
+     * filter are populated; a value for any other key the request names is ignored. Malformed gateway
+     * declarations - a non-array method entry, table, or field - are left untouched rather than written
+     * to, so a request value can never turn one into a fatal. Mirrors the handling the v1 controller and
+     * the admin metabox already apply.
+     *
+     * Returns an empty array when the request supplies no payment meta, leaving the gateways unqueried.
+     *
+     * @since 9.1.0
+     *
+     * @param WC_Subscription $subscription   The subscription being updated.
+     * @param string          $payment_method The payment method (gateway) id.
+     * @param mixed           $requested_meta The request-supplied meta, keyed [ table ][ meta_key ] => value.
+     * @return array Payment method meta in the { table => { meta_key => array( 'value' => ... ) } } shape gateways expect.
+     */
+    protected function build_gateway_payment_method_meta($subscription, $payment_method, $requested_meta)
+    {
+    }
+}
 class WC_REST_Subscriptions_Controller extends \WC_REST_Orders_Controller
 {
+    use \WCS_REST_Payment_Method_Meta;
     /**
      * Route base.
      *
@@ -1680,6 +7498,7 @@ class WC_REST_Subscription_Notes_V2_Controller extends \WC_REST_Order_Notes_V2_C
 }
 class WC_REST_Subscriptions_V2_Controller extends \WC_REST_Orders_V2_Controller
 {
+    use \WCS_REST_Payment_Method_Meta;
     /**
      * @var string Route base.
      */
@@ -1885,6 +7704,17 @@ class WC_Subscriptions_CLI
 class WC_Subscriptions_Dependency_Manager
 {
     /**
+     * Name of the transient caching the active WooCommerce version number.
+     *
+     * Public so the plugin bootstrap can refresh the same transient on 'woocommerce_init'.
+     * The value is stored on live sites and written by previous plugin versions - do not change it.
+     *
+     * @since 9.1.0
+     *
+     * @var string
+     */
+    public const WC_ACTIVE_VERSION_TRANSIENT = 'wcs_woocommerce_active_version';
+    /**
      * The minimum supported WooCommerce version.
      *
      * @var string
@@ -1940,7 +7770,10 @@ class WC_Subscriptions_Dependency_Manager
      * This method detects the active version of WooCommerce.
      *
      * If the WC_VERSION constant is already defined, use that as a first preference.
-     * If it's not defined, fetch the version based on the WooCommerce plugin data.
+     * Otherwise, first confirm WooCommerce is going to load this request (a fresh check of the
+     * active plugin options plus the plugin file existing on disk), then resolve the version from
+     * the cached transient or, on a cache miss, from the plugin file header. The cached version is
+     * never trusted as proof that WooCommerce is active - only as the version number.
      *
      * The WooCommerce plugin is determined by this logic:
      * 1. Installed at 'woocommerce/woocommerce.php'
@@ -1949,6 +7782,65 @@ class WC_Subscriptions_Dependency_Manager
      * @return string|null The active WooCommerce version, or null if WooCommerce is not active.
      */
     private function get_woocommerce_active_version()
+    {
+    }
+    /**
+     * Gets the active plugin entries that could be WooCommerce and exist on disk.
+     *
+     * Reads the active plugin options directly (avoiding wp-admin/includes/plugin.php on the hot
+     * path), discards invalid entries via validate_file() and requires the plugin file to exist,
+     * mirroring wp_get_active_and_valid_plugins() semantics. This also covers the case where the
+     * plugin directory was renamed or removed while the option entry remained. Presence only -
+     * plugin headers are not read here.
+     *
+     * @since 9.1.0
+     *
+     * @return string[] Plugin file paths relative to WP_PLUGIN_DIR. Empty if WooCommerce is not active.
+     */
+    private function get_active_woocommerce_plugin_files()
+    {
+    }
+    /**
+     * Determines whether any of the given presence candidates is the WooCommerce plugin.
+     *
+     * The default install path is confirmed via the candidate path alone, keeping the common
+     * (default-folder) warm path free of any file reads; only non-default-folder candidates
+     * fall through to the plugin header check.
+     *
+     * @since 9.1.0
+     *
+     * @param string[] $candidates Plugin file paths relative to WP_PLUGIN_DIR.
+     * @return bool True if at least one candidate is the WooCommerce plugin.
+     */
+    private function contains_woocommerce_plugin_file($candidates)
+    {
+    }
+    /**
+     * Determines whether an active plugin entry is the WooCommerce plugin.
+     *
+     * The default install path ('woocommerce/woocommerce.php') is accepted without reading the
+     * file; any other '{x}/woocommerce.php' entry must declare 'Plugin Name: WooCommerce' in its
+     * header. Shared by the warm (transient) and cold (header read) paths so the matching rule
+     * cannot drift between them.
+     *
+     * @since 9.1.0
+     *
+     * @param string $plugin_file Plugin file path relative to WP_PLUGIN_DIR.
+     * @return bool True if the entry is the WooCommerce plugin.
+     */
+    private function is_woocommerce_plugin_file($plugin_file)
+    {
+    }
+    /**
+     * Clears the cached WooCommerce version.
+     *
+     * Deletes the version transient and resets the per-request memoization so the next lookup
+     * re-resolves from the active plugin state. Registered on the 'update_option_active_plugins'
+     * and 'update_site_option_active_sitewide_plugins' hooks, but safe to call at any time.
+     *
+     * @since 9.1.0
+     */
+    public function delete_woocommerce_active_version_cache()
     {
     }
     /**
@@ -1981,12 +7873,6 @@ class WC_Subscriptions_Core_Plugin
      */
     public $notifications_scheduler = \null;
     /**
-     * The plugin's autoloader instance.
-     *
-     * @var WCS_Autoloader
-     */
-    protected $autoloader = \null;
-    /**
      * The plugin's cache manager instance.
      *
      * @var WCS_Cache_Manager
@@ -2009,7 +7895,12 @@ class WC_Subscriptions_Core_Plugin
     protected $cart_handlers = [];
     /**
      * Initialise class and attach callbacks.
+     *
+     * @since 8.8.0 The $autoloader parameter is no longer used; classes are loaded via Composer.
+     *
+     * @param mixed $autoloader Unused. Retained for backwards compatibility.
      */
+    // @phpstan-ignore constructor.unusedParameter
     public function __construct($autoloader = \null)
     {
     }
@@ -2102,7 +7993,13 @@ class WC_Subscriptions_Core_Plugin
     {
     }
     /**
-     * Gets the autoloader instance.
+     * Returns an instance of the (now deprecated) bespoke autoloader.
+     *
+     * Class loading is handled by Composer; this method is retained only for
+     * third-party integrations that still call it. The returned instance is a
+     * no-op shell and does not register any autoload callbacks.
+     *
+     * @deprecated 8.8.0 Composer handles class autoloading; no replacement is required.
      *
      * @return WCS_Autoloader
      */
@@ -2350,7 +8247,23 @@ class WC_Subscriptions_Plugin extends \WC_Subscriptions_Core_Plugin
     {
     }
     /**
+     * Gets the canonical Subscriptions settings accessor.
+     *
+     * @return Settings
+     */
+    public function settings()
+    {
+    }
+    /**
      * Adds welcome message after activating the plugin
+     *
+     * Does nothing since 9.1.0. The notice's "Add a Subscription Product" button led to the legacy
+     * product-type walkthrough, which has been inert since 9.0.0 made the "Simple subscription" and
+     * "Variable subscription" product types opt-in and off by default. The notice only rendered on a
+     * store with no legacy subscription products, which is exactly the case where neither type is
+     * available. admin_installed_notice() is left in place for a replacement onboarding flow.
+     *
+     * @see https://linear.app/a8c/issue/WOOSUBS-1849
      */
     public function maybe_show_welcome_message()
     {
@@ -2361,6 +8274,21 @@ class WC_Subscriptions_Plugin extends \WC_Subscriptions_Core_Plugin
      * @since 1.0
      */
     public function admin_installed_notice()
+    {
+    }
+    /**
+     * Attempts to initialize APFS (All Products for Subscriptions) functionality.
+     *
+     * By the time `plugins_loaded` fires, WordPress has already included every active plugin file.
+     * If the standalone APFS plugin is active, its top-level `function WCS_ATT()` declaration will
+     * have executed during file inclusion - so `function_exists( 'WCS_ATT' )` is a reliable check.
+     *
+     * The `is_plugin_being_activated` fallback covers the single request where a merchant activates
+     * the standalone plugin: WordPress calls `activate_plugin()` after `plugins_loaded`, so the
+     * standalone file has not been included yet and `function_exists` would be false. Without this
+     * check the standalone's unconditional `function WCS_ATT()` declaration would redeclare-fatal.
+     */
+    public function init_apfs()
     {
     }
     /**
@@ -2506,224 +8434,6 @@ class WCS_Auth
      * @return array
      */
     public function get_permissions_in_scope($permissions, $scope)
-    {
-    }
-}
-/**
- * WooCommerce Subscriptions Core Autoloader.
- *
- * @class WCS_Autoloader
- */
-class WCS_Core_Autoloader
-{
-    /**
-     * The base path for autoloading.
-     *
-     * @var string
-     */
-    protected $base_path = '';
-    /**
-     * WCS_Autoloader constructor.
-     *
-     * @param string $base_path
-     */
-    public function __construct($base_path)
-    {
-    }
-    /**
-     * Destructor.
-     */
-    public function __destruct()
-    {
-    }
-    /**
-     * Register the autoloader.
-     */
-    public function register()
-    {
-    }
-    /**
-     * Unregister the autoloader.
-     */
-    public function unregister()
-    {
-    }
-    /**
-     * Autoload a class.
-     *
-     * @param string $class The class name to autoload.
-     */
-    public function autoload($class)
-    {
-    }
-    /**
-     * Gets the base path for a given class.
-     *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v4.0.0
-     * @return string
-     */
-    public function get_class_base_path($class)
-    {
-    }
-    /**
-     * Determine whether we should autoload a given class.
-     *
-     * @param string $class The class name.
-     *
-     * @return bool
-     */
-    protected function should_autoload($class)
-    {
-    }
-    /**
-     * Convert the class name into an appropriate file name.
-     *
-     * @param string $class The class name.
-     *
-     * @return string The file name.
-     */
-    protected function get_file_name($class)
-    {
-    }
-    /**
-     * Determine if the class is one of our abstract classes.
-     *
-     * @param string $class The class name.
-     *
-     * @return bool
-     */
-    protected function is_class_abstract($class)
-    {
-    }
-    /**
-     * Determine if the class is one of our class interfaces.
-     *
-     * @param string $class The class name.
-     * @return bool
-     */
-    protected function is_class_interface($class)
-    {
-    }
-    /**
-     * Determine if the class is one of our data stores.
-     *
-     * @param string $class The class name.
-     * @return bool
-     */
-    protected function is_class_data_store($class)
-    {
-    }
-    /**
-     * Get the relative path for the class location.
-     *
-     * This handles all of the special class locations and exceptions.
-     *
-     * @param string $class The class name.
-     *
-     * @return string The relative path (from the plugin root) to the class file.
-     */
-    protected function get_relative_class_path($class)
-    {
-    }
-}
-class WCS_Autoloader extends \WCS_Core_Autoloader
-{
-    /**
-     * Whether to use the legacy API classes.
-     *
-     * @var bool
-     */
-    protected $legacy_api = \false;
-    /**
-     * The classes the Subscriptions plugin has ownership of.
-     *
-     * Note: needs to be lowercase.
-     *
-     * @var array
-     */
-    private $classes = array('wc_subscriptions_plugin' => \true, 'wc_subscriptions_switcher' => \true, 'wcs_cart_switch' => \true, 'wcs_switch_totals_calculator' => \true, 'wcs_switch_cart_item' => \true, 'wcs_add_cart_item' => \true, 'wc_order_item_pending_switch' => \true, 'wcs_manual_renewal_manager' => \true, 'wcs_customer_suspension_manager' => \true, 'wcs_drip_downloads_manager' => \true, 'wcs_zero_initial_payment_checkout_manager' => \true, 'wcs_meta_box_payment_retries' => \true, 'wcs_limited_recurring_coupon_manager' => \true, 'wcs_call_to_action_button_text_manager' => \true, 'wcs_subscriber_role_manager' => \true, 'wc_subscriptions_payment_gateways' => \true, 'wcs_api' => \true, 'wcs_webhooks' => \true, 'wcs_auth' => \true, 'wcs_upgrade_notice_manager' => \true, 'wcs_admin_assets' => \true, 'wc_subscriptions_cli' => \true);
-    /**
-     * The substrings of the classes that the Subscriptions plugin has ownership of.
-     *
-     * @var array
-     */
-    private $class_substrings = array('wc_reports', 'report', 'retry', 'early_renewal', 'rest_subscription', 'wc_api_subscriptions');
-    /**
-     * Gets the class's base path.
-     *
-     * If the a class is one the plugin is responsible for, we return the plugin's path. Otherwise we let the library handle it.
-     *
-     * @since 4.0.0
-     * @return string
-     */
-    public function get_class_base_path($class)
-    {
-    }
-    /**
-     * Get the relative path for the class location.
-     *
-     * @param string $class The class name.
-     * @return string The relative path (from the plugin root) to the class file.
-     */
-    protected function get_relative_class_path($class)
-    {
-    }
-    /**
-     * Determine whether we should autoload a given class.
-     *
-     * @param string $class The class name.
-     * @return bool
-     */
-    protected function should_autoload($class)
-    {
-    }
-    /**
-     * Is the given class found in the Subscriptions plugin
-     *
-     * @since 4.0.0
-     * @param string $class
-     * @return bool
-     */
-    private function is_plugin_class($class)
-    {
-    }
-    /**
-     * Gets a retry class's relative path.
-     *
-     * @param string $class The retry class being loaded.
-     * @return string The relative path to the retry class.
-     */
-    private function get_payment_retry_class_relative_path($class)
-    {
-    }
-    /**
-     * Determine if the class is one of our abstract classes.
-     *
-     * @param string $class The class name.
-     * @return bool
-     */
-    protected function is_class_abstract($class)
-    {
-    }
-    /**
-     * Set whether the legacy API should be used.
-     *
-     * @author Jeremy Pry
-     *
-     * @param bool $use_legacy_api Whether to use the legacy API classes.
-     *
-     * @return $this
-     */
-    public function use_legacy_api($use_legacy_api)
-    {
-    }
-    /**
-     * Gets the correct subdirectory for a version of the a REST API class.
-     *
-     * @param string $class The rest API class name.
-     * @return string The subdirectory for a rest API class.
-     */
-    protected function get_rest_api_directory($class)
     {
     }
 }
@@ -4291,6 +10001,23 @@ class WC_Subscriptions_Admin
     {
     }
     /**
+     * Add the "Subscription product creation" settings section.
+     *
+     * @param array $settings Existing subscription settings.
+     * @return array
+     */
+    public static function add_subscription_product_creation_settings($settings)
+    {
+    }
+    /**
+     * Get the product type of the product currently being edited, if any.
+     *
+     * @return string|false The product type slug, or false if not on a product edit screen.
+     */
+    private static function get_current_product_type()
+    {
+    }
+    /**
      * Add options for downloadable and virtual subscription products to the product type selector on the WooCommerce products screen.
      *
      * @param  array $product_types
@@ -4561,6 +10288,15 @@ class WC_Subscriptions_Admin
     }
     /**
      * Checks whether a user should be shown pointers or not, based on whether a user has previously dismissed pointers.
+     *
+     * Returns false for every user since 9.1.0: the walkthrough these pointers drive tells merchants
+     * the extension "adds two new subscription product types - Simple subscription and Variable
+     * subscription", but both have been opt-in and off by default since 9.0.0, so on a store where
+     * they are disabled the first pointer anchors to a dropdown that offers neither and the second
+     * pointer is unreachable. The pointer script and its strings are left in place for a replacement
+     * onboarding flow.
+     *
+     * @see https://linear.app/a8c/issue/WOOSUBS-1849
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
      */
@@ -5470,6 +11206,18 @@ class WCS_Admin_Post_Types
     {
     }
     /**
+     * Normalise a request 'order' value to an 'ASC'/'DESC' literal for use in an ORDER BY clause.
+     *
+     * Shared by the posts (CPT) and HPOS clause builders so the two storage modes stay in sync. Anything other
+     * than 'ASC' resolves to 'DESC'.
+     *
+     * @param mixed $raw The order value from the request.
+     * @return string 'ASC' or 'DESC'.
+     */
+    private static function normalize_order_direction($raw)
+    {
+    }
+    /**
      * Modifies the actual SQL that is needed to order by last payment date on subscriptions. Data is pulled from related
      * but independent posts, so subqueries are needed. That's something we can't get by filtering the request. This is hooked
      * in @see WCS_Admin_Post_Types::request_query function.
@@ -6060,11 +11808,14 @@ class WCS_Admin_Product_Import_Export_Manager
     {
     }
     /**
-     * Filters product import data so subscription variations are imported correctly (as variations).
+     * Filters product import data to handle subscription product types.
      *
-     * Subscription variations are the exact same as standard variations. What sets them apart is the fact they are linked
-     * to a variable subscription parent rather than a standard variable product. With that in mind, we need to import them just
-     * like a variation.
+     * Auto-enables legacy subscription product type settings when the CSV importer encounters
+     * subscription or variable-subscription types that are currently disabled, so the import
+     * succeeds instead of failing with "Invalid product type".
+     *
+     * Also converts subscription_variation types to variation, since subscription variations
+     * are identical to standard variations except for their parent product type.
      *
      * @param array $data The product's import data.
      * @return array $data
@@ -8741,16 +14492,37 @@ class WC_Subscriptions_Cart_Validator
     {
     }
     /**
-     * Don't allow products to be added to the cart if it contains a subscription renewal already.
+     * Validates an incoming add-to-cart attempt against four cart-item-shape rules:
+     *
+     * 1. Renewal-block: if the cart already contains a subscription renewal, reject any
+     *    non-renewal add (plain or resubscribe-tagged). Renewal carts must remain isolated to
+     *    the single renewing subscription.
+     * 2. Active-subscription-flow-block: if the cart already contains a resubscribe or switch
+     *    item for the same product, reject a plain add for that product. Each control-item
+     *    type fires its own branch with a flow-specific notice ("subscription resubscribe",
+     *    "subscription switch") so the customer can identify which existing flow to complete
+     *    or cancel. `subscription_initial_payment` items are deliberately excluded - those
+     *    only appear via the pay-for-order URL, where the cart is captive to the pending
+     *    order at the system level (update_cart_hash) and Layer 1 protection is unnecessary.
+     * 3. Plain-vs-control-block: if the incoming item is renewal- or resubscribe-tagged and the
+     *    cart already contains a plain item for the same product, reject the add (symmetric
+     *    counterpart of rule 2).
+     * 4. Limited-product duplicate-block: if the incoming item is a plain add for a limited
+     *    subscription product and the cart already contains another plain item for the same
+     *    product, reject the add. WC normally merges matching cart-ids, but variations with
+     *    differing attributes or extension-injected item data can bypass that merge.
      *
      * @since 7.7.0
+     * @since 8.8.0 Extended to handle three additional enforcement paths (rules 2, 3, and 4).
+     *              Rule 2 expanded to cover subscription_switch and subscription_initial_payment
+     *              cart items in addition to subscription_resubscribe.
      *
-     * @param bool   $can_add     Whether the product can be added to the cart.
-     * @param int    $product_id  The product ID.
-     * @param int    $quantity    The quantity of the product being added.
+     * @param bool   $can_add      Whether the product can be added to the cart.
+     * @param int    $product_id   The product ID.
+     * @param int    $quantity     The quantity of the product being added.
      * @param int    $variation_id The variation ID.
-     * @param array  $variations  The variations of the product being added.
-     * @param array  $item_data   The item data.
+     * @param array  $variations   The variations of the product being added.
+     * @param array  $item_data    The item data.
      *
      * @return bool Whether the product can be added to the cart.
      */
@@ -8771,6 +14543,153 @@ class WC_Subscriptions_Cart_Validator
      * @return array $fragments
      */
     public static function add_to_cart_ajax_redirect($fragments)
+    {
+    }
+    /**
+     * Validates the cart against per-product subscription limits.
+     *
+     * Hooked to `woocommerce_check_cart_items` (cart page load, checkout page load, and Place Order
+     * submission). When a limited subscription product appears more than once across cart items,
+     * or appears as a plain item while the customer already has an active/on-hold subscription
+     * to it, an error notice is queued. WooCommerce blocks cart and checkout progression while
+     * any error notice is registered against this hook.
+     *
+     * Acts as the last-mile defence for code paths that bypass `can_add_product_to_cart` (Store API,
+     * programmatic `WC()->cart->add_to_cart()` from extensions, restored session carts).
+     *
+     * Skips the order-received page and the PayPal API handler so post-payment confirmation
+     * and PayPal IPN callback hydration do not surface error notices. This mirrors two of the
+     * three context bypasses in `WCS_Limiter::is_product_limited`; the third bypass there
+     * (`order_awaiting_payment_for_product()`) is not duplicated because Layer 3 already exempts
+     * "control item + zero plain" carts, which is the shape produced by pay-for-order flows.
+     *
+     * @since 8.8.0
+     */
+    public static function validate_subscription_limits()
+    {
+    }
+    /**
+     * Reconciles the cart when it contains both a control item (resubscribe or renewal) and a
+     * plain item for the same limited subscription product. The plain duplicate is removed and
+     * the control item is preserved. Mirrors the notice/redirect pattern used by
+     * `validate_cart_contents_for_mixed_checkout()` for its mixed-checkout-off branch.
+     *
+     * Switch and initial-payment items are intentionally NOT treated as Layer 2 reconciliation
+     * triggers - those flows are actively in progress and the customer has chosen them
+     * deliberately, so silently mutating their cart would surprise them. Layer 3
+     * (`validate_subscription_limits()`) gives them the same exemption when no plain duplicate
+     * is present.
+     *
+     * @since 8.8.0
+     *
+     * @param WC_Cart $cart The cart loaded from session.
+     */
+    private static function reconcile_same_product_duplicates($cart)
+    {
+    }
+    /**
+     * Groups the cart items by canonical product (variation IDs collapse to their parent).
+     *
+     * Returns one entry per logical product in the cart. Each entry carries the cart-item keys
+     * for every classification of cart item we care about:
+     *
+     * - `plain`           - regular add-to-cart items.
+     * - `resubscribe`     - items tagged with `subscription_resubscribe` (created via
+     *                       `WCS_Cart_Resubscribe`).
+     * - `renewal`         - items tagged with `subscription_renewal` (created via
+     *                       `WCS_Cart_Renewal`).
+     * - `switch`          - items tagged with `subscription_switch` (created via
+     *                       `WCS_Cart_Switch`).
+     * - `initial_payment` - items tagged with `subscription_initial_payment` (created via
+     *                       `WCS_Cart_Initial_Payment`).
+     *
+     * The four control-flow buckets (resubscribe, renewal, switch, initial_payment) are kept
+     * separate because Layer 2 (silent reconciliation) and Layer 3 (limit validation) apply
+     * different rules to each:
+     *
+     * - Layer 3 treats all four as control items - a solo control item never conflicts, but a
+     *   control + plain combination always does.
+     * - Layer 2 treats only `resubscribe` and `renewal` as triggers. Switch and initial-payment
+     *   flows are user-initiated, in-progress checkouts; silently removing line items mid-flow
+     *   would surprise the customer.
+     *
+     * `control_count` is the sum of the four control buckets, exposed as a precomputed field to
+     * avoid every caller summing it manually.
+     *
+     * @since 8.8.0
+     *
+     * @param WC_Cart $cart The cart whose `cart_contents` should be grouped.
+     *
+     * @return array<int,array{
+     *     product: WC_Product,
+     *     plain: array<int,string>,
+     *     resubscribe: array<int,string>,
+     *     renewal: array<int,string>,
+     *     switch: array<int,string>,
+     *     initial_payment: array<int,string>,
+     *     control_count: int
+     * }>
+     */
+    private static function group_cart_items_by_product($cart)
+    {
+    }
+    /**
+     * Resolves the product to use for user-facing display. Variations are not subscriptions in
+     * their own right (`WC_Subscriptions_Product::is_subscription` returns false for them); the
+     * parent variable subscription product carries the limit setting and the customer-facing
+     * name. Fall back to the parent so notices and assertions reference the merchant-defined
+     * product.
+     *
+     * @since 8.8.0
+     *
+     * @param WC_Product|null $product Product taken from a cart item.
+     *
+     * @return WC_Product|null Original product when it is not a variation; the parent product
+     *                         when it is and the parent can be loaded; the original product
+     *                         (variation or null) otherwise.
+     */
+    private static function get_display_product($product)
+    {
+    }
+    /**
+     * Returns the cart item keys matching a given product, grouped by item type.
+     *
+     * Variations are matched against their parent product so a plain variation cart item
+     * conflicts with a resubscribe/renewal/switch/initial-payment cart item that uses the
+     * parent ID and vice versa.
+     *
+     * Buckets mirror `group_cart_items_by_product()` so the two helpers classify cart items
+     * consistently. Layer 1's rules (`can_add_product_to_cart()`) read individual control
+     * buckets to surface accurate notice messages; Layer 3's matrix iterates the same
+     * buckets via `control_count`. Keeping the shapes aligned avoids a class of bug where a
+     * switch or initial-payment cart item (placed via Store API, session restoration, or an
+     * extension that bypasses `setup_cart()`) is misclassified as plain and triggers a Layer
+     * 1 rule with a misleading notice ("non-subscription item" when the cart actually holds
+     * a subscription switch).
+     *
+     * @since 8.8.0
+     *
+     * @param int $product_id   The product ID being added.
+     * @param int $variation_id The variation ID being added (0 if not a variation).
+     *
+     * @return array{plain:array<int,string>,resubscribe:array<int,string>,renewal:array<int,string>,switch:array<int,string>,initial_payment:array<int,string>}
+     */
+    private static function get_cart_items_for_product($product_id, $variation_id = 0)
+    {
+    }
+    /**
+     * Determines whether a product is a limited subscription product.
+     *
+     * For variations, falls back to the parent product when needed - `wcs_get_product_limitation()`
+     * already resolves the limitation off the parent.
+     *
+     * @since 8.8.0
+     *
+     * @param int|WC_Product $product Product ID or product object.
+     *
+     * @return bool True when the product is a subscription with `_subscription_limit !== 'no'`.
+     */
+    private static function is_limited_subscription_product($product)
     {
     }
     /**
@@ -9050,11 +14969,126 @@ class WC_Subscriptions_Cart
     }
     /* Formatted Totals Functions */
     /**
+     * Replaces the item subtotal on the classic cart/checkout with the amount due today ("$X due today") for
+     * subscription lines carrying a sign-up fee, matching the block cart/checkout presentation.
+     *
+     * The amount is the line's own pre-coupon subtotal - 'line_subtotal', plus 'line_subtotal_tax' when prices are
+     * displayed including tax - which WooCommerce calculated with any mock free trial still active (switches, synced
+     * products and resubscribes all defer a first payment that way). It is therefore the first-payment amount for
+     * every deferral mechanism, current or future, without re-deriving anything from product meta at render time.
+     * Being pre-coupon mirrors the WC Subtotal column's semantics, so lines that show no label are unaffected.
+     *
+     * Attached to 'woocommerce_cart_item_subtotal' at priority 1: running first restores the 9.0.1 effective
+     * ordering, where the due-today replacement happened before any 'woocommerce_cart_item_subtotal' callback, so
+     * third-party callbacks at priority >= 2 compose on top of the replacement instead of having their output
+     * discarded. It must in any case run before WC_Subscriptions_Switcher::add_cart_item_switch_direction()
+     * (priority 10), which appends the switch direction label to whatever it receives, while this callback replaces
+     * its input.
+     *
+     * @since 9.1.0
+     *
+     * @param  string $subtotal      The subtotal markup WooCommerce built for the line.
+     * @param  array  $cart_item     The cart item.
+     * @param  string $cart_item_key The cart item key.
+     * @return string
+     */
+    public static function get_due_today_cart_item_subtotal($subtotal, $cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Whether a cart item is a bundle/composite line - a bundle-type container or child item - that the classic
+     * cart/checkout presentation must leave to WCS_ATT_Integration_PB_CP. The integration knows how to aggregate a
+     * container's amount and skip child rows; the core callbacks (see get_due_today_cart_item_subtotal() and
+     * checkout_cart_item_details()) leave both untouched.
+     *
+     * @since 9.1.0
+     *
+     * @param  array $cart_item The cart item.
+     * @return bool
+     */
+    private static function is_bundle_type_cart_line($cart_item)
+    {
+    }
+    /**
+     * Renders an amount as the classic cart/checkout "due today" item subtotal ("$X due today").
+     *
+     * Shared by the regular subscription path (see get_due_today_cart_item_subtotal) and the bundle/composite
+     * container path (see WCS_ATT_Integration_PB_CP::container_due_today_subtotal), which differ only in how the
+     * amount is sourced.
+     *
+     * @since 9.1.0
+     *
+     * @param  float $amount The amount payable immediately.
+     * @return string
+     */
+    public static function render_due_today_subtotal($amount)
+    {
+    }
+    /**
      * Returns the subtotal for a cart item including the subscription period and duration details
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+     * @deprecated 9.1.0 The classic cart/checkout "due today" item subtotal is now built from the cart line totals by
+     *                   get_due_today_cart_item_subtotal() on the 'woocommerce_cart_item_subtotal' filter, and
+     *                   Subscriptions no longer filters 'woocommerce_cart_product_subtotal'.
      */
     public static function get_formatted_product_subtotal($product_subtotal, $product, $quantity, $cart)
+    {
+    }
+    /**
+     * Builds the per-item "$X due today" subtotal for a subscription line item, matching the block cart/checkout
+     * presentation. The amount is the first payment: the first period plus the sign-up fee when there is no trial, or
+     * just the sign-up fee when a trial defers the first period. The `$fallback` is returned unchanged when no
+     * "due today" amount should be shown - on a renewal cart, or for items with no sign-up fee (matching the block
+     * gate; even trial-only items keep the standard subtotal with no label).
+     *
+     * @since 9.0.1
+     * @deprecated 9.1.0 Use get_due_today_cart_item_subtotal() - it reads the amount from the cart line totals
+     *                   instead of re-deriving it from product meta, and applies the same renewal-cart, sign-up-fee
+     *                   and bundle-type gates this method applied. render_due_today_subtotal() only builds the
+     *                   "$X due today" markup for an amount and applies NO gates - it is not a drop-in replacement.
+     *
+     * @param  WC_Product $product              The subscription product (or bundle/composite container product).
+     * @param  int        $quantity             The line quantity.
+     * @param  callable   $get_recurring_amount Given a boolean $incl_tax, returns the tax-adjusted first-period amount
+     *                                          for the whole line. Only called when there is no trial.
+     * @param  string     $fallback             The markup to return unchanged when no "due today" amount applies.
+     * @return string
+     */
+    public static function get_due_today_subtotal($product, $quantity, callable $get_recurring_amount, $fallback)
+    {
+    }
+    /**
+     * The 9.0.1 "due today" item subtotal calculation retained for the deprecated entry points above.
+     *
+     * Private on purpose: it exists so get_formatted_product_subtotal() and get_due_today_subtotal() can share this
+     * body without calling each other, letting each deprecated entry point emit exactly one deprecation notice - its
+     * own - per legacy call. The logic is the 9.0.1 shipped form INCLUDING its known deferral bug (it decides
+     * deferral from the product's trial length at render time, after any mock free trial expressing a deferred first
+     * payment has been torn down - the bug get_due_today_cart_item_subtotal() fixes by reading the calculated line
+     * totals instead), kept byte-for-byte for backward compatibility of the deprecated methods' output.
+     *
+     * @since 9.1.0
+     *
+     * @param  WC_Product $product              The subscription product (or bundle/composite container product).
+     * @param  int        $quantity             The line quantity.
+     * @param  callable   $get_recurring_amount Given a boolean $incl_tax, returns the tax-adjusted first-period amount
+     *                                          for the whole line. Only called when there is no trial.
+     * @param  string     $fallback             The markup to return unchanged when no "due today" amount applies.
+     * @return string
+     */
+    private static function legacy_due_today_subtotal($product, $quantity, callable $get_recurring_amount, $fallback)
+    {
+    }
+    /**
+     * Returns the cart's tax price display mode ('incl' or 'excl'), with a fallback for WooCommerce versions before
+     * 4.4 where WC_Cart::get_tax_price_display_mode() did not yet exist. Centralised so the classic cart/checkout
+     * presentation resolves the mode the same way everywhere.
+     *
+     * @since 9.0.1
+     * @return string
+     */
+    public static function get_tax_display_mode()
     {
     }
     /*
@@ -9136,9 +15170,59 @@ class WC_Subscriptions_Cart
     /**
      * Make sure cart product prices correctly include/exclude taxes.
      *
+     * On the classic cart page the trial and sign-up fee are surfaced as dedicated detail lines below the price
+     * (matching the block cart, @see should_surface_detail_lines()) instead of the inline price-string suffix. Every
+     * other context that runs this filter (the mini-cart, page builders, ...) keeps the long-standing inline suffix.
+     *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5.8
      */
     public static function cart_product_price($price, $product)
+    {
+    }
+    /**
+     * Whether the classic cart/checkout should surface the trial & sign-up fee as dedicated detail lines,
+     * matching the block cart/checkout presentation, rather than the inline price-string suffix.
+     *
+     * The mini-cart keeps the long-standing inline suffix, so it is excluded even when rendered on the cart page.
+     *
+     * @since 9.0.1
+     * @return bool
+     */
+    protected static function should_surface_detail_lines()
+    {
+    }
+    /**
+     * Appends the recurring price and the trial / sign-up fee detail lines below a cart item on the classic checkout.
+     *
+     * The classic checkout consolidates everything into a single Product column (no separate Price column), so the
+     * recurring amount and the "Free trial:" / "Sign-up fee:" lines are appended after the "name × qty" markup — the
+     * same information the cart page shows in its Price column, matching the block checkout presentation.
+     *
+     * @since 9.0.1
+     *
+     * @param  string $quantity_html The "× qty" markup rendered before this filter.
+     * @param  array  $cart_item     The cart item.
+     * @param  string $cart_item_key The cart item key.
+     * @return string
+     */
+    public static function checkout_cart_item_details($quantity_html, $cart_item, $cart_item_key)
+    {
+    }
+    /**
+     * Builds the classic-checkout Product-column markup for a subscription line item: the recurring price followed by
+     * the trial / sign-up fee detail lines, appended after the "name × qty" markup. Shared by the regular subscription
+     * path (see checkout_cart_item_details) and the bundle/composite container path in the PB/CP integration, which
+     * differ only in how the recurring amount is sourced.
+     *
+     * @since 9.0.1
+     *
+     * @param  string     $quantity_html    The "× qty" markup rendered before this filter.
+     * @param  WC_Product $product          The subscription product (or bundle/composite container product).
+     * @param  float      $recurring_amount The tax-adjusted recurring amount for the line.
+     * @param  string     $tax_display_mode The cart tax display mode ('incl' or 'excl').
+     * @return string
+     */
+    public static function build_checkout_item_details($quantity_html, $product, $recurring_amount, $tax_display_mode)
     {
     }
     /**
@@ -11667,6 +17751,46 @@ class WC_Subscriptions_Extend_Store_Endpoint
     {
     }
     /**
+     * Get coupon data for a recurring cart.
+     *
+     * Excludes internal pseudo-renewal coupon types (`renewal_cart`, `renewal_fee`,
+     * `renewal_percent`) which are applied programmatically to renewal/resubscribe
+     * carts and should never surface in customer-facing UI.
+     *
+     * @param \WC_Cart $cart Recurring cart instance.
+     * @return array Array of coupon data with code and total_discount.
+     */
+    protected static function get_recurring_cart_coupons($cart)
+    {
+    }
+    /**
+     * Get coupon codes that should be hidden from the initial cart display in block checkout.
+     *
+     * Mirrors the logic in WC_Subscriptions_Coupon::mark_recurring_coupon_in_initial_cart_for_hiding()
+     * for the classic cart/checkout.
+     *
+     * @return array List of coupon codes to hide.
+     */
+    protected static function get_hidden_coupon_codes()
+    {
+    }
+    /**
+     * Provide cart-level subscription metadata to the Store API.
+     *
+     * @return array Cart-level subscription data.
+     */
+    public static function extend_cart_meta_data()
+    {
+    }
+    /**
+     * Schema for cart-level subscription metadata.
+     *
+     * @return array Registered schema.
+     */
+    public static function extend_cart_meta_schema()
+    {
+    }
+    /**
      * Get tax lines from the cart and format to match schema.
      *
      * TODO: This function is copied from WooCommerce Blocks, remove it once https://github.com/woocommerce/woocommerce-gutenberg-products-block/issues/3264 is closed.
@@ -12068,6 +18192,30 @@ class WC_Subscriptions_Manager
      * @param int $id
      */
     public static function fix_trash_meta_status($id)
+    {
+    }
+    /**
+     * Restore a subscription to its pre-trash status when it is untrashed on the posts (CPT) store.
+     *
+     * Since WordPress 5.6, wp_untrash_post() restores posts to 'draft' unless a 'wp_untrash_post_status'
+     * filter says otherwise. WooCommerce registers such a filter for its own post types (shop_order,
+     * shop_coupon, product, product_variation) but not for shop_subscription, so an untrashed subscription
+     * would come back as 'draft' — which WC_Subscription::set_status() then masks as 'pending'. We mirror
+     * WooCommerce's handling here so the subscription is restored to the status recorded when it was trashed.
+     *
+     * $previous_status is the '_wp_trash_meta_status' value, which fix_trash_meta_status() already normalizes
+     * to a restorable status ('wc-pending', 'wc-expired' or 'wc-cancelled'), so no extra validation is needed.
+     *
+     * This only applies to the posts store: on HPOS, OrdersTableDataStore::untrash_order() reads
+     * '_wp_trash_meta_status' directly and never runs this filter.
+     *
+     * @param string $new_status      The status WordPress would otherwise restore the post to ('draft').
+     * @param int    $post_id         The ID of the post being restored.
+     * @param string $previous_status The status of the post at the point where it was trashed.
+     *
+     * @return string
+     */
+    public static function restore_untrashed_subscription_status($new_status, $post_id, $previous_status)
     {
     }
     /**
@@ -13271,8 +19419,8 @@ class WC_Subscriptions_Order
     {
     }
     /**
-     * Automatically set the order's status to complete if the order total is zero and all the subscriptions
-     * in an order are synced or the order contains a resubscribe.
+     * Automatically set the order's status to complete if the order is fully paid ($0 owed) and all the
+     * subscriptions in an order are synced, or the order contains a resubscribe or switch.
      *
      * @param string   $new_order_status
      * @param int      $order_id
@@ -13283,6 +19431,23 @@ class WC_Subscriptions_Order
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.1.3
      */
     public static function maybe_autocomplete_order($new_order_status, $order_id, $order = \null)
+    {
+    }
+    /**
+     * Translate the friendly subscription-relation query args (`subscription_renewal`,
+     * `subscription_switch`, `subscription_resubscribe`) into a `meta_query` clause so
+     * the HPOS order data store honors them.
+     *
+     * Under CPT, the legacy handler `add_subscription_order_query_args()` below already
+     * translates these args inside the CPT-specific filter. Injecting a `meta_query` arg
+     * upstream of the CPT store would also trigger a `wc_doing_it_wrong` notice from
+     * WC core (`meta_query` is not a supported `wc_get_orders()` arg under CPT). So
+     * this handler is a no-op when HPOS is not the active order data store.
+     *
+     * @param array $args @see wc_get_orders() arguments.
+     * @return array The args, with subscription-relation conditions expressed as a meta_query under HPOS.
+     */
+    public static function add_subscription_relation_meta_query($args)
     {
     }
     /**
@@ -14051,6 +20216,10 @@ class WC_Subscriptions_Product
 {
     /* cache the check on whether the session has an order awaiting payment for a given product */
     protected static $order_awaiting_payment_for_product = array();
+    /* Nesting depth of price-rendering blocks currently being rendered (block themes / block-based templates). */
+    protected static $price_block_render_depth = 0;
+    /* Whether a WooCommerce Store API request is currently being served (block hydration or a genuine REST call). */
+    protected static $is_serving_store_api_request = \false;
     protected static $subscription_meta_fields = array('_subscription_price', '_subscription_sign_up_fee', '_subscription_period', '_subscription_period_interval', '_subscription_length', '_subscription_trial_period', '_subscription_trial_length', '_subscription_gifting');
     /**
      * Set up the class, including it's hooks & filters, when the file is loaded.
@@ -14119,6 +20288,157 @@ class WC_Subscriptions_Product
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
      */
     public static function get_price_string($product, $include = array())
+    {
+    }
+    /**
+     * Whether the inline trial / sign-up fee suffix should be omitted from the displayed price string.
+     *
+     * They are suppressed only where they are either replaced by dedicated detail lines or deliberately hidden:
+     *  - the single product page (@see output_subscription_price_details()), and
+     *  - catalog / shop loops (archives, category/tag pages, related & up-sell products, [products] grids).
+     *
+     * Every other context that renders a product's price HTML — the REST API `price_html` field, product widgets,
+     * the mini-cart, page builders and third-party code — keeps the suffix, preserving the long-standing behaviour.
+     *
+     * Detection is by render context (the WooCommerce price-template hooks, or the woocommerce/product-price block in
+     * block themes) rather than page conditionals, so the decision is correct even when a catalog loop is rendered
+     * inside another page (e.g. related products on the single product page) or via AJAX.
+     *
+     * @since 9.0.0
+     * @return bool
+     */
+    public static function should_omit_inline_trial_and_fee()
+    {
+    }
+    /**
+     * Whether a block renders a product's price (directly or via its variation data) and so should omit the suffix.
+     *
+     * @since 9.0.0
+     *
+     * @param  array $parsed_block The block being rendered.
+     * @return bool
+     */
+    protected static function is_price_rendering_block($parsed_block)
+    {
+    }
+    /**
+     * Flags that a WooCommerce Store API request is being served.
+     *
+     * Hooked on 'rest_request_before_callbacks'. The Store API's price_html is a display field — used by block themes
+     * (via hydration) and block-based product/cart templates — so the inline trial / sign-up fee suffix is omitted
+     * while it is served. Fires for both block hydration and genuine REST requests.
+     *
+     * @since 9.0.0
+     *
+     * @param  mixed            $response The response. Passed through unchanged.
+     * @param  array            $handler  The matched route handler.
+     * @param  WP_REST_Request  $request  The request.
+     * @return mixed
+     */
+    public static function flag_store_api_request($response, $handler, $request)
+    {
+    }
+    /**
+     * Flags a Store API request served via block hydration (which bypasses the REST dispatch).
+     *
+     * Hooked on 'woocommerce_hydration_dispatch_request'.
+     *
+     * @since 9.0.0
+     *
+     * @param  mixed           $pre_dispatch Short-circuit value. Passed through unchanged.
+     * @param  WP_REST_Request $request      The hydration request.
+     * @return mixed
+     */
+    public static function flag_store_api_hydration($pre_dispatch, $request)
+    {
+    }
+    /**
+     * Clears the Store API request flag once the request has been served.
+     *
+     * Hooked on 'rest_request_after_callbacks'.
+     *
+     * @since 9.0.0
+     *
+     * @param  mixed            $response The response. Passed through unchanged.
+     * @param  array            $handler  The matched route handler.
+     * @param  WP_REST_Request  $request  The request.
+     * @return mixed
+     */
+    public static function unflag_store_api_request($response, $handler, $request)
+    {
+    }
+    /**
+     * Flags that a price-rendering block has started rendering.
+     *
+     * Hooked on 'pre_render_block'. Used so the inline trial / sign-up fee suffix is omitted from prices rendered by
+     * these blocks (block themes, the Single Product and Product Collection blocks, related products, the add to cart
+     * form's variation data, etc.).
+     *
+     * Only increments when $pre_render is null. A non-null value means another plugin has short-circuited the block,
+     * so WordPress skips the 'render_block' filter where unflag_price_block_rendering() would decrement — incrementing
+     * in that case would leave the depth permanently raised for the rest of the request.
+     *
+     * @since 9.0.0
+     *
+     * @param  string|null $pre_render   The pre-rendered content. Passed through unchanged.
+     * @param  array       $parsed_block The block being rendered.
+     * @return string|null
+     */
+    public static function flag_price_block_rendering($pre_render, $parsed_block)
+    {
+    }
+    /**
+     * Clears the woocommerce/product-price block rendering flag once the block has finished rendering.
+     *
+     * Hooked on 'render_block'.
+     *
+     * @since 9.0.0
+     *
+     * @param  string $block_content The rendered block content. Passed through unchanged.
+     * @param  array  $parsed_block  The block that was rendered.
+     * @return string
+     */
+    public static function unflag_price_block_rendering($block_content, $parsed_block)
+    {
+    }
+    /**
+     * Outputs the trial and sign-up fee detail lines below the price on the single product page.
+     *
+     * The trial and sign-up fee are intentionally excluded from the inline price string (@see get_price_html()) and
+     * surfaced here instead, mirroring how products with subscription plans display them next to the plan selector.
+     *
+     * Variable subscriptions are handled separately (@see output_variable_subscription_price_details()) because their
+     * values are variation-specific and should only appear once a variation is selected.
+     *
+     * @since 9.0.0
+     */
+    public static function output_subscription_price_details()
+    {
+    }
+    /**
+     * Outputs the detail-line container for variable subscriptions, just before the add to cart button.
+     *
+     * The container starts empty and hidden; the variation script (@see assets/js/frontend/single-product.js) fills it
+     * with the selected variation's trial and sign-up fee details once a variation is chosen (i.e. once the add to cart
+     * button is enabled) and hides it again when the selection is reset.
+     *
+     * @since 9.0.0
+     */
+    public static function output_variable_subscription_price_details()
+    {
+    }
+    /**
+     * Returns the "Free trial:" / "Sign-up fee:" detail line HTML for a subscription product.
+     *
+     * @param  WC_Product|int $product          A WC_Product object or ID of a WC_Product.
+     * @param  string         $tax_display_mode Optional. 'incl' or 'excl' to resolve the sign-up fee's tax treatment.
+     *                                          Defaults to '', which follows the shop price display setting — correct on
+     *                                          the product page. Cart/checkout callers pass the cart display mode so the
+     *                                          fee matches the surrounding prices when the shop and cart settings differ.
+     * @return string Detail line HTML, or an empty string when there is no trial or sign-up fee.
+     * @since 9.0.0
+     */
+    public static function get_subscription_price_details_html($product, $tax_display_mode = '')
     {
     }
     /**
@@ -14902,7 +21222,15 @@ class WC_Subscriptions_Renewal_Order
  */
 class WC_Subscriptions_Synchroniser
 {
+    /**
+     * @deprecated 8.6.0 The "Align Subscription Renewal Day" checkbox has been removed; syncing is always enabled.
+     *             The option value is preserved in the database but no longer read. Use {@see is_syncing_enabled()} which now always returns true.
+     */
     public static $setting_id;
+    /**
+     * @deprecated 8.6.0 Replaced by {@see $setting_id_first_billing_behavior}, {@see $setting_id_prorate_virtual}, and {@see $setting_id_prorate_physical}.
+     *             The option value has been migrated to the new keys on plugin load. Use {@see get_first_billing_behavior()} to read the current behavior.
+     */
     public static $setting_id_proration;
     public static $setting_id_days_no_fee;
     public static $post_meta_key = '_subscription_payment_sync_date';
@@ -14912,6 +21240,24 @@ class WC_Subscriptions_Synchroniser
     public static $sync_description;
     public static $sync_description_year;
     public static $billing_period_ranges;
+    // Option key properties — initialized in init() from WC_Subscriptions_Admin::$option_prefix.
+    public static $setting_id_first_billing_behavior;
+    public static $setting_id_prorate_virtual;
+    public static $setting_id_prorate_physical;
+    public static $setting_id_section_title;
+    // First billing behavior option values.
+    const FIRST_BILLING_BEHAVIOR_FULL = 'full';
+    const FIRST_BILLING_BEHAVIOR_NEXT_BILLING_DATE = 'next_billing_date';
+    const FIRST_BILLING_BEHAVIOR_PRORATE = 'prorate';
+    /**
+     * Whether proration checkbox validation failed during the current settings save request.
+     *
+     * Used to prevent save_proration_checkboxes() from writing invalid values when
+     * validate_proration_checkboxes() has already rejected the submission.
+     *
+     * @var bool
+     */
+    private static $proration_validation_failed = \false;
     // strtotime() only handles English, so can't use $wp_locale->weekday in some places
     protected static $weekdays = array(1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday');
     /**
@@ -14954,7 +21300,8 @@ class WC_Subscriptions_Synchroniser
     /**
      * Check if payment syncing is enabled on the store.
      *
-     * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5
+     * @since      1.0.0 - Migrated from WooCommerce Subscriptions v1.5
+     * @deprecated Syncing is always enabled. This method always returns true and will be removed in a future version.
      */
     public static function is_syncing_enabled()
     {
@@ -14965,6 +21312,86 @@ class WC_Subscriptions_Synchroniser
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5
      */
     public static function is_sync_proration_enabled()
+    {
+    }
+    /**
+     * Get the stored first billing behavior option value.
+     *
+     * @since 8.6.0
+     * @return string One of the FIRST_BILLING_BEHAVIOR_* constants.
+     */
+    public static function get_first_billing_behavior()
+    {
+    }
+    /**
+     * Resolve the first billing behavior constant for a given product proration state.
+     *
+     * Combines the global first billing behavior setting with the product-specific proration
+     * eligibility to return the fully resolved constant. Use this when populating Price_Context
+     * so that consumers of the context do not need to re-check the global option.
+     *
+     * @since 8.6.0
+     *
+     * @param bool $is_prorated Whether this specific product is eligible for proration.
+     * @return string One of the FIRST_BILLING_BEHAVIOR_* constants.
+     */
+    public static function resolve_billing_behavior(bool $is_prorated)
+    {
+    }
+    /**
+     * Whether proration applies to virtual subscription products.
+     *
+     * @since 8.6.0
+     * @return bool
+     */
+    public static function should_prorate_virtual_products()
+    {
+    }
+    /**
+     * Whether proration applies to physical subscription products.
+     *
+     * @since 8.6.0
+     * @return bool
+     */
+    public static function should_prorate_physical_products()
+    {
+    }
+    /**
+     * Render the woocommerce_subscriptions_proration_options setting field.
+     *
+     * @since 8.6.0
+     */
+    public static function proration_options_field_html()
+    {
+    }
+    /**
+     * Save proration checkbox options from the settings page.
+     *
+     * Handles saving of the woocommerce_subscriptions_proration_options custom field type, which WooCommerce's
+     * standard settings API does not process automatically.
+     *
+     * @since 9.0.0
+     */
+    public static function save_proration_checkboxes()
+    {
+    }
+    /**
+     * Validate that at least one "Apply proration to" checkbox is checked when prorate behavior is selected.
+     *
+     * Fires on woocommerce_update_options_subscriptions. Reverts both checkboxes to their prior values
+     * and adds an admin notice if both are unchecked while 'prorate' is the selected behavior.
+     *
+     * @since 8.6.0
+     */
+    public static function validate_proration_checkboxes()
+    {
+    }
+    /**
+     * Render the proration validation error admin notice.
+     *
+     * @since 8.6.0
+     */
+    public static function proration_validation_error_notice()
     {
     }
     /**
@@ -15034,16 +21461,16 @@ class WC_Subscriptions_Synchroniser
     {
     }
     /**
-     * Determine whether a product, specified with $product, should have its first payment processed on a
-     * at the time of sign-up but prorated to the sync day.
+     * Determine whether a product should have its first payment processed at the time of sign-up
+     * but prorated to the sync day.
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5.10
      *
-     * @param WC_Product $product
+     * @param WC_Product|\Automattic\WooCommerce_Subscriptions\Internal\Pricing\Price_Context $product_or_context Product or Price_Context to check.
      *
      * @return bool
      */
-    public static function is_product_prorated($product)
+    public static function is_product_prorated($product_or_context)
     {
     }
     /**
@@ -15062,12 +21489,12 @@ class WC_Subscriptions_Synchroniser
      *
      * @author Jeremy Pry
      *
-     * @param WC_Product $product The product to check.
-     * @param string     $from_date Optional. A MySQL formatted date/time string from which to calculate from. The default is an empty string which is today's date/time.
+     * @param WC_Product|\Automattic\WooCommerce_Subscriptions\Internal\Pricing\Price_Context $product_or_context Product or Price_Context to check.
+     * @param string $from_date Optional. A MySQL formatted date/time string from which to calculate from. The default is an empty string which is today's date/time.
      *
      * @return bool Whether an upfront payment is required for the product.
      */
-    public static function is_payment_upfront($product, $from_date = '')
+    public static function is_payment_upfront($product_or_context, $from_date = '')
     {
     }
     /**
@@ -15085,12 +21512,15 @@ class WC_Subscriptions_Synchroniser
      *
      * The date is calculated in UTC timezone.
      *
-     * @param WC_Product $product A subscription product.
+     * Accepts either a WC_Product (reads subscription data from product meta)
+     * or a Price_Context (uses pre-extracted subscription data directly).
+     *
+     * @param WC_Product|\Automattic\WooCommerce_Subscriptions\Internal\Pricing\Price_Context $product_or_context A subscription product or Price_Context.
      * @param string $type (optional) The format to return the first payment date in, either 'mysql' or 'timestamp'. Default 'mysql'.
      * @param string $from_date (optional) The date to calculate the first payment from in GMT/UTC timezone. If not set, it will use the current date. This should not include any trial period on the product.
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5
      */
-    public static function calculate_first_payment_date($product, $type = 'mysql', $from_date = '')
+    public static function calculate_first_payment_date($product_or_context, $type = 'mysql', $from_date = '')
     {
     }
     /**
@@ -15148,6 +21578,26 @@ class WC_Subscriptions_Synchroniser
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.5
      */
     public static function maybe_set_free_trial($total = '')
+    {
+    }
+    /**
+     * Checks whether a cart item is a synchronised product whose first payment has been deferred to its sync date.
+     *
+     * This is the condition the mock free trial is applied on (@see maybe_set_free_trial()), so the amount displayed
+     * for the line and the amount charged for it stay in agreement: the classic cart/checkout builds its "due today"
+     * item subtotal from the line totals calculated with the mock trial active
+     * (@see WC_Subscriptions_Cart::get_due_today_cart_item_subtotal()).
+     *
+     * The inputs are evaluated the same way in both contexts: the mock trial is applied on
+     * `woocommerce_before_calculate_totals` at priority 0, before any trial is set, and it is torn down again before
+     * rendering - so `is_payment_upfront()` and `is_product_prorated()` see the product's real trial length either way.
+     *
+     * @since 9.1.0
+     *
+     * @param  array $cart_item The cart item to check.
+     * @return bool
+     */
+    public static function cart_item_has_deferred_first_payment($cart_item)
     {
     }
     /**
@@ -15374,7 +21824,7 @@ class WC_Subscriptions_Synchroniser
      * Gets the number of sign-up grace period days.
      *
      * @since 1.0.0 - Migrated from WooCommerce Subscriptions v3.0.6
-     * @return int The number of days in the grace period. 0 will be returned if the store isn't charging the full recurring price on sign-up -- a prerequisite for setting a grace period.
+     * @return int The number of days in the grace period. 0 will be returned if the first billing behavior is not set to 'full' -- a prerequisite for setting a grace period.
      */
     private static function get_number_of_grace_period_days()
     {
@@ -17027,20 +23477,26 @@ class WCS_Cart_Renewal
     {
     }
     /**
-     * Sets the order cart hash when paying for a renewal order via the Block Checkout.
+     * Allows a renewal order to pass Block Checkout's draft order validation.
      *
      * This function is hooked onto the 'woocommerce_order_has_status' filter, is only applied during REST API requests, only applies to the
      * 'checkout-draft' status (which only Block Checkout orders use) and to renewal orders that are currently being paid for in the cart.
      * All other order statuses, orders and scenarios remain unaffected by this function.
      *
      * This function is necessary to override the default logic in @see DraftOrderTrait::is_valid_draft_order().
-     * This function behaves similarly to @see WCS_Cart_Renewal::update_cart_hash() for the standard checkout and is hooked onto the 'woocommerce_create_order' filter.
+     * This function serves a similar purpose to @see WCS_Cart_Renewal::update_cart_hash(), which handles draft order validation for the standard checkout via the 'woocommerce_create_order' filter.
+     *
+     * The previous implementation set the order cart hash to match the current cart in order to satisfy the second condition in
+     * is_valid_draft_order() ($order->has_cart_hash()). However, this inadvertently prevented update_line_items_from_cart() from
+     * refreshing the order's line items (it skips the update when hashes match), causing discounts like coupons to never sync to
+     * the order. Instead, we satisfy the first condition in is_valid_draft_order() by returning true for 'checkout-draft', leaving
+     * the cart hash untouched so line items are always refreshed from the cart.
      *
      * @param bool     $has_status Whether the order has the status.
      * @param WC_Order $order      The order.
      * @param string   $status     The status to check.
      *
-     * @return bool Whether the order has the status. Unchanged by this function.
+     * @return bool Whether the order has the status. True for renewal orders being paid via Block Checkout, unchanged otherwise.
      */
     public function set_renewal_order_cart_hash_on_block_checkout($has_status, $order, $status)
     {
@@ -17354,6 +23810,21 @@ class WCS_Cart_Resubscribe extends \WCS_Cart_Renewal
      * @return bool Whether the current user can resubscribe to the subscription.
      */
     public function validate_current_user($subscription)
+    {
+    }
+    /**
+     * Remove the _has_trial flag copied from the old subscription's line item meta when setting up a resubscribe cart.
+     *
+     * Resubscribes never grant a free trial (@see wcs_create_resubscribe_order()), but the resubscribe cart copies all
+     * custom line item meta from the old subscription's items. If the original subscription was purchased with a free
+     * trial, its items carry _has_trial, and copying that onto the new subscription's items makes downstream code
+     * (@see WC_Subscription::get_items_sign_up_fee(), @see WC_Subscriptions_Switcher::calculate_total_paid_since_last_order())
+     * treat the full resubscribe payment as a sign-up fee.
+     *
+     * @param array $item_data The cart item data being added to the resubscribe cart item, keyed by cart item key.
+     * @return array The cart item data without the _has_trial line item meta.
+     */
+    public function remove_has_trial_from_cart_item_meta($item_data)
     {
     }
 }
@@ -17935,7 +24406,7 @@ class WCS_Limiter
 {
     /* cache whether a given product is purchasable or not to save running lots of queries for the same product in the same request */
     protected static $is_purchasable_cache = array();
-    /* cache the check on whether the session has an order awaiting payment for a given product */
+    /* cache the IDs of subscriptions awaiting payment for a given product in the current session */
     protected static $order_awaiting_payment_for_product = array();
     public static function init()
     {
@@ -18019,6 +24490,21 @@ class WCS_Limiter
      * @return bool
      */
     public static function is_purchasable_renewal($is_purchasable, $product)
+    {
+    }
+    /**
+     * Get the IDs of subscriptions awaiting payment for a specific product in the current session.
+     *
+     * Covers the "pay for order" flow, where a customer pays for their own pending or failed order
+     * from the My Account area or the cart. The subscriptions tied to such an order should be set
+     * aside when determining whether the product's limit has been reached, so the customer can pay
+     * that order without being blocked by the very subscription they're paying for.
+     *
+     * @since 8.9.0
+     * @param int $product_id The product to look for subscriptions awaiting payment.
+     * @return int[] The IDs of subscriptions awaiting payment for the product.
+     **/
+    protected static function get_subscriptions_awaiting_payment_for_product($product_id)
     {
     }
     /**
@@ -21007,6 +27493,21 @@ class WCS_Subscription_Data_Store_CPT extends \WC_Order_Data_Store_CPT implement
      * @return array
      */
     public function get_subscriptions_count_by_status()
+    {
+    }
+    /**
+     * Get a subscription's raw stored status directly from the posts table.
+     *
+     * Unlike WC_Subscription::get_status(), this bypasses the in-memory conversion of the
+     * 'draft' and 'auto-draft' statuses to 'pending' that WC_Subscription::set_status() applies
+     * when a subscription object is read.
+     *
+     * @since 9.0.0
+     *
+     * @param int $subscription_id The subscription ID.
+     * @return string The raw stored status (e.g. 'auto-draft', 'draft', 'wc-active'), or an empty string if it could not be determined.
+     */
+    public function get_subscription_raw_status($subscription_id)
     {
     }
     /**
@@ -25414,6 +31915,12 @@ class WCS_Privacy extends \WC_Abstract_Privacy
      */
     protected static $doing_user_inactivity_query = \false;
     /**
+     * Health Check privacy eraser.
+     *
+     * @var \Automattic\WooCommerce_Subscriptions\Internal\HealthCheck\PrivacyEraser
+     */
+    protected $health_check_privacy_eraser;
+    /**
      * WCS_Privacy constructor.
      */
     public function __construct()
@@ -25968,6 +32475,45 @@ class WCS_Plugin_Upgrade_8_3_0
      * @since 8.1.0
      */
     public static function check_downloads_plugin_is_enabled()
+    {
+    }
+}
+/**
+ * WCS_Plugin_Upgrade_8_5_0 class.
+ */
+class WCS_Plugin_Upgrade_8_5_0
+{
+    /**
+     * Enable the "show shared downloadable products" setting for stores
+     * that already have downloadable file sharing enabled.
+     *
+     * This preserves backward compatibility: existing stores continue to see
+     * downloadable products as line items on subscriptions. New activations
+     * of the downloads feature will default to the better-performing behavior
+     * (no line items).
+     *
+     * @since 8.5.0
+     */
+    public static function maybe_enable_downloads_line_items()
+    {
+    }
+}
+/**
+ * WCS_Plugin_Upgrade_8_8_0 class.
+ */
+class WCS_Plugin_Upgrade_8_8_0
+{
+    /**
+     * Consider auto-enabling the "Dedicated processing" feature on this site.
+     *
+     * Delegates the decision to {@see Auto_Enable}, which inspects the live environment for any signs of
+     * existing Action Scheduler tuning. Only flips the option on stores that pass every probe — when any
+     * signal suggests the site has been hand-tuned, we skip and leave the merchant in control. Logs the
+     * decision (and the disqualifying signal, when applicable) to the upgrade log for later diagnosis.
+     *
+     * @since 8.8.0
+     */
+    public static function maybe_auto_enable_reserved_processing_capacity(): void
     {
     }
 }
@@ -26934,6 +33480,274 @@ class WCS_Upgrade_8_3_0
     {
     }
 }
+class WCS_Upgrade_9_0_0
+{
+    /**
+     * The cron hook used to schedule batch migrations of APFS products.
+     *
+     * @var string
+     */
+    private static $cron_hook = 'woocommerce_subscriptions_migrate_apfs_products';
+    /**
+     * The number of products to process per batch.
+     *
+     * @var int
+     */
+    private static $batch_size = 50;
+    /**
+     * The option name used to track the last migrated product ID.
+     *
+     * @var string
+     */
+    private static $tracking_option = 'woocommerce_subscriptions_9_0_0_last_migrated_product_id';
+    /**
+     * The option name used to store the total number of products to migrate.
+     *
+     * Captured once when the migration starts and used as the denominator for the
+     * admin progress notice.
+     *
+     * @var string
+     */
+    private static $total_option = 'woocommerce_subscriptions_9_0_0_migration_total';
+    /**
+     * The option name used to track how many products have been processed so far.
+     *
+     * Used as the numerator for the admin progress notice.
+     *
+     * @var string
+     */
+    private static $migrated_count_option = 'woocommerce_subscriptions_9_0_0_migrated_count';
+    /**
+     * The option name used to flag that the migration has finished.
+     *
+     * Set when the final batch completes and drives the dismissible completion notice.
+     * Deleted when the merchant dismisses that notice.
+     *
+     * @var string
+     */
+    private static $complete_option = 'woocommerce_subscriptions_9_0_0_migration_complete';
+    /**
+     * The standalone APFS plugin basename.
+     *
+     * @var string
+     */
+    private static $apfs_plugin_basename = 'woocommerce-all-products-for-subscriptions/woocommerce-all-products-for-subscriptions.php';
+    /**
+     * Initialize hooks for the upgrade class.
+     *
+     * Registers the cron callback and the standalone APFS plugin deactivation hook.
+     *
+     * @since 9.0.0
+     */
+    public static function init()
+    {
+    }
+    /**
+     * While the APFS migration is in progress, resolve a product's scheme mode with the standalone
+     * plugin's rules instead of the core meta-based resolution.
+     *
+     * Core reads the mode from the `_wcsatt_schemes_status` / `_wcsatt_storewide_selection_mode`
+     * meta keys, which the standalone plugin never wrote and does not honor — so a product carrying
+     * stale/core-only meta could display differently than it did under the standalone. To keep the
+     * catalog stable during the migration window, we emulate the standalone read
+     * (`WCS_ATT_Product_Schemes::get_subscription_schemes()`) until each product's batch writes its
+     * permanent mode. Once the migration completes (the total option is deleted) this filter becomes
+     * inert and normal core resolution resumes.
+     *
+     * @since 9.0.1
+     *
+     * @param string|null     $mode    The pre-resolved mode (null unless another callback set it).
+     * @param WC_Product|null $product The product being resolved.
+     * @return string|null A WCS_ATT_Scheme::MODE_* constant to force, or the incoming value otherwise.
+     */
+    public static function maybe_emulate_standalone_scheme_mode($mode, $product = \null)
+    {
+    }
+    /**
+     * Resolve a product's scheme mode using the standalone APFS plugin's rules.
+     *
+     * Mirrors the standalone `WCS_ATT_Product_Schemes::get_subscription_schemes()` resolution:
+     * a product is one-time when explicitly disabled; uses its own custom plans when it has any;
+     * otherwise inherits storewide plans when they exist and the product is category-eligible,
+     * falling back to one-time. Deliberately ignores the core-only `_wcsatt_schemes_status` and
+     * `_wcsatt_storewide_selection_mode` keys so the result matches the standalone exactly.
+     *
+     * @since 9.0.1
+     *
+     * @param WC_Product $product The product to resolve.
+     * @return string A WCS_ATT_Scheme::MODE_* constant.
+     */
+    private static function standalone_scheme_mode($product)
+    {
+    }
+    /**
+     * Whether the APFS product migration is currently in progress.
+     *
+     * True from the moment the migration is scheduled (the total option is set) until the
+     * final batch completes and deletes it.
+     *
+     * @since 9.0.1
+     *
+     * @return bool
+     */
+    private static function is_migration_in_progress()
+    {
+    }
+    /**
+     * Migrate the legacy proration option to the new first billing behavior option.
+     *
+     * Runs once on upgrade. Guarded by checking whether the new option is already set.
+     *
+     * @since 9.0.0
+     */
+    public static function maybe_migrate_proration_option()
+    {
+    }
+    /**
+     * Entry point for the APFS product migration.
+     *
+     * Checks whether the standalone APFS plugin was previously active and is now disabled.
+     * If so, triggers the batch migration immediately. If the plugin is still active,
+     * migration is deferred to the `on_apfs_plugin_deactivated()` hook — this ensures the
+     * category restrictions are read at the moment the merchant disables APFS, not at
+     * upgrade time (when they may still modify categories).
+     *
+     * @since 9.0.0
+     */
+    public static function log_apfs_products_migration_status()
+    {
+    }
+    /**
+     * Schedule the next batch of APFS product migrations via Action Scheduler.
+     *
+     * @since 9.0.0
+     *
+     */
+    private static function schedule_apfs_migration()
+    {
+    }
+    /**
+     * Process a batch of products for APFS migration.
+     *
+     * Reads the category restriction list once, then queries for products that have no
+     * APFS configuration and assigns the appropriate subscription scheme mode based on
+     * category membership.
+     *
+     * @since 9.0.0
+     */
+    public static function migrate_apfs_products_batch()
+    {
+    }
+    /**
+     * Enable subscription product type creation settings if matching products exist.
+     *
+     * Checks if the store has any simple subscription or variable subscription products
+     * and enables the corresponding creation settings. Only runs for stores that had
+     * standalone APFS installed.
+     *
+     * @since 9.0.0
+     */
+    public static function maybe_enable_subscription_product_types()
+    {
+    }
+    /**
+     * Handle standalone APFS plugin deactivation.
+     *
+     * Hooked to `deactivated_plugin`. Checks if the deactivated plugin is the
+     * standalone APFS plugin, then triggers the batch migration. Category restrictions
+     * are read at this point to reflect the merchant's final configuration.
+     *
+     * @since 9.0.0
+     *
+     * @param string $plugin The plugin basename that was deactivated.
+     */
+    public static function on_apfs_plugin_deactivated($plugin = '')
+    {
+    }
+    /**
+     * Block the standalone APFS plugin from being activated.
+     *
+     * Hooked to `admin_init` to intercept the activation request before WordPress
+     * sandbox-scrapes the plugin file. This prevents fatal errors.
+     *
+     * @since 9.0.0
+     */
+    public static function block_apfs_plugin_activation()
+    {
+    }
+    /**
+     * Get the next batch of product IDs to migrate.
+     *
+     * Queries for products with ID greater than the last migrated product ID that do
+     * not have `_wcsatt_schemes_status` meta set. Additionally excludes products with
+     * any legacy APFS meta keys.
+     *
+     * Only top-level products (`post_type = 'product'`) are queried — variations inherit
+     * their subscription scheme mode from the parent at runtime, so they must not be
+     * migrated independently.
+     *
+     * @since 9.0.0
+     *
+     * @param int $last_product_id The last product ID that was migrated.
+     * @return array Array of product IDs.
+     */
+    private static function get_products_to_migrate($last_product_id)
+    {
+    }
+    /**
+     * Count the total number of products that will be migrated.
+     *
+     * Mirrors the criteria used by `get_products_to_migrate()` (minus the ID cursor and
+     * batch limit) so the progress notice's denominator matches exactly what the batches
+     * iterate over. Captured once at the start of the run because the eligible set shrinks
+     * as products gain the `_wcsatt_schemes_status` meta.
+     *
+     * @since 9.0.1
+     *
+     * @return int The number of products to migrate.
+     */
+    private static function count_products_to_migrate()
+    {
+    }
+    /**
+     * Display an admin notice reporting the product migration status.
+     *
+     * While the migration is running (the total option is set) it shows a progress notice.
+     * Once the final batch completes it shows a dismissible "finished" notice, which is
+     * cleared when the merchant dismisses it.
+     *
+     * @since 9.0.1
+     */
+    public static function display_migration_progress_notice()
+    {
+    }
+    /**
+     * Determine whether a product should inherit storewide subscription plans.
+     *
+     * If the category restriction list is empty, all products qualify. If the list has
+     * entries, only products belonging to at least one listed category qualify.
+     * Products that don't qualify are left at the default `disable` mode (no write needed).
+     *
+     * @since 9.0.0
+     *
+     * @param WC_Product $product    The product to check.
+     * @param array      $categories Array of category IDs from the APFS category restriction setting.
+     * @return bool True if the product should be set to `inherit` mode.
+     */
+    private static function should_inherit_storewide_plans($product, $categories)
+    {
+    }
+    /**
+     * Check if the standalone APFS plugin is currently active.
+     *
+     * @since 9.0.0
+     *
+     * @return bool True if the standalone APFS plugin is active.
+     */
+    private static function is_apfs_plugin_active()
+    {
+    }
+}
 class WCS_Upgrade_Logger
 {
     /** @var WC_Logger_Interface instance */
@@ -27059,6 +33873,62 @@ class WCS_Upgrade_Subscription_Post_Author extends \WCS_Background_Upgrader
     public static function add_post_type_to_wc_350_update($post_types = array())
     {
     }
+}
+/**
+ * @deprecated 8.8.0 Composer handles class autoloading; this class is no longer used.
+ */
+class WCS_Core_Autoloader
+{
+    /**
+     * Accepts and discards any constructor arguments the legacy signature took.
+     *
+     * @param mixed $base_path Unused. Retained so existing call sites do not error.
+     */
+    // @phpstan-ignore constructor.unusedParameter
+    public function __construct($base_path = '')
+    {
+    }
+    /**
+     * Catch-all for instance method calls on the deprecated class.
+     *
+     * @param string $name      The method name.
+     * @param array  $arguments The arguments passed to the method.
+     */
+    public function __call($name, $arguments)
+    {
+    }
+    /**
+     * Catch-all for static method calls on the deprecated class.
+     *
+     * @param string $name      The method name.
+     * @param array  $arguments The arguments passed to the method.
+     */
+    public static function __callStatic($name, $arguments)
+    {
+    }
+    /**
+     * Catch-all for property reads on the deprecated class.
+     *
+     * @param string $name The property name.
+     */
+    public function __get($name)
+    {
+    }
+    /**
+     * Catch-all for property writes on the deprecated class.
+     *
+     * @param string $name  The property name.
+     * @param mixed  $value The value being assigned.
+     */
+    public function __set($name, $value)
+    {
+    }
+}
+/**
+ * @deprecated 8.8.0 Composer handles class autoloading; this class is no longer used.
+ */
+class WCS_Autoloader extends \WCS_Core_Autoloader
+{
 }
 class WC_Subscription_Downloads_Admin_Welcome_Announcement
 {
@@ -27530,6 +34400,16 @@ class WC_Subscription_Downloads_Settings
     public static function is_enabled()
     {
     }
+    /**
+     * Check if downloadable products should be added as line items on subscriptions.
+     *
+     * @since 8.5.0
+     *
+     * @return bool
+     */
+    public static function add_line_items_enabled()
+    {
+    }
 }
 /**
  * Point of entry for our 'linked downloadable files' functionality.
@@ -27590,6 +34470,56 @@ class WC_Subscription_Downloads
      * @return array           Download data (name, file and download_url).
      */
     public static function get_order_downloads($order)
+    {
+    }
+    /**
+     * Get linked downloadable items for a subscription in the format expected by WC's order-downloads.php template.
+     *
+     * This queries the subscription downloads mapping table to find linked downloadable products,
+     * rather than relying on the subscription's line items. This is necessary when downloadable
+     * products are not added as line items on the subscription (for performance reasons).
+     *
+     * When $limit is set, only that many product IDs are loaded and processed, avoiding the
+     * performance cost of loading all linked products. The total count of linked products is
+     * always returned to allow callers to show "View all N downloads" links.
+     *
+     * @param WC_Subscription $subscription The subscription object.
+     * @param int             $limit        Maximum number of products to load. 0 for unlimited.
+     *
+     * @since 8.5.0
+     *
+     * @return array {
+     *     @type array[] $downloads   Downloads in the get_downloadable_items() format.
+     *     @type int     $total_products Total number of linked downloadable product IDs (before limit).
+     * }
+     */
+    public static function get_subscription_linked_downloads($subscription, $limit = 0)
+    {
+    }
+    /**
+     * Collect all unique linked downloadable product IDs for a subscription.
+     *
+     * This only runs the lightweight mapping table queries, without loading any product objects.
+     *
+     * @param WC_Subscription $subscription The subscription object.
+     *
+     * @since 8.5.0
+     *
+     * @return int[] Unique product IDs.
+     */
+    private static function get_all_linked_product_ids($subscription)
+    {
+    }
+    /**
+     * Batch-load product objects by ID in a single query.
+     *
+     * @param int[] $product_ids Product IDs to load.
+     *
+     * @since 8.5.0
+     *
+     * @return WC_Product[] Map of product_id => WC_Product.
+     */
+    private static function batch_load_products($product_ids)
     {
     }
 }
@@ -28172,10 +35102,11 @@ class WCS_Gifting
      * @param string $email           E-mail address.
      * @param string $id              ID, for uniqueness on page.
      * @param string $print_or_return Wether to print or return the HTML content. Optional. Default behaviour is to print the string. Pass 'return' to return the HTML content instead.
+     * @param bool   $hidden          Whether the container should be initially hidden (display:none). Used for products with subscription plans where the gifting UI is shown/hidden by JS based on plan selection.
      * @return string Returns the HTML string if $print_or_return is set to 'return', otherwise prints the HTML and nothing is returned.
      * @since 7.8.0 - Originally implemented in WooCommerce Subscriptions Gifting 2.1.
      */
-    public static function render_add_recipient_fields($email = '', $id = '', $print_or_return = 'print')
+    public static function render_add_recipient_fields($email = '', $id = '', $print_or_return = 'print', $hidden = \false)
     {
     }
     /**
@@ -28325,8 +35256,12 @@ class WCS_Gifting
      * @see wc_get_orders()
      *
      * @param array $args Custom args for query, excluding 'type' and custom var 'is_gifted_subscription'.
+     *                    Passing `'paginate' => true` switches the return shape to the standard
+     *                    `wc_get_orders()` paginated stdClass envelope ({orders, total, max_num_pages});
+     *                    callers that need a count and a page in one shot should use that form.
      *
-     * @return WC_Order[]
+     * @return WC_Order[]|\stdClass `WC_Order[]` by default, or the paginated envelope
+     *                              when `$args['paginate']` is true.
      *
      * @since 7.8.0 - Originally implemented in WooCommerce Subscriptions Gifting 2.0.3.
      */
@@ -28810,19 +35745,40 @@ class WCSG_Cart
     /**
      * Prevent products being added to the cart if the cart contains a gifted subscription renewal.
      *
-     * @param bool $passed Whether adding to cart is valid.
+     * Line items that are themselves part of a subscription renewal are exempt: Subscriptions
+     * loads each line item of the renewal order into the cart individually, and this guard must
+     * not block the renewal's own subsequent items (WOOSUBS-1680).
+     *
+     * @param bool  $passed         Whether adding to cart is valid.
+     * @param int   $product_id     The product being added to the cart. Optional.
+     * @param int   $quantity       The quantity being added. Optional.
+     * @param int   $variation_id   The variation being added. Optional.
+     * @param array $variations     The variation attributes. Optional.
+     * @param array $cart_item_data Additional cart item data for the product being added. Optional.
      */
-    public static function prevent_products_in_gifted_renewal_orders($passed)
+    public static function prevent_products_in_gifted_renewal_orders($passed, $product_id = 0, $quantity = 1, $variation_id = 0, $variations = array(), $cart_item_data = array())
     {
     }
     /**
      * Determines if a cart item is able to be gifted.
-     * Only subscriptions that are not a renewal or switch subscription are giftable.
+     * Only subscriptions that are not a renewal, switch, or bundle/composite child are giftable.
      *
      * @param array $cart_item Cart item.
      * @return bool Whether the cart item is giftable.
      */
     public static function is_giftable_item($cart_item)
+    {
+    }
+    /**
+     * Propagates a recipient email from a bundle/composite container cart item to all its child items.
+     *
+     * When a recipient is set on a parent container, the same email must be applied to all children
+     * so they stay in the same recurring cart group and inherit the gifting state.
+     *
+     * @param string $cart_item_key The cart item key of the container.
+     * @param string $recipient     The recipient email to propagate.
+     */
+    public static function propagate_recipient_to_children($cart_item_key, $recipient)
     {
     }
     /**
@@ -29523,6 +36479,15 @@ class WCSG_Product
      * @return array The variation data with added gifting data.
      */
     public static function add_gifting_to_variation_data($variation_data, $product, $variation)
+    {
+    }
+    /**
+     * Checks if a product has subscription plans and is not set to one-time only.
+     *
+     * @param WC_Product $product Product object to check.
+     * @return bool
+     */
+    public static function product_has_subscription_plans($product)
     {
     }
 }
@@ -30360,6 +37325,154 @@ class WCSG_Privacy extends \WC_Abstract_Privacy
      * Attach callbacks.
      */
     protected function init()
+    {
+    }
+}
+class WCS_Health_Check_Table_Maker extends \WCS_Table_Maker
+{
+    /**
+     * @inheritDoc
+     *
+     * v2: reworked the candidates table indexes to better match the access
+     * patterns of CandidateStore — see `maybe_upgrade_candidates_indexes()`
+     * below for the migration detail.
+     *
+     * v3: added `created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP` to
+     * the candidates table so the Status tab's "Detected on" column has a
+     * per-row timestamp to render.
+     *
+     * v4: dropped `wcs_health_check_ignored` — the Ignore action was cut
+     * during the v1 scope pivot so the table never had a write path. The
+     * Detector's always-empty ignore-list filter was pure per-scan waste.
+     * Upgrade path drops the table; fresh installs never create it. See
+     * `maybe_drop_ignored_table()`.
+     *
+     * v5: added `signal_type VARCHAR(32) NOT NULL DEFAULT 'supports_auto_renewal'`
+     * to the candidates table and widened the existing `run_subscription`
+     * UNIQUE KEY to include it. The Missing renewals tab introduced a second
+     * signal that can legitimately co-exist with Supports-auto-renewal on the
+     * same subscription in the same run — without the widened key the second
+     * write would replace the first. dbDelta never drops indexes, so the key
+     * swap runs explicitly in `maybe_upgrade_candidates_signal_type()` before
+     * the parent hand-off.
+     */
+    protected $schema_version = 5;
+    /**
+     * WCS_Health_Check_Table_Maker constructor.
+     */
+    public function __construct()
+    {
+    }
+    /**
+     * Register the tables, first applying any explicit migrations that
+     * dbDelta can't handle on its own.
+     *
+     * dbDelta is effective at adding new columns and indexes, but it will
+     * never drop an index OR a table that used to exist. Two explicit
+     * migrations run before the parent hand-off:
+     *
+     *  - v1 → v2 candidates indexes: drop the legacy single-column `run_id`
+     *    / `status` indexes and replace with the composite `run_id_status`
+     *    + the `(run_id, subscription_id)` unique key.
+     *  - v3 → v4 ignored table: drop the retired `wcs_health_check_ignored`
+     *    table entirely.
+     *  - v4 → v5 signal_type column + widened unique key: add the column
+     *    then drop the narrow `run_subscription` unique key so dbDelta can
+     *    recreate it with the new `(run_id, subscription_id, signal_type)`
+     *    shape.
+     */
+    public function register_tables()
+    {
+    }
+    /**
+     * Whether the stored schema version is behind this class's
+     * declared `$schema_version`. Parallels the parent's private
+     * `schema_update_required()` so the child can short-circuit
+     * steady-state verification without changing the parent API.
+     *
+     * @return bool
+     */
+    private function schema_is_out_of_date(): bool
+    {
+    }
+    /**
+     * Verifies that every table expected to be created exists.
+     *
+     * Logs via WC's logger for any missing tables. Does not attempt repair.
+     *
+     * @return bool True if all tables exist.
+     */
+    private function verify_tables_created(): bool
+    {
+    }
+    /**
+     * Drop legacy single-column indexes on the candidates table when
+     * upgrading from schema v1. No-op if the table hasn't been created yet
+     * (first-time install) or has already been upgraded.
+     */
+    private function maybe_upgrade_candidates_indexes()
+    {
+    }
+    /**
+     * Add the `signal_type` column and drop the narrow `run_subscription`
+     * UNIQUE KEY when upgrading from any pre-v5 schema, so dbDelta can
+     * recreate the key with the widened `(run_id, subscription_id,
+     * signal_type)` shape. No-op on fresh installs — the table is created
+     * with the v5 layout directly.
+     *
+     * Same shape as `maybe_upgrade_candidates_indexes()`: dbDelta can add
+     * columns and indexes, but never drops an existing index, so the swap
+     * has to be explicit before the parent hand-off.
+     *
+     * Returns false when any step actually attempted (ADD COLUMN, DROP
+     * INDEX) reports a SQL failure — the caller skips the parent's
+     * dbDelta + schema-version bump on a false return so the next
+     * request retries. Returns true on the no-op paths (already on v5,
+     * fresh install where the table doesn't yet exist).
+     *
+     * @return bool True when the migration completed (or was a no-op).
+     */
+    private function maybe_upgrade_candidates_signal_type(): bool
+    {
+    }
+    /**
+     * Confirm the post-dbDelta `run_subscription` unique key includes
+     * `signal_type`. If the column is missing from the key — typically
+     * because dbDelta couldn't add the wider key while the narrower
+     * one still existed — log loudly and reset the schema option so
+     * `schema_is_out_of_date()` flags the next request for retry.
+     *
+     * Resetting the option is a stronger response than logging alone:
+     * the alternative is shipping CandidateStore writes against a key
+     * that silently REPLACE-clobbers rows across signals. The retry
+     * loop will eventually clear the wedged state once the underlying
+     * cause (locks, permissions, transient errors) clears.
+     *
+     * @return bool True when the unique key includes `signal_type`.
+     */
+    private function verify_signal_type_key_shape(): bool
+    {
+    }
+    /**
+     * Drop the retired `wcs_health_check_ignored` table when upgrading
+     * from any pre-v4 schema. Fresh installs never had it, so the SHOW
+     * TABLES probe short-circuits for them.
+     *
+     * Same shape as `maybe_upgrade_candidates_indexes()` — dbDelta can
+     * add tables but never removes them, so we issue the DROP TABLE
+     * explicitly before handing control to the parent.
+     */
+    private function maybe_drop_ignored_table()
+    {
+    }
+    /**
+     * Gets the CREATE TABLE statement for a given Health Check table.
+     *
+     * @param string $table Table identifier (one of the values from $this->tables).
+     *
+     * @return string
+     */
+    protected function get_table_definition($table)
     {
     }
 }
@@ -32365,12 +39478,16 @@ class WC_Subscriptions_Switcher
     {
     }
     /**
-     * Once payment is processed on a switch from a $0 / period subscription to a non-zero $ / period subscription, if
-     * payment was completed with a payment method which supports automatic payments, update the payment on the subscription
-     * and the manual renewals flag so that future renewals are processed automatically.
+     * Reconcile a manual subscription's renewal preference after a product switch is paid.
      *
-     * @param WC_Order $order
+     * Applies the unified rule in {@see wcs_should_require_manual_renewal()} so the subscriber's existing
+     * preference is preserved when the merchant's "Display the auto renewal toggle" setting is on, and
+     * otherwise flips the subscription to automatic when the gateway can handle it.
+     *
+     * @param WC_Order $order The switch order.
      * @since 2.1
+     * @since 8.6.1 Defers the manual/automatic decision to wcs_should_require_manual_renewal() so the switcher
+     *              and change-payment-method flows apply the same rule.
      */
     public static function maybe_set_payment_method_after_switch($order)
     {
@@ -32458,6 +39575,22 @@ class WC_Subscriptions_Switcher
      * @return int
      */
     public static function maybe_do_not_reduce_stock($quantity, $order, $order_item)
+    {
+    }
+    /**
+     * Checks whether a cart item is a switch whose first payment has been deferred to a later date.
+     *
+     * This is the condition the mock free trial is applied on (@see maybe_set_free_trial()), which keeps any
+     * recurring amount out of the switch totals. The classic cart/checkout builds its "due today" item subtotal from
+     * the line totals calculated with that mock trial active, so what is displayed and what is charged can't
+     * disagree. The comparison is deliberately loose - the timestamp may be stored as a numeric string.
+     *
+     * @since 9.1.0
+     *
+     * @param  array $cart_item The cart item to check.
+     * @return bool
+     */
+    public static function cart_item_has_deferred_first_payment($cart_item)
     {
     }
     /**
@@ -32981,6 +40114,16 @@ class WCS_Cart_Switch extends \WCS_Cart_Renewal
     {
     }
     /**
+     * Check whether the current user can pay for every subscription represented by a switch order.
+     *
+     * @param WC_Order $order             Switch order.
+     * @param mixed    $switch_order_data Stored switch data.
+     * @return bool
+     */
+    private function current_user_can_pay_for_switch_order($order, $switch_order_data)
+    {
+    }
+    /**
      * Store the order line item id so it can be retrieved when we're processing the switch on checkout.
      *
      * @param string $cart_item_key
@@ -33286,6 +40429,16 @@ class WCS_Switch_Totals_Calculator
     public function log_switches()
     {
     }
+}
+/**
+ * Returns the main instance of WCS_ATT to prevent the need to use globals.
+ *
+ * @since  APFS 1.0.0
+ * @return WCS_ATT
+ */
+// phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Legacy public API from the standalone APFS plugin.
+function WCS_ATT()
+{
 }
 /**
  * Registers an admin notice to be displayed once to the current (or other specified) user.
@@ -34539,12 +41692,17 @@ function wcs_get_product_limitation($product)
 {
 }
 /**
- * Returns true if product is limited to one active subscription and user currently has this product on-hold.
+ * Returns true if the product's subscription limit has been reached for the given user.
+ *
+ * When limited to one "active" subscription, subscriptions with on-hold or
+ * pending-cancel status also count because they still grant access.
  *
  * @param int|WC_Product $product A WC_Product object or the ID of a product
+ * @param int $user_id (optional) The ID of the user to check. Defaults to the current user.
+ * @param int[] $excluded_subscription_ids (optional) Subscription IDs to ignore when counting towards the limit. Useful for disregarding a subscription the customer is currently paying for.
  * @return boolean
  */
-function wcs_is_product_limited_for_user($product, $user_id = 0)
+function wcs_is_product_limited_for_user($product, $user_id = 0, $excluded_subscription_ids = array())
 {
 }
 /**
@@ -35108,6 +42266,25 @@ function wcs_is_manual_renewal_enabled()
 {
 }
 /**
+ * Determine whether a subscription should require manual renewal after a payment method or gateway change.
+ *
+ * - If the store forces manual renewals, always manual.
+ * - If the new gateway is missing or cannot process automatic subscriptions, manual (the gateway cannot
+ *   satisfy an automatic preference).
+ * - If the merchant allows subscribers to toggle their renewal preference (the store-level
+ *   "Display the auto renewal toggle" setting is on), preserve the subscription's existing preference.
+ * - Otherwise, automatic (the gateway supports it and the merchant doesn't let subscribers choose).
+ *
+ * @since 8.6.1
+ *
+ * @param WC_Subscription              $subscription The subscription whose renewal preference is being evaluated.
+ * @param WC_Payment_Gateway|null|bool $new_gateway  The gateway being set on the subscription, or null/false if none.
+ * @return bool Whether the subscription should require manual renewal.
+ */
+function wcs_should_require_manual_renewal($subscription, $new_gateway)
+{
+}
+/**
  * Check if a given order was created to resubscribe to a cancelled or expired subscription.
  *
  * @param WC_Order|int $order The WC_Order object or ID of a WC_Order order.
@@ -35270,6 +42447,20 @@ function wcs_get_subscription_trial_period_strings($number = 1, $period = '')
 {
 }
 /**
+ * Returns the human-readable trial length label used in "Free trial:" detail lines, e.g. "1 week" or "30 days".
+ *
+ * wcs_get_subscription_period_strings() returns only the singular period name (e.g. "week") for a length of 1,
+ * so the count is prepended in that case to avoid a label that reads "week" with no number.
+ *
+ * @param  int    $trial_length Trial length.
+ * @param  string $trial_period Trial period (day, week, month, year).
+ * @return string Empty string when there is no trial.
+ * @since 9.0.0
+ */
+function wcs_get_subscription_trial_length_label($trial_length, $trial_period)
+{
+}
+/**
  * Returns an array of subscription lengths.
  *
  * PayPal Standard Allowable Ranges
@@ -35297,6 +42488,7 @@ function wcs_get_subscription_ranges($subscription_period = \null)
  *
  * @param int|null $interval (optional) An interval in the range 1-6
  * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
+ * @version 9.0.0
  */
 function wcs_get_subscription_period_interval_strings($interval = \null)
 {
@@ -35566,7 +42758,7 @@ function wcs_get_subscription_ranges_tlc()
 }
 /**
  * Take a date in the form of a timestamp, MySQL date/time string or DateTime object (or perhaps
- * a WC_Datetime object when WC > 3.0 is active) and create a WC_DateTime object.
+ * a WC_DateTime object when WC > 3.0 is active) and create a WC_DateTime object.
  *
  * @since  1.0.0 - Migrated from WooCommerce Subscriptions v2.2.0
  * @param  string|integer|null $variable_date_type UTC timestamp, or ISO 8601 DateTime. If the DateTime string has no timezone or offset, WordPress site timezone will be assumed. Null if their is no date.
@@ -35576,7 +42768,7 @@ function wcs_get_datetime_from($variable_date_type)
 {
 }
 /**
- * Get a MySQL date/time string in UTC timezone from a WC_Datetime object.
+ * Get a MySQL date/time string in UTC timezone from a WC_DateTime object.
  *
  * @since  1.0.0 - Migrated from WooCommerce Subscriptions v2.2.0
  * @param WC_DateTime $datetime
@@ -35667,12 +42859,29 @@ function wcs_maybe_make_user_inactive_for($subscription)
 /**
  * Update a user's role to a special subscription's role
  *
- * @param int $user_id The ID of a user
+ * @since 2.0.0
+ *
+ * @param int    $user_id The ID of a user
  * @param string $role_new The special name assigned to the role by Subscriptions, one of 'default_subscriber_role', 'default_inactive_role' or 'default_cancelled_role'
- * @return WP_User The user with the new role.
- * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
+ *
+ * @return WP_User|void The user with the new role.
  */
 function wcs_update_users_role($user_id, $role_new)
+{
+}
+/**
+ * Gets the set of user roles that Subscriptions manages when activating or deactivating a subscriber.
+ *
+ * These roles are treated as mutually exclusive: when a user transitions into one of them, any others
+ * they hold are removed so that only a single subscription role remains on the user at a time. The set
+ * comprises the configured active and inactive subscriber roles, plus the 'customer' role WooCommerce
+ * core assigns at registration (which the inactive subscriber role is intended to supersede).
+ *
+ * @since 8.9.0
+ *
+ * @return string[] Unique role keys managed by Subscriptions.
+ */
+function wcs_get_managed_user_roles()
 {
 }
 /**
@@ -35691,11 +42900,12 @@ function wcs_get_new_user_role_names($role_new)
  * @param int $user_id (optional) The ID of a user in the store. If left empty, the current user's ID will be used.
  * @param int $product_id (optional) The ID of a product in the store. If left empty, the function will see if the user has any subscription.
  * @param mixed $status (optional) A valid subscription status string or array. If left empty, the function will see if the user has a subscription of any status.
+ * @param int[] $excluded_subscription_ids (optional) Subscription IDs to ignore when checking. Useful for disregarding a subscription the customer is currently paying for.
  * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
  *
  * @return bool
  */
-function wcs_user_has_subscription($user_id = 0, $product_id = 0, $status = 'any')
+function wcs_user_has_subscription($user_id = 0, $product_id = 0, $status = 'any', $excluded_subscription_ids = array())
 {
 }
 /**
